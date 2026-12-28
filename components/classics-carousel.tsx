@@ -1,0 +1,105 @@
+import Image from "next/image";
+import { useLayoutEffect, useRef } from "react";
+import { CLASSICS } from "@/lib/classics";
+import { getCoverUrl } from "@/lib/cover-url";
+
+// These are on the screen first. They also load on wide screens, where the row
+// is hidden, but that is a small price for phones showing them sooner.
+const FIRST_COVERS = 3;
+
+// The row holds the same books three times. It always goes back to the middle
+// ones, so there are more books on both sides and it never ends.
+const COPIES = [0, 1, 2];
+
+/**
+ * The homepage books on a phone: an endless arc to swipe through. The book in
+ * the middle is sharp, and the others tilt, fade and blur. All of that is CSS:
+ * see `over-the-arc` in globals.css.
+ */
+export function ClassicsCarousel({
+  shown,
+}: {
+  /** False on wide screens, where the row is hidden, and on the server. */
+  shown: boolean;
+}) {
+  const rowRef = useRef<HTMLUListElement>(null);
+
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row || !shown) return;
+    return keepInMiddle(row);
+  }, [shown]);
+
+  return (
+    // The space at both ends lets the first and last book reach the middle.
+    <ul
+      ref={rowRef}
+      aria-label="Classics"
+      className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain px-[calc(50%-var(--cover)/2)] pt-8 pb-14 [--cover:min(58vw,17rem,27svh)]"
+    >
+      {COPIES.slice(0, shown ? undefined : 1).map((copy) =>
+        CLASSICS.map(({ id, title, cover }, index) => (
+          <li
+            key={`${copy}-${id}`}
+            aria-hidden={copy > 0} // Read every title only once.
+            className="w-(--cover) shrink-0 snap-center"
+          >
+            <Image
+              src={getCoverUrl(cover)}
+              unoptimized // It already is.
+              alt={title}
+              width={200}
+              height={300}
+              loading={shown || index < FIRST_COVERS ? "eager" : "lazy"}
+              draggable={false}
+              className="over-the-arc aspect-2/3 w-full object-cover"
+            />
+          </li>
+        )),
+      )}
+    </ul>
+  );
+}
+
+/**
+ * Jumps from the first or last copy of the books to the same book in the middle
+ * copy. They look the same, so nobody sees it. Returns a function that stops it.
+ */
+function keepInMiddle(row: HTMLElement) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let touching = false;
+
+  function jump() {
+    const left = (index: number) =>
+      row.children[index].getBoundingClientRect().left;
+    const book = Math.round(row.scrollLeft / (left(1) - left(0)));
+    const copy = Math.floor(book / CLASSICS.length);
+    const copyWidth = left(CLASSICS.length) - left(0);
+    if (copy !== 1) {
+      row.scrollBy({ left: (1 - copy) * copyWidth, behavior: "instant" });
+    }
+  }
+
+  // Jumping while the row still moves would stop it, so wait until it rests and
+  // no finger is on it.
+  function jumpLater() {
+    clearTimeout(timer);
+    if (!touching) timer = setTimeout(jump, 120);
+  }
+  function handleTouch(event: TouchEvent) {
+    touching = event.touches.length > 0;
+    jumpLater();
+  }
+
+  jump();
+  const controller = new AbortController();
+  const options = { passive: true, signal: controller.signal };
+  row.addEventListener("scroll", jumpLater, options);
+  row.addEventListener("touchstart", handleTouch, options);
+  row.addEventListener("touchend", handleTouch, options);
+  row.addEventListener("touchcancel", handleTouch, options);
+  return () => {
+    clearTimeout(timer);
+    controller.abort();
+  };
+}

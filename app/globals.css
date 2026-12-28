@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Secondary text */
+  --muted: #566778;
+  /* Thin lines */
+  --line: #cdd6df;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ring: var(--foreground); /* around the focused book on a shelf */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --muted: #99aabb;
+    --line: #35424f;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-weight: 300;
+}
+
+/* For a row that scrolls sideways: each item travels over an arc, like a fan of
+   cards. It is sharp at the top, and smaller, faded and blurry at both ends.
+   Scrolling plays the animation instead of a clock. Browsers that can't do that
+   yet show a plain row. */
+@utility over-the-arc {
+  @supports (animation-timeline: view(inline)) {
+    transform-origin: center 140%;
+    animation: over-the-arc linear both;
+    animation-timeline: view(inline);
+  }
+}
+
+@keyframes over-the-arc {
+  0% {
+    rotate: 15deg;
+    scale: 0.8;
+    opacity: 0.35;
+    filter: blur(8px);
+  }
+  50% {
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    rotate: -15deg;
+    scale: 0.8;
+    opacity: 0.35;
+    filter: blur(8px);
+  }
+}
+
+/* The centred column that every page and the header share. */
+@utility page-width {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 64rem;
+  padding-inline: --spacing(6);
+}
