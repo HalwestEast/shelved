@@ -13,6 +13,7 @@ import { Select } from "@/components/select";
 import { SortableBooks } from "@/components/sortable-books";
 import { ViewToggle, type View } from "@/components/view-toggle";
 import { useCoverFlip } from "@/lib/hooks/use-cover-flip";
+import { getListPath } from "@/lib/list-link";
 import {
   bookKey,
   compareBooks,
@@ -102,8 +103,9 @@ function Fields({
     startSaving(async () => {
       try {
         const saved = await saveList(draft, list?.id);
-        if ("id" in saved) onLeave(`/lists/${saved.id}`);
-        else setError(saved.error);
+        if ("id" in saved) {
+          onLeave(getListPath({ id: saved.id, name: draft.name }));
+        } else setError(saved.error);
       } catch {
         setError("The list could not be saved. Check your connection.");
       }
@@ -204,7 +206,7 @@ function Fields({
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => onLeave(list ? `/lists/${list.id}` : "/profile")}
+              onClick={() => onLeave(list ? getListPath(list) : "/profile")}
               className="h-10 cursor-pointer rounded-xs border border-line px-4 font-normal text-muted transition-colors hover:text-foreground"
             >
               Cancel

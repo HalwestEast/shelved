@@ -52,6 +52,8 @@ Search by title or author and add books with <kbd>Enter</kbd>. Reorder them by d
 
 Each list gets its own preview picture, drawn from its first covers, so the link looks good in chat apps and on social media. Copy the link, send it with an app, or save the picture.
 
+The name of the list is in its link too, such as `/lists/goodreads-best-books-ever-3b6d19f8e2a5704c`, so people see what they are about to open. Only the id at the end counts: old links keep working after a list gets another name.
+
 |                     Share a list                      |                    What goes with the link                    |
 | :---------------------------------------------------: | :-----------------------------------------------------------: |
 | ![The share window of a list](docs/images/share.webp) | ![The preview picture of a list](docs/images/share-card.webp) |

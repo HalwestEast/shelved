@@ -6,7 +6,7 @@ import { Modal } from "@/components/modal";
 
 type Shared = {
   title: string;
-  /** The address on this site, such as "/lists/3b6d19f8e2a5704c". */
+  /** The address on this site: see lib/list-link.ts. */
   path: string;
   /** The picture that chat apps show with the link. */
   card: string;

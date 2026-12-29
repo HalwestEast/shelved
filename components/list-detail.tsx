@@ -15,9 +15,11 @@ import { useCoverFlip } from "@/lib/hooks/use-cover-flip";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { useKnownUser } from "@/lib/known-user";
 import {
+  getEditPath,
   getListCard,
   getListPath,
   LIST_VIEWS,
+  readListId,
   readView,
 } from "@/lib/list-link";
 import { restoreCovers } from "@/lib/restore-covers";
@@ -40,7 +42,7 @@ function useViewInAddress(id: string) {
     () =>
       // After a click on a link, the address changes a moment later than the
       // page. Links on this site always open the shelf.
-      location.pathname === getListPath(id)
+      readListId(location.pathname) === id
         ? readView(new URLSearchParams(location.search).get("view"))
         : "shelf",
     () => null,
@@ -54,7 +56,7 @@ export function ListDetail({ list }: { list: BookList }) {
   const viewInAddress = useViewInAddress(id);
   const [chosenView, setChosenView] = useState<View | null>(null);
   const view = chosenView ?? viewInAddress;
-  const path = getListPath(id, view ?? "shelf");
+  const path = getListPath(list, view ?? "shelf");
 
   // These only decide which links to show. The server checks everything again.
   const user = useKnownUser();
@@ -68,8 +70,8 @@ export function ListDetail({ list }: { list: BookList }) {
   if (list.published || !owner) back = { href: "/lists", label: "All lists" };
   else if (isOwner) back = { href: "/profile", label: owner.name };
 
-  // Keep the view in the address the same as on the page. This doesn't load
-  // anything, and the Back button still goes to the page before this one.
+  // Keep the name and the view in the address the same as on the page. This doesn't
+  // load anything, and the Back button still goes to the page before this one.
   const isKnown = view !== null;
   useEffect(() => {
     if (isKnown && location.pathname + location.search !== path) {
@@ -119,7 +121,7 @@ export function ListDetail({ list }: { list: BookList }) {
           </span>
         )}
         {canEdit && (
-          <Link href={`/lists/${id}/edit`} className={LINK}>
+          <Link href={getEditPath(list)} className={LINK}>
             Edit
           </Link>
         )}

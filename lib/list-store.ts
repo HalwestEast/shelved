@@ -4,6 +4,7 @@ import { cacheLife, cacheTag, updateTag } from "next/cache";
 import type { User } from "@/lib/auth";
 import { TAGS } from "@/lib/cache-tags";
 import { sql } from "@/lib/db";
+import { readListId } from "@/lib/list-link";
 import {
   SUMMARY_COVERS,
   type BookList,
@@ -18,12 +19,11 @@ import {
 // visits never reach the database. Every function that changes something also
 // clears what was kept about it.
 
-const LIST_ID = /^[0-9a-f]{16}$/;
-
-/** One list for anyone who has its link, or null. */
-export async function getList(id: string) {
-  // Nothing else can be an id, so the database doesn't need to look for it.
-  return LIST_ID.test(id) ? readList(id) : null;
+/** The list at this address, for anyone who has the link, or null. The address
+    is the part after "/lists/": see lib/list-link.ts. */
+export async function getList(address: string) {
+  const id = readListId(address);
+  return id ? readList(id) : null;
 }
 
 async function readList(id: string) {

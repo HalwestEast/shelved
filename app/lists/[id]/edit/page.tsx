@@ -23,7 +23,7 @@ export default function EditListPage({
         }
       >
         {params.then(({ id }) => (
-          <EditList key={id} id={id} />
+          <EditList key={id} address={id} />
         ))}
       </Suspense>
     </main>
@@ -38,16 +38,16 @@ function Title() {
   );
 }
 
-async function EditList({ id }: { id: string }) {
+async function EditList({ address }: { address: string }) {
   const user = await requireUser();
-  const found = await getList(id);
+  const found = await getList(address);
   if (!found || !canEdit(user, found.ownerId)) return <ListNotFound />;
 
   return (
     <>
       <Title />
       <ListForm list={found.list} />
-      <DeleteList id={id} name={found.list.name} />
+      <DeleteList id={found.list.id} name={found.list.name} />
     </>
   );
 }

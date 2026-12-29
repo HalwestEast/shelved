@@ -1,5 +1,6 @@
 import { EagerLink } from "@/components/eager-link";
 import { Poster } from "@/components/poster";
+import { getListPath } from "@/lib/list-link";
 import { countBooks, SUMMARY_COVERS, type ListSummary } from "@/lib/lists";
 
 export function ListsOverview({ lists }: { lists: ListSummary[] }) {
@@ -18,7 +19,7 @@ export function ListsOverview({ lists }: { lists: ListSummary[] }) {
 
 function ListCard({ list }: { list: ListSummary }) {
   return (
-    <EagerLink href={`/lists/${list.id}`} className="group block">
+    <EagerLink href={getListPath(list)} className="group block">
       <CoverStack list={list} />
       <h2
         dir="auto"

@@ -22,6 +22,9 @@ export function getShareMetadata({
     metadataBase: SITE_ORIGIN,
     title: `${title} · Shelved`,
     description,
+    // Other addresses of the same page, such as with an old name, count as this
+    // one in search engines.
+    alternates: { canonical: path },
     openGraph: {
       title,
       description,
