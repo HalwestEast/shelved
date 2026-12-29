@@ -380,7 +380,8 @@ async function findGoogleDescription(book: {
   const title = normalizeTitle(book.title);
   const match = volumes.find(
     ({ volumeInfo }) =>
-      volumeInfo.description && normalizeTitle(volumeInfo.title ?? "") === title,
+      volumeInfo.description &&
+      normalizeTitle(volumeInfo.title ?? "") === title,
   );
   return match?.volumeInfo.description;
 }

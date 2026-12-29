@@ -76,7 +76,10 @@ export function BookFinder({
       return;
     }
     setSearch({ status: "loading" });
-    timerRef.current = window.setTimeout(() => runSearch(trimmed), TYPING_PAUSE);
+    timerRef.current = window.setTimeout(
+      () => runSearch(trimmed),
+      TYPING_PAUSE,
+    );
   }
 
   async function runSearch(text: string) {
@@ -210,7 +213,9 @@ export function BookFinder({
             >
               <BookSummary book={book} />
               {isInList(book) && (
-                <span className="shrink-0 text-xs text-muted">In this list</span>
+                <span className="shrink-0 text-xs text-muted">
+                  In this list
+                </span>
               )}
             </li>
           ))}

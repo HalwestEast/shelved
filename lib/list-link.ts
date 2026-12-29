@@ -28,6 +28,8 @@ export function getListCard({
 }: Pick<BookList, "id" | "updatedAt" | "owner">) {
   // The picture is kept forever, so everything that can change it is in the
   // address: the list, and the name of its owner.
-  const version = [Date.parse(updatedAt), owner?.name].filter(Boolean).join("-");
+  const version = [Date.parse(updatedAt), owner?.name]
+    .filter(Boolean)
+    .join("-");
   return `/lists/${id}/card?${new URLSearchParams({ v: version })}`;
 }
