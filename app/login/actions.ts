@@ -22,8 +22,14 @@ function readForm(data: FormData) {
   };
 }
 
-function explain(code: string | undefined) {
-  return MESSAGES[code ?? ""] ?? "That didn’t work. Please try again.";
+function explain(code: string | undefined, reason: string | undefined) {
+  const message = MESSAGES[code ?? ""];
+  if (message) return message;
+  // Visitors can't do anything about these, so the reason goes to the log of the
+  // server. "Invalid origin" means that the address of this site isn't one of
+  // Neon's trusted domains yet: neon neon-auth domain add https://example.com
+  console.error("Neon Auth refused a login or a new account:", code, reason);
+  return "That didn’t work. Please try again.";
 }
 
 /** Runs on the server when someone sends the login form. */
@@ -33,7 +39,9 @@ export async function logIn(
 ): Promise<LoginState> {
   const { name, email, password } = readForm(data);
   const { error } = await auth.signIn.email({ email, password });
-  if (error) return { message: explain(error.code), name, email };
+  if (error) {
+    return { message: explain(error.code, error.message), name, email };
+  }
   redirect("/lists/new");
 }
 
@@ -51,7 +59,7 @@ export async function signUp(
     // The SDK gives a taken email the same code as other invalid answers.
     const isTaken = /already exists/i.test(error.message ?? "");
     const code = isTaken ? "user_already_exists" : error.code;
-    return { message: explain(code), name, email };
+    return { message: explain(code, error.message), name, email };
   }
   redirect("/lists/new");
 }

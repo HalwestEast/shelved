@@ -40,18 +40,6 @@ function Bar({ className }: { className: string }) {
   );
 }
 
-/** "Log in" or "Profile" in the header. */
-export function AccountLinkSkeleton() {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex h-10 animate-pulse items-center px-2 text-xs motion-reduce:animate-none"
-    >
-      <Bar className="w-12" />
-    </span>
-  );
-}
-
 /** See ListsOverview. */
 export function ListsOverviewSkeleton({
   count = 6,

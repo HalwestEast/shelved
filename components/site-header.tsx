@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AccountLink } from "@/components/account-link";
 import { ListsMenu } from "@/components/lists-menu";
-import { AccountLinkSkeleton } from "@/components/skeletons";
 
 // Boska Bold, from fontshare.com. Its licence is free for every website, but
 // doesn't allow sharing the file itself, such as in a public repository.
@@ -29,8 +28,9 @@ export function SiteHeader() {
           Shelved
         </Link>
         <div className="flex items-center gap-2">
-          {/* Only this waits for the session. The rest of the page doesn't. */}
-          <Suspense fallback={<AccountLinkSkeleton />}>
+          {/* Only this waits for the session. It has no skeleton, because most
+              visitors get nothing here, and it doesn't move the menu. */}
+          <Suspense>
             <AccountLink />
           </Suspense>
           <ListsMenu />

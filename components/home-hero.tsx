@@ -1,13 +1,20 @@
 import localFont from "next/font/local";
 import Link from "next/link";
+import { ThinNearMouse } from "@/components/thin-near-mouse";
 
-// Sentient Regular, from fontshare.com, with the same licence as the logo's font
-// in site-header.tsx.
+// Sentient with every weight from 200 to 700, from fontshare.com. It has the same
+// licence as the logo's font in site-header.tsx.
 const sentient = localFont({
-  src: "../app/fonts/sentient-regular.woff2",
-  weight: "400",
+  src: "../app/fonts/sentient-variable.woff2",
+  weight: "200 700",
   adjustFontFallback: "Times New Roman",
 });
+
+const HEADLINE = [
+  "Discover great books,",
+  "create and share",
+  "your own lists",
+];
 
 /**
  * The text on the homepage. On wide screens it lies on top of the books,
@@ -20,11 +27,9 @@ export function HomeHero() {
       {/* The text grows with the screen (vw), so it always fits between the
           books. */}
       <h1
-        className={`text-[clamp(1.75rem,8.6vw,2.25rem)] leading-[1.08] font-normal tracking-tight md:text-[clamp(1.875rem,3.9vw,4rem)] ${sentient.className}`}
+        className={`text-[clamp(1.5rem,8.2vw,2.25rem)] leading-[1.08] tracking-tight md:text-[clamp(1.875rem,3.9vw,4rem)] ${sentient.className}`}
       >
-        <span className="block">Discover great books, </span>
-        <span className="block">create and share </span>
-        <span className="block">your own lists</span>
+        <ThinNearMouse lines={HEADLINE} />
       </h1>
       <Link
         href="/lists"
