@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { BookSummary } from "@/components/book-summary";
+import { BookRowsSkeleton } from "@/components/skeletons";
 import type { SearchResult } from "@/lib/books";
 import { bookKey, toListBook, type ListBook } from "@/lib/lists";
 
@@ -192,6 +193,7 @@ export function BookFinder({
               ? "No results."
               : `${results.length} results from ${search.source}`)}
         </p>
+        {search.status === "loading" && <BookRowsSkeleton />}
         <ul id={menuId} role="listbox" aria-label="Search results">
           {results.map((book, index) => (
             <li

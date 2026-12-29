@@ -12,7 +12,7 @@
 
 <!--
   Open this page once. It removes the old example lists from this browser and
-  adds the lists below. Your own lists stay as they are, and a list that is
+  adds the lists below. After that, your profile offers to move them to it. Your own lists stay as they are, and a list that is
   already there is not added again.
 
   A copy of the removed lists is kept in this browser. To put them back, open
@@ -573,7 +573,7 @@
 </script>
 <script>
   try {
-    const KEY = "shelved:lists"; // the same place as in lib/lists.ts
+    const KEY = "shelved:lists"; // the same place as in lib/browser-lists.ts
     const REMOVED_KEY = "shelved:removed-lists";
     const read = (key) => {
       const lists = JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -605,7 +605,7 @@
       localStorage.setItem(REMOVED_KEY, JSON.stringify([...old, ...missing(removed, old)]));
       localStorage.setItem(KEY, JSON.stringify([...added, ...own]));
     }
-    location.replace("/lists");
+    location.replace("/profile");
   } catch (error) {
     document.getElementById("message").textContent =
       "Nothing was changed: " + error.message;

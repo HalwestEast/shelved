@@ -1,15 +1,18 @@
 import { loadSpineColors } from "@/lib/cover-color";
 import { getCoverUrl } from "@/lib/cover-url";
-import { replaceCovers, type ListBook } from "@/lib/lists";
+import type { ListBook } from "@/lib/lists";
 
 // How many books to ask about at once.
 const BATCH_SIZE = 40;
 
 /**
- * Gives saved books the default cover from Hardcover, when they have another
- * one. It only finds something the first time.
+ * Looks for books that were saved with another cover than the default one on
+ * Hardcover. Gives the better covers to `onFound`, by the id of the book.
  */
-export async function restoreCovers(books: ListBook[]) {
+export async function restoreCovers(
+  books: ListBook[],
+  onFound: (covers: Map<string, string>) => void,
+) {
   const onHardcover = books.filter(({ source }) => source === "Hardcover");
   const ids = [...new Set(onHardcover.map(({ id }) => id))];
   for (let i = 0; i < ids.length; i += BATCH_SIZE) {
@@ -34,6 +37,7 @@ export async function restoreCovers(books: ListBook[]) {
         return works ? [change] : [];
       }),
     );
-    replaceCovers(new Map(loaded.flat()));
+    const covers = new Map(loaded.flat());
+    if (covers.size > 0) onFound(covers);
   }
 }

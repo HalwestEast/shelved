@@ -14,7 +14,12 @@ const LINKS = [
   {
     href: "/lists",
     title: "Explore lists",
-    text: "Look through all the lists.",
+    text: "From the New York Times, Goodreads and more.",
+  },
+  {
+    href: "/profile",
+    title: "Your lists",
+    text: "All on your profile, ready to share.",
   },
 ];
 

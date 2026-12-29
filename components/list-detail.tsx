@@ -1,51 +1,99 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { publishList } from "@/app/lists/actions";
 import { BookModal } from "@/components/book-modal";
 import { BookText } from "@/components/book-summary";
 import { Icon } from "@/components/icon";
-import { ListNotFound } from "@/components/list-not-found";
 import { ListShelf } from "@/components/list-shelf";
 import { Poster } from "@/components/poster";
+import { ShareButton } from "@/components/share-button";
 import { ViewToggle, type View } from "@/components/view-toggle";
 import { preloadDescriptions } from "@/lib/descriptions";
 import { useCoverFlip } from "@/lib/hooks/use-cover-flip";
+import { getListCard, getListPath, LIST_VIEWS } from "@/lib/list-link";
 import { restoreCovers } from "@/lib/restore-covers";
-import {
-  bookKey,
-  countBooks,
-  useLists,
-  type BookList,
-  type ListBook,
-} from "@/lib/lists";
+import { bookKey, countBooks, type BookList, type ListBook } from "@/lib/lists";
 import { timeAgo } from "@/lib/time-ago";
 
-export function ListDetail({ id }: { id: string }) {
-  const lists = useLists();
+const LINK =
+  "text-foreground underline decoration-1 underline-offset-4 cursor-pointer";
 
-  if (!lists) return <p>Loading…</p>;
+export function ListDetail({
+  list,
+  initialView,
+  canEdit,
+  canPublish,
+}: {
+  list: BookList;
+  /** The view in the address of the page. */
+  initialView: View;
+  canEdit: boolean;
+  canPublish: boolean;
+}) {
+  const { id, name, owner, source } = list;
+  const [view, setView] = useState(initialView);
+  const path = getListPath(id, view);
 
-  const list = lists.find((candidate) => candidate.id === id);
-  if (!list) return <ListNotFound />;
+  // Keep the view in the address the same as on the page. This doesn't load
+  // anything, and the Back button still goes to the page before this one.
+  useEffect(() => {
+    if (location.pathname + location.search !== path) {
+      history.replaceState(null, "", path);
+    }
+  }, [path]);
 
   return (
     <article>
       <Link
-        href="/lists"
+        href={owner && !list.published ? `/u/${owner.username}` : "/lists"}
         className="-mt-2 mb-4 inline-flex h-9 items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
       >
         <Icon name="back" />
-        <span>
-          Back<span className="sr-only"> to lists</span>
-        </span>
+        {owner && !list.published ? <bdi>{owner.name}</bdi> : "All lists"}
       </Link>
-      <h1
-        dir="auto"
-        className="text-3xl font-light tracking-tight wrap-break-word"
-      >
-        {list.name}
-      </h1>
+      <div className="flex items-start justify-between gap-6">
+        <h1
+          dir="auto"
+          className="min-w-0 text-3xl font-light tracking-tight wrap-break-word"
+        >
+          {name}
+        </h1>
+        <ShareButton title={name} path={path} card={getListCard(list)} />
+      </div>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+        {owner && (
+          <span>
+            By{" "}
+            <Link href={`/u/${owner.username}`} className={LINK}>
+              <bdi>{owner.name}</bdi>
+            </Link>
+          </span>
+        )}
+        {source && (
+          <span>
+            From{" "}
+            <a href={source.url} target="_blank" className={LINK}>
+              {source.name}
+            </a>
+          </span>
+        )}
+        {canEdit && (
+          <Link href={`/lists/${id}/edit`} className={LINK}>
+            Edit
+          </Link>
+        )}
+        {canPublish && (
+          <form action={publishList.bind(null, id, !list.published)}>
+            <button className={LINK}>
+              {list.published
+                ? "Take off the lists page"
+                : "Put on the lists page"}
+            </button>
+          </form>
+        )}
+      </p>
       {list.description && (
         <p
           dir="auto"
@@ -55,31 +103,53 @@ export function ListDetail({ id }: { id: string }) {
         </p>
       )}
 
-      <Books list={list} />
+      <Books list={list} view={view} onViewChange={setView} />
     </article>
   );
 }
 
 /** The line of settings and the books below it. */
-function Books({ list }: { list: BookList }) {
-  const [view, setView] = useState<View>("shelf");
+function Books({
+  list,
+  view,
+  onViewChange,
+}: {
+  list: BookList;
+  view: View;
+  onViewChange: (view: View) => void;
+}) {
   // The book that is pulled out of the shelf, once one has been chosen.
   const [openId, setOpenId] = useState<string | null>(null);
-  const [sound, setSound] = useState(false);
   const [details, setDetails] = useState<ListBook | null>(null);
+  const [sound, setSound] = useState(false);
+  const [betterCovers, setBetterCovers] = useState(new Map<string, string>());
   const { stageRef, flip } = useCoverFlip();
+
+  const books = useMemo(
+    () =>
+      list.books.map((book) =>
+        book.source === "Hardcover" && betterCovers.has(book.id)
+          ? { ...book, cover: betterCovers.get(book.id) }
+          : book,
+      ),
+    [list.books, betterCovers],
+  );
 
   useEffect(() => {
     preloadDescriptions(list.books);
     // If this fails, the books keep the covers they have.
-    restoreCovers(list.books).catch(() => {});
+    restoreCovers(list.books, (found) =>
+      setBetterCovers((current) => new Map([...current, ...found])),
+    ).catch(() => {});
   }, [list.books]);
 
   return (
     <>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 border-y border-line py-1 text-sm text-muted">
         <p className="py-2">
-          {countBooks(list)} · Updated {timeAgo(list.updatedAt)}
+          {countBooks(books.length)} · Updated{" "}
+          {/* The server can be in another time zone, where it is another day. */}
+          <span suppressHydrationWarning>{timeAgo(list.updatedAt)}</span>
         </p>
         <div className="flex">
           {view === "shelf" && (
@@ -95,21 +165,19 @@ function Books({ list }: { list: BookList }) {
             </button>
           )}
           <ViewToggle
-            views={["shelf", "grid", "list"]}
+            views={LIST_VIEWS}
             value={view}
-            onChange={(next) => flip(() => setView(next))}
+            onChange={(next) => flip(() => onViewChange(next))}
           />
         </div>
       </div>
 
       <div ref={stageRef} className="relative">
-        {list.books.length === 0 && (
-          <p className="mt-8 text-muted">No books yet.</p>
-        )}
+        {books.length === 0 && <p className="mt-8 text-muted">No books yet.</p>}
 
         {view === "shelf" && (
           <ListShelf
-            books={list.books}
+            books={books}
             ranked={list.ranked}
             openId={openId}
             onOpen={setOpenId}
@@ -126,7 +194,7 @@ function Books({ list }: { list: BookList }) {
                 : "divide-y divide-line"
             }
           >
-            {list.books.map((book, index) => (
+            {books.map((book, index) => (
               <li
                 key={bookKey(book)}
                 data-line

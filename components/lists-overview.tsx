@@ -1,28 +1,9 @@
-"use client";
-
 import Link from "next/link";
 import { Poster } from "@/components/poster";
-import { countBooks, useLists, type BookList } from "@/lib/lists";
+import { countBooks, SUMMARY_COVERS, type ListSummary } from "@/lib/lists";
 
-const STACK_SIZE = 5;
-
-export function ListsOverview() {
-  const lists = useLists();
-
-  if (!lists) return <p>Loading…</p>;
-  if (lists.length === 0) {
-    return (
-      <p className="text-muted">
-        No lists yet.{" "}
-        <Link
-          href="/lists/new"
-          className="text-foreground underline decoration-1 underline-offset-4"
-        >
-          Create one
-        </Link>
-      </p>
-    );
-  }
+export function ListsOverview({ lists }: { lists: ListSummary[] }) {
+  if (lists.length === 0) return <p className="text-muted">No lists yet.</p>;
 
   return (
     <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -35,7 +16,7 @@ export function ListsOverview() {
   );
 }
 
-function ListCard({ list }: { list: BookList }) {
+function ListCard({ list }: { list: ListSummary }) {
   return (
     <Link href={`/lists/${list.id}`} className="group block">
       <CoverStack list={list} />
@@ -45,7 +26,10 @@ function ListCard({ list }: { list: BookList }) {
       >
         {list.name}
       </h2>
-      <p className="mt-1 text-sm text-muted tabular-nums">{countBooks(list)}</p>
+      <p className="mt-1 text-sm text-muted tabular-nums">
+        {countBooks(list.bookCount)}
+        {!list.onProfile && " · Only with the link"}
+      </p>
       {list.description && (
         <p
           dir="auto"
@@ -61,19 +45,19 @@ function ListCard({ list }: { list: BookList }) {
 // The first covers, each partly behind the one before it. Each cover is 1/4 of
 // the width, and the other four share what is left. A short list is filled up
 // with empty covers.
-function CoverStack({ list }: { list: BookList }) {
+function CoverStack({ list }: { list: ListSummary }) {
   return (
     <div aria-hidden="true" className="relative isolate aspect-8/3">
-      {Array.from({ length: STACK_SIZE }, (_, index) => (
+      {Array.from({ length: SUMMARY_COVERS }, (_, index) => (
         <div
           key={index}
           className="absolute inset-y-0 w-1/4 shadow-[2px_0_6px_rgb(0_0_0/0.35)]"
           style={{
-            insetInlineStart: `${(index * 75) / (STACK_SIZE - 1)}%`,
-            zIndex: STACK_SIZE - index,
+            insetInlineStart: `${(index * 75) / (SUMMARY_COVERS - 1)}%`,
+            zIndex: SUMMARY_COVERS - index,
           }}
         >
-          <Poster src={list.books[index]?.cover} sizes="90px" />
+          <Poster src={list.covers[index] ?? undefined} sizes="90px" />
         </div>
       ))}
     </div>

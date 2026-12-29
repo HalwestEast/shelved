@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Bookshelf } from "@/components/motion/bookshelf";
+import { ShelfSkeleton } from "@/components/skeletons";
 import {
   loadSpineColors,
   PLAIN_SPINE,
@@ -63,6 +64,15 @@ export function ListShelf({
   // There is always one book pulled out.
   const open = books.find((book) => bookKey(book) === openId) ?? books[0];
   const shownId = open ? bookKey(open) : null;
+
+  // The server doesn't know how wide the shelf is, so it draws a grey one.
+  if (width === 0 && books.length > 0) {
+    return (
+      <div ref={ref}>
+        <ShelfSkeleton count={books.length} />
+      </div>
+    );
+  }
 
   return (
     <div ref={ref} data-shelf className="pt-6">

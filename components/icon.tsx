@@ -6,7 +6,9 @@ const PATHS = {
   grip: "M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01",
   trash: "M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5 5 13h6l.5-8.5M7 7v3.5M9 7v3.5",
   chevron: "m4 6.5 4 4 4-4",
+  plus: "M8 3v10M3 8h10",
   back: "M13 8H3M7 4 3 8l4 4",
+  share: "M8 10V2M5 4.8 8 2l3 2.8M5 7H3.5v6.5h9V7H11",
   soundOn: "M2.5 6.5v3h2L8 12V4L4.5 6.5zM10.5 6a3 3 0 0 1 0 4M12.2 4.2a5.5 5.5 0 0 1 0 7.6",
   soundOff: "M2.5 6.5v3h2L8 12V4L4.5 6.5zM10.5 6.5l3 3M13.5 6.5l-3 3",
 };

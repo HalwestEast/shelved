@@ -7,7 +7,7 @@ export function ListNotFound() {
         List not found
       </h1>
       <p className="mt-4 text-muted">
-        Lists are saved only in the browser where they were made.
+        It may have been deleted. Ask the person who sent you the link.
       </p>
       <Link
         href="/lists"

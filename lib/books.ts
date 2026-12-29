@@ -224,7 +224,8 @@ export async function searchHardcover(query: string): Promise<Book[]> {
   return (data?.search?.results?.hits ?? []).map(({ document }) => ({
     id: String(document.id),
     title: document.title,
-    authors: document.author_names ?? [],
+    // Someone with two roles, such as editor and writer, is in here twice.
+    authors: [...new Set(document.author_names ?? [])],
     year: document.release_year?.toString(),
     cover: document.image?.url || undefined,
     description: document.description?.trim() || undefined,

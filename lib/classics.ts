@@ -4,8 +4,10 @@ type Classic = Pick<Book, "id" | "title" | "authors" | "year" | "pages" | "genre
   cover: string;
 };
 
-// The books on the homepage, in order. The ids, covers
-// and page counts are from Hardcover.
+// The books on the homepage, in order. The ids, covers and page counts are from
+// Hardcover. The covers are from Penguin, except the famous blue one of The Great
+// Gatsby. On wide screens the books take turns on the left and the right, so keep
+// an even number.
 export const CLASSICS: Classic[] = [
   {
     id: "379647",
@@ -22,169 +24,50 @@ export const CLASSICS: Classic[] = [
     title: "The Odyssey",
     authors: ["Homer"],
     year: "8th century BC",
-    pages: 300,
+    pages: 541,
     genres: ["Classics"],
     cover:
-      "https://assets.hardcover.app/edition/6114921/6cf9eff4-26ad-4dba-9aee-99ccd22ed73f.jpg",
+      "https://assets.hardcover.app/edition/27665794/e1cee359-68d9-4580-92ed-4000a4eb9f92.jpg",
   },
   {
-    id: "318294",
-    title: "The Prophet",
-    authors: ["Kahlil Gibran"],
-    year: "1923",
-    pages: 240,
-    genres: ["Philosophy", "Poetry", "Mysticism"],
+    id: "748391",
+    title: "Don Quixote",
+    authors: ["Miguel de Cervantes"],
+    year: "1605",
+    pages: 1056,
+    genres: ["Classics"],
     cover:
-      "https://assets.hardcover.app/external_data/4176007/6943a366d4865d6880a4b5970777cfac0caec946.jpeg",
-  },
-  {
-    id: "428657",
-    title: "Dracula",
-    authors: ["Bram Stoker"],
-    year: "1897",
-    pages: 408,
-    genres: ["Horror"],
-    cover:
-      "https://assets.hardcover.app/edition/32347806/7c660df9-8073-4138-9664-b6adb8f4ad98.jpg",
+      "https://assets.hardcover.app/edition/11175541/fc91ebe0-fd97-4b18-a4d7-b3fc69a343de.jpg",
   },
   {
     id: "1973931",
     title: "War and Peace",
     authors: ["Leo Tolstoy"],
     year: "1869",
-    pages: 1273,
+    pages: 1440,
     genres: ["Classics", "Historical Fiction", "Literary Fiction"],
     cover:
-      "https://assets.hardcover.app/external_data/47702565/54136f544a08e4514b6d24b63a4773fe5c04e771.jpeg",
+      "https://assets.hardcover.app/edition/26602243/7d12116ab836cfd0c807a1027f55f552831f7774.jpeg",
   },
   {
-    id: "432366",
-    title: "The Arabian Nights",
-    authors: ["Anonymous"],
-    pages: 436,
-    genres: ["Classics", "Adventure", "Fantasy"],
+    id: "71168",
+    title: "Emma",
+    authors: ["Jane Austen"],
+    year: "1815",
+    pages: 512,
+    genres: ["Classics", "Romance", "Historical Fiction"],
     cover:
-      "https://assets.hardcover.app/edition/25721039/084ea7b29bfd974ba84f7c5eaf2093a3b3f3de52.jpeg",
-  },
-  {
-    id: "1788666",
-    title: "Moby Dick",
-    authors: ["Herman Melville"],
-    year: "1851",
-    pages: 549,
-    genres: ["Classics", "Adventure", "Literary Fiction"],
-    cover:
-      "https://assets.hardcover.app/edition/32295172/c9f8766e-8705-4057-884b-8331ebe1bd3b.jpg",
-  },
-  {
-    id: "374551",
-    title: "Little Women",
-    authors: ["Louisa May Alcott"],
-    year: "1868",
-    pages: 818,
-    genres: ["Classics", "Juvenile Fiction", "Family"],
-    cover:
-      "https://assets.hardcover.app/edition/26091088/6c8ca035efb9e9dbed40a7f45c64aaa924c2b578.jpeg",
+      "https://assets.hardcover.app/edition/14518933/7b42d281-fcaa-48c2-9370-0a82b9b0d57d.jpg",
   },
   {
     id: "377193",
     title: "The Great Gatsby",
     authors: ["F. Scott Fitzgerald"],
     year: "1925",
-    pages: 180,
+    pages: 208,
     genres: ["Classics", "Literary Fiction", "Romance"],
     cover:
-      "https://assets.hardcover.app/edition/20216419/2a81c52c-7cf2-4477-9bfc-726d0c69f43e.jpg",
-  },
-  {
-    id: "30606",
-    title: "The Divine Comedy",
-    authors: ["Dante Alighieri"],
-    year: "1321",
-    pages: 798,
-    genres: ["Poetry", "Classics", "History"],
-    cover:
-      "https://assets.hardcover.app/edition/13043033/2aa47f6a47cb028dd5fafac0f5b8ffd81dd01d79.jpeg",
-  },
-  {
-    id: "374377",
-    title: "Alice's Adventures in Wonderland",
-    authors: ["Lewis Carroll"],
-    year: "1865",
-    pages: 106,
-    genres: ["Children's Literature", "Classics"],
-    cover:
-      "https://assets.hardcover.app/edition/32806710/fe0c3d9c2e0abadb4c34221a5eec4f342a184e0d.jpeg",
-  },
-  {
-    id: "69861",
-    title: "Palace Walk",
-    authors: ["Naguib Mahfouz"],
-    year: "1956",
-    pages: 508,
-    genres: ["Classics", "History", "Historical Fiction"],
-    cover:
-      "https://assets.hardcover.app/external_data/3507398/d5514e84a8e722fcdc154cf5de154cfa10db2b8e.jpeg",
-  },
-  {
-    id: "382607",
-    title: "Treasure Island",
-    authors: ["Robert Louis Stevenson"],
-    year: "1883",
-    pages: 352,
-    genres: ["Adventure", "Classics", "Young Adult"],
-    cover:
-      "https://assets.hardcover.app/edition/14503652/b6355bd8-dc95-40bd-8da7-15fd2d3de1de.jpg",
-  },
-  {
-    id: "428716",
-    title: "The Iliad",
-    authors: ["Homer"],
-    year: "8th century BC",
-    pages: 267,
-    genres: ["Classics", "Mythology"],
-    cover:
-      "https://assets.hardcover.app/editions/30427811/9420789400127984.jpg",
-  },
-  {
-    id: "386401",
-    title: "Wuthering Heights",
-    authors: ["Emily Brontë"],
-    year: "1847",
-    pages: 432,
-    genres: ["Classics", "Romance", "Literary Fiction"],
-    cover:
-      "https://assets.hardcover.app/external_data/4267399/1b604fb711d4277282628e58e599a5fc3425cf77.jpeg",
-  },
-  {
-    id: "386180",
-    title: "Jane Eyre",
-    authors: ["Charlotte Brontë"],
-    year: "1847",
-    pages: 555,
-    genres: ["Classics", "Romance", "Young Adult Fiction"],
-    cover:
-      "https://assets.hardcover.app/external_data/41549656/aa8022ec54a9cd5440302f413ed9deb3b401e318.jpeg",
-  },
-  {
-    id: "3125006",
-    title: "Crime and Punishment",
-    authors: ["Fyodor Dostoevsky"],
-    year: "1866",
-    pages: 488,
-    genres: ["Classics", "Literary Fiction"],
-    cover:
-      "https://assets.hardcover.app/external_data/4678379/7d936e638f75399d7e5d695a1383f9a884030527.jpeg",
-  },
-  {
-    id: "436692",
-    title: "The Picture of Dorian Gray",
-    authors: ["Oscar Wilde"],
-    year: "1890",
-    pages: 305,
-    genres: ["Classics", "Gothic", "Horror"],
-    cover:
-      "https://assets.hardcover.app/edition/31911557/6e0e7989-20c2-4aec-bcfd-5639451ce779.jpg",
+      "https://assets.hardcover.app/edition/30404398/41ebc8e2cf0d783e0a4ac9c8f721ca14d3f4c3a3.jpeg",
   },
   {
     id: "473869",
@@ -195,6 +78,66 @@ export const CLASSICS: Classic[] = [
     genres: ["Classics", "Historical Fiction", "Adventure"],
     cover:
       "https://assets.hardcover.app/external_data/4048364/256e623e2bd120ab3de48208a59c0a0b58ea97f2.jpeg",
+  },
+  {
+    id: "386180",
+    title: "Jane Eyre",
+    authors: ["Charlotte Brontë"],
+    year: "1847",
+    pages: 578,
+    genres: ["Classics", "Romance", "Young Adult Fiction"],
+    cover:
+      "https://assets.hardcover.app/editions/19926901/6245831594608033-59701670.jpg",
+  },
+  {
+    id: "252646",
+    title: "Persuasion",
+    authors: ["Jane Austen"],
+    year: "1817",
+    pages: 289,
+    genres: ["Classics", "Romance"],
+    cover:
+      "https://assets.hardcover.app/edition/17833242/9a0ca206fd941fdf453f3422c61cfe32a8564e30.jpeg",
+  },
+  {
+    id: "428716",
+    title: "The Iliad",
+    authors: ["Homer"],
+    year: "8th century BC",
+    pages: 705,
+    genres: ["Classics", "Mythology"],
+    cover:
+      "https://assets.hardcover.app/edition/4128133/a4a63ba16bd1f8a082295fa44c33b07a7774946d.jpeg",
+  },
+  {
+    id: "376783",
+    title: "Anna Karenina",
+    authors: ["Leo Tolstoy"],
+    year: "1878",
+    pages: 818,
+    genres: ["Classics", "Literary Fiction", "Historical Fiction"],
+    cover:
+      "https://assets.hardcover.app/book/376783/a61250d9-afc9-4c0b-b1dd-5a175ffe2fc6.jpeg",
+  },
+  {
+    id: "56717",
+    title: "Sense and Sensibility",
+    authors: ["Jane Austen"],
+    year: "1811",
+    pages: 454,
+    genres: ["Classics", "Romance", "Historical Fiction"],
+    cover:
+      "https://assets.hardcover.app/edition/30537314/018126ddee23d4a39aeb38a025fc1ae457453c29.jpeg",
+  },
+  {
+    id: "209345",
+    title: "Northanger Abbey",
+    authors: ["Jane Austen"],
+    year: "1817",
+    pages: 321,
+    genres: ["Classics"],
+    cover:
+      "https://assets.hardcover.app/edition/12509511/a1071731f8c5c7f3de0bf39cbfe32c6c6509aa30.jpeg",
   },
   {
     id: "212258",

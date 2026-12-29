@@ -1,0 +1,5206 @@
+[
+  {
+    "id": "7e24c9b05f8a613d",
+    "name": "Lit Hub: 42 favorite books of 2026",
+    "description": "The new books that the staff of Literary Hub loved in 2026, from novels to memoirs and history. In the order in which they came out.",
+    "ranked": false,
+    "sourceName": "Literary Hub",
+    "sourceUrl": "https://lithub.com/lit-hubs-42-favorite-books-of-2026/",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "1997977",
+        "title": "Lost Lambs",
+        "authors": [
+          "Madeline Cash"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32166124/c62142115190f0fd176dea4fa9c5255d768527b6.jpeg",
+        "genres": [
+          "Contemporary",
+          "Humor",
+          "Family"
+        ],
+        "pages": 336
+      },
+      {
+        "source": "Hardcover",
+        "id": "2360970",
+        "title": "The End of Romance",
+        "authors": [
+          "Lily Meyer"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32621767/782ac3be8397d4d04c3df0d9911634372d27f3a3.jpeg",
+        "genres": [
+          "Fiction; Literary; Romance"
+        ],
+        "pages": 337
+      },
+      {
+        "source": "Hardcover",
+        "id": "2424995",
+        "title": "A Hymn to Life",
+        "authors": [
+          "Gisèle Pelicot"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/2513396/4f15b76bac4fec931d06b6779dd8504b5ee071ff.jpeg",
+        "genres": [
+          "Biography & Autobiography",
+          "Biography; Memoir; Non-Fiction; Politics",
+          "Memoirs"
+        ],
+        "pages": 256
+      },
+      {
+        "source": "Hardcover",
+        "id": "2482663",
+        "title": "Floodlines",
+        "authors": [
+          "Saleem Haddad"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32772634/1815859628fa49f5834f7feeee209e418ce1a9a4.jpeg",
+        "genres": [
+          "War",
+          "Family & Relationships"
+        ],
+        "pages": 339
+      },
+      {
+        "source": "Hardcover",
+        "id": "862168",
+        "title": "Konfidenz",
+        "authors": [
+          "Ariel Dorfman"
+        ],
+        "year": "1994",
+        "cover": "https://assets.hardcover.app/edition/30878610/34f80325cd2eacc3465d64d398fa99d600208d9d.jpeg",
+        "genres": [
+          "Classics",
+          "War",
+          "Fiction; Mystery; Crime; & Thriller"
+        ],
+        "pages": 196
+      },
+      {
+        "source": "Hardcover",
+        "id": "2365901",
+        "title": "Night Night Fawn",
+        "authors": [
+          "Jordy Rosenberg"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32627038/33c7b153-d424-4be8-b006-3ce2181a10a7.jpg",
+        "genres": [
+          "Historical Fiction",
+          "World Literature",
+          "LGBTQ"
+        ],
+        "pages": 304
+      },
+      {
+        "source": "Hardcover",
+        "id": "2079917",
+        "title": "Whidbey",
+        "authors": [
+          "T Kira Madden"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32269591/37814e6f-e627-4707-b8ff-9ff54644fc83.jpg",
+        "genres": [
+          "Mystery",
+          "Contemporary",
+          "Literary Fiction"
+        ],
+        "pages": 372
+      },
+      {
+        "source": "Hardcover",
+        "id": "2360673",
+        "title": "Paradiso 17",
+        "authors": [
+          "Hannah Lillith Assadi"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32621449/7e429339dad189390ff5154ad39282b83ad3b240.jpeg",
+        "genres": [
+          "Fiction; Historical; Literary",
+          "Biographical fiction",
+          "20th Century"
+        ],
+        "pages": 321
+      },
+      {
+        "source": "Hardcover",
+        "id": "2361215",
+        "title": "The Fountain",
+        "authors": [
+          "Casey Scieszka"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/2285854/a25e44ebc3a0f644c45002d1bddff0f14653a893.jpeg",
+        "genres": [
+          "Fantasy; Fiction; Literary",
+          "Fantasy",
+          "Science Fiction"
+        ]
+      },
+      {
+        "source": "Hardcover",
+        "id": "2079961",
+        "title": "Hexes of the Deadwood Forest",
+        "authors": [
+          "Agnieszka Szpila"
+        ],
+        "year": "2021",
+        "cover": "https://assets.hardcover.app/edition/33055695/5ff17a5f6c60bc37ae548060ddd2c3028cbf1af8.jpeg",
+        "genres": [
+          "Ecofeminism",
+          "Fiction; Literary",
+          "Novel"
+        ],
+        "pages": 368
+      },
+      {
+        "source": "Hardcover",
+        "id": "2156032",
+        "title": "Here Where We Live Is Our Country",
+        "authors": [
+          "Molly Crabapple"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32364983/e1fa29f3be18796dcc753d2287e5b5c66aa04914.jpeg",
+        "genres": [
+          "History",
+          "Politics",
+          "Biography"
+        ],
+        "pages": 453
+      },
+      {
+        "source": "Hardcover",
+        "id": "2440978",
+        "title": "Famesick",
+        "authors": [
+          "Lena Dunham"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32305491/c10870f0-e962-43d4-ab51-06a6b4b383a7.jpg",
+        "genres": [
+          "Memoir",
+          "Biography & Autobiography",
+          "Classics"
+        ],
+        "pages": 416
+      },
+      {
+        "source": "Hardcover",
+        "id": "2191217",
+        "title": "Permanence",
+        "authors": [
+          "Sophie Mackintosh"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32411725/baf9a78a13987b0f485f58043fa7d416fa15757a.jpeg",
+        "genres": [
+          "Fantasy",
+          "Science Fiction",
+          "Fiction; Literary; Speculative"
+        ],
+        "pages": 256
+      },
+      {
+        "source": "Google Books",
+        "id": "N_PZ0QEACAAJ",
+        "title": "Superliquid Water",
+        "authors": [
+          "Cécile Mainardi"
+        ],
+        "year": "2026",
+        "genres": []
+      },
+      {
+        "source": "Hardcover",
+        "id": "2156434",
+        "title": "Honey",
+        "authors": [
+          "Imani Thompson"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32365505/9652d48f-298f-4d0d-a523-82e411558f6e.jpg",
+        "genres": [
+          "Crime Fiction"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "2724240",
+        "title": "A Little Bit Bad",
+        "authors": [
+          "Cassandra Neyenesch"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/3168523/e9ef2293e81835ce4ec193140bb4951ad9f440a8.jpeg",
+        "genres": [
+          "Fiction; Mystery; Crime; & Thriller"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "2103608",
+        "title": "Canon",
+        "authors": [
+          "Paige Lewis"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32298997/fee8a2bb-6d27-4a30-b79d-3c6c88563a5a.jpg",
+        "genres": [
+          "LGBTQ",
+          "Science Fiction",
+          "Adventure"
+        ],
+        "pages": 480
+      },
+      {
+        "source": "Hardcover",
+        "id": "2191142",
+        "title": "Waiting on a Friend",
+        "authors": [
+          "Natalie Adler"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/4928012/96e1e5a88082ec36425798f4005033711b5116ec.jpeg",
+        "genres": [
+          "LGBTQ",
+          "Fiction; LGBTQ Stories; Literary; Speculative"
+        ],
+        "pages": 288
+      },
+      {
+        "source": "Google Books",
+        "id": "CnmDEQAAQBAJ",
+        "title": "What Came West",
+        "authors": [
+          "Josh Weil"
+        ],
+        "year": "2026",
+        "cover": "https://books.google.com/books/content?id=CnmDEQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [
+          "Fiction; Historical; Literary"
+        ],
+        "pages": 511
+      },
+      {
+        "source": "Hardcover",
+        "id": "2220458",
+        "title": "Land",
+        "authors": [
+          "Maggie O'Farrell"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32588396/5405ab31e447e5a72433f7b59539ade845ef0a5a.jpeg",
+        "genres": [
+          "Fiction; Historical; Literary",
+          "Literary Fiction",
+          "Audiobook"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "1779703",
+        "title": "Waist Deep",
+        "authors": [
+          "Linea Maja Ernst"
+        ],
+        "year": "2024",
+        "cover": "https://assets.hardcover.app/edition/32383901/e0ed5a20bc2a1e27a54934277167514044e8ba16.jpeg",
+        "genres": [
+          "LGBTQ"
+        ],
+        "pages": 224
+      },
+      {
+        "source": "Hardcover",
+        "id": "2637839",
+        "title": "Fires in the Night",
+        "authors": [
+          "Matthew Wolfe"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32943526/7dfb3869-8490-404d-9068-8466dbf41363.jpg",
+        "genres": [
+          "True crime",
+          "Investigative Journalism; Non-Fiction; Politics; True Crime"
+        ],
+        "pages": 368
+      },
+      {
+        "source": "Hardcover",
+        "id": "2661152",
+        "title": "Learning",
+        "authors": [
+          "Courtney Bush"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/33530472/03395cff-fe7f-45de-a27b-50434afde194.png",
+        "genres": [],
+        "pages": 183
+      },
+      {
+        "source": "Hardcover",
+        "id": "3060745",
+        "title": "An Attempted Bibliography of the Works of Barbara Livesey",
+        "authors": [
+          "Stephen George Wallis"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/4456661/f2df409339ea1176b524166514b151d4f6373e2f.jpeg",
+        "genres": [],
+        "pages": 96
+      },
+      {
+        "source": "Hardcover",
+        "id": "2653076",
+        "title": "Famous Men",
+        "authors": [
+          "Julie Buntin"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32960091/343550d5-665e-49af-8229-03dc0bc03990.jpg",
+        "genres": [
+          "Fiction; Literary"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "2904231",
+        "title": "Sex and Dissent",
+        "authors": [
+          "Meaghan Beatley"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/4205293/965169bb35ebe3f680d90b8fb893513caaf769aa.jpeg",
+        "genres": [],
+        "pages": 384
+      },
+      {
+        "source": "Hardcover",
+        "id": "2652854",
+        "title": "Sunrise",
+        "authors": [
+          "Téa Obreht"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32959869/04ec93b3-2b5e-452b-9835-d66e207564f8.jpg",
+        "genres": [
+          "Adventure",
+          "LGBTQ"
+        ],
+        "pages": 336
+      },
+      {
+        "source": "Hardcover",
+        "id": "2797070",
+        "title": "The Anniversary",
+        "authors": [
+          "Andrea Bajani"
+        ],
+        "year": "2025",
+        "cover": "https://assets.hardcover.app/external_data/4203086/ce02139b315d5adf74479991bf2634082884f0cd.jpeg",
+        "genres": [
+          "Fiction; Literary; Literature in Translation"
+        ],
+        "pages": 144
+      },
+      {
+        "source": "Hardcover",
+        "id": "3060007",
+        "title": "Like Swimmers",
+        "authors": [
+          "Dash Shaw"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/4453839/9ad7089a829e01962403140b8ae69b9b1a0e3b32.jpeg",
+        "genres": [],
+        "pages": 120
+      },
+      {
+        "source": "Hardcover",
+        "id": "3020337",
+        "title": "Seasons of Fury",
+        "authors": [
+          "Rozina Ali"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/4351559/fcbbb712333522e1cc8752bde2856f9a6f66a986.jpeg",
+        "genres": [],
+        "pages": 464
+      },
+      {
+        "source": "Hardcover",
+        "id": "2339821",
+        "title": "Saving the Fire",
+        "authors": [
+          "Itamar Vieira Junior"
+        ],
+        "year": "2023",
+        "cover": "https://assets.hardcover.app/external_data/4790732/f42027cc935d86451fa5bebee9cdd9afccd430db.jpeg",
+        "genres": [],
+        "pages": 298
+      },
+      {
+        "source": "Hardcover",
+        "id": "2467998",
+        "title": "The Disappearers",
+        "authors": [
+          "Marlon James"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/33121989/0114e19a6649e6a9e671fb4365de11d976aa9507.jpeg",
+        "genres": [
+          "Fiction / World Literature / Caribbean & West Indies",
+          "Fiction / LGBTQ+ / Gay",
+          "Fiction / Historical / 20th Century / General"
+        ],
+        "pages": 640
+      },
+      {
+        "source": "Hardcover",
+        "id": "2443797",
+        "title": "Under Story",
+        "authors": [
+          "Chloe Benjamin"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/4307441/4f7cdfb2752d420e37067918672023e5e0d95b55.jpeg",
+        "genres": [
+          "Science Fiction",
+          "Fiction; Literary; Speculative"
+        ],
+        "pages": 512
+      },
+      {
+        "source": "Hardcover",
+        "id": "2569242",
+        "title": "Switzy",
+        "authors": [
+          "Emma Cline"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/33121271/6b6425ea-9f95-4265-89de-039ab98ce04b.jpg",
+        "genres": [
+          "Psychological",
+          "Literary Fiction"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "2643543",
+        "title": "Wickhills",
+        "authors": [
+          "Premee Mohamed"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/3054393/08e4908c207db19ed5148a5a5042ad52f72da65e.jpeg",
+        "genres": []
+      },
+      {
+        "source": "Hardcover",
+        "id": "2418677",
+        "title": "May We Feed the King",
+        "authors": [
+          "Rebecca Perry"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32690745/11067094384dea511623d7a5314fc2cee889a97b.jpeg",
+        "genres": [],
+        "pages": 272
+      },
+      {
+        "source": "Hardcover",
+        "id": "2491080",
+        "title": "The True Confessions of First Lady Freeman",
+        "authors": [
+          "Deesha Philyaw"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32782772/0b11c703-b37b-4c32-9218-5a46748b779e.jpg",
+        "genres": [],
+        "pages": 432
+      },
+      {
+        "source": "Hardcover",
+        "id": "2652799",
+        "title": "Will and Attention",
+        "authors": [
+          "Meghan O'Gieblyn"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32959814/fb8a07db-2f63-4ad2-b098-e7b0b3d642c5.jpg",
+        "genres": [],
+        "pages": 288
+      },
+      {
+        "source": "Hardcover",
+        "id": "2873924",
+        "title": "Morel's Invention",
+        "authors": [
+          "Adolfo Bioy Casares"
+        ],
+        "year": "1940",
+        "cover": "https://assets.hardcover.app/external_data/4154702/432fd107797c2687fee188e8346153e3b8651a02.jpeg",
+        "genres": [],
+        "pages": 136
+      },
+      {
+        "source": "Hardcover",
+        "id": "2626632",
+        "title": "Music Against the Night",
+        "authors": [
+          "Yiyun Li"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/external_data/4575753/82590f100b534ae6cbe63e1224b7b851a07403d1.jpeg",
+        "genres": [],
+        "pages": 338
+      },
+      {
+        "source": "Hardcover",
+        "id": "1392173",
+        "title": "Public Access Afterworld",
+        "authors": [
+          "Jane Schoenbrun"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/31419559/ef6aba50-a360-4ea1-a97a-663724efdfdf.jpg",
+        "genres": [
+          "Science Fiction",
+          "Horror",
+          "LGBTQ"
+        ],
+        "pages": 608
+      },
+      {
+        "source": "Hardcover",
+        "id": "2644826",
+        "title": "Venus, Vanishing",
+        "authors": [
+          "Rebecca Birrell"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32950891/83274791-5a4d-423d-80dd-c95e04077198.jpeg",
+        "genres": [
+          "LGBTQ",
+          "Romance",
+          "sapphic"
+        ],
+        "pages": 352
+      }
+    ]
+  },
+  {
+    "id": "e8135ad79c06b2f4",
+    "name": "Bobby Powers: 30 best fiction books",
+    "description": "The favorite fiction of Bobby Powers, who read more than 700 books in ten years. In order of the authors' last names, from May 2025.",
+    "ranked": false,
+    "sourceName": "Leader & Learner",
+    "sourceUrl": "https://leaderandlearner.substack.com/p/the-30-best-fiction-books-ive-read",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "374551",
+        "title": "Little Women",
+        "authors": [
+          "Louisa May Alcott"
+        ],
+        "year": "1868",
+        "cover": "https://assets.hardcover.app/edition/26091088/6c8ca035efb9e9dbed40a7f45c64aaa924c2b578.jpeg",
+        "genres": [
+          "Classics",
+          "Fiction",
+          "Juvenile Fiction"
+        ],
+        "pages": 818
+      },
+      {
+        "source": "Hardcover",
+        "id": "379647",
+        "title": "Pride and Prejudice",
+        "authors": [
+          "Jane Austen"
+        ],
+        "year": "1813",
+        "cover": "https://assets.hardcover.app/edition/16887026/056490b5-c085-4328-b2e0-f2106681b460.jpg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "Historical Fiction"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "427473",
+        "title": "Red Rising",
+        "authors": [
+          "Pierce Brown"
+        ],
+        "year": "2014",
+        "cover": "https://assets.hardcover.app/editions/26096001/3897005112280259.jpg",
+        "genres": [
+          "Science Fiction",
+          "Dystopian",
+          "Fantasy"
+        ],
+        "pages": 382
+      },
+      {
+        "source": "Hardcover",
+        "id": "473854",
+        "title": "The Master and Margarita",
+        "authors": [
+          "Mikhail Bulgakov"
+        ],
+        "year": "1967",
+        "cover": "https://assets.hardcover.app/edition/30461159/3f334c2b-9b69-4f92-bf0d-1f4e3b083318.jpg",
+        "genres": [
+          "Classics",
+          "literary criticism",
+          "Authors"
+        ],
+        "pages": 432
+      },
+      {
+        "source": "Hardcover",
+        "id": "158268",
+        "title": "Ender's Game",
+        "authors": [
+          "Orson Scott Card"
+        ],
+        "year": "1985",
+        "cover": "https://assets.hardcover.app/external_data/61075411/dd7e2678859a7230551382016b03219be682e693.jpeg",
+        "genres": [
+          "Science Fiction",
+          "War",
+          "Fantasy"
+        ],
+        "pages": 256
+      },
+      {
+        "source": "Hardcover",
+        "id": "26363",
+        "title": "Ready Player One",
+        "authors": [
+          "Ernest Cline"
+        ],
+        "year": "2011",
+        "cover": "https://assets.hardcover.app/edition/30426366/12fd6daa-8487-471f-a962-58dd815420df.jpg",
+        "genres": [
+          "Science Fiction",
+          "Young Adult",
+          "Adventure"
+        ],
+        "pages": 384
+      },
+      {
+        "source": "Hardcover",
+        "id": "250488",
+        "title": "Pines",
+        "authors": [
+          "Blake Crouch"
+        ],
+        "year": "2012",
+        "cover": "https://assets.hardcover.app/external_data/33721590/15ab710963284ef73162b8bb16ef707e2c20d522.jpeg",
+        "genres": [
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "pages": 307
+      },
+      {
+        "source": "Hardcover",
+        "id": "192936",
+        "title": "Charlie and the Chocolate Factory",
+        "authors": [
+          "Roald Dahl"
+        ],
+        "year": "1964",
+        "cover": "https://assets.hardcover.app/edition/13065555/44b770df-891a-4e72-b449-887705073833.jpg",
+        "genres": [
+          "Children's Literature"
+        ],
+        "pages": 155
+      },
+      {
+        "source": "Hardcover",
+        "id": "1145808",
+        "title": "Gone Girl",
+        "authors": [
+          "Gillian Flynn"
+        ],
+        "year": "2012",
+        "cover": "https://assets.hardcover.app/editions/30400927/daac9aed-3fb0-4404-9248-925788cae4f2.jpeg",
+        "genres": [
+          "Mystery",
+          "Thriller",
+          "Suspense"
+        ],
+        "pages": 415
+      },
+      {
+        "source": "Hardcover",
+        "id": "283102",
+        "title": "The Princess Bride",
+        "authors": [
+          "William Goldman"
+        ],
+        "year": "1973",
+        "cover": "https://assets.hardcover.app/external_data/38050345/ece50c1bc265bc00502c50cf098c72adaa89e48c.jpeg",
+        "genres": [
+          "Fantasy",
+          "Romance",
+          "Adventure"
+        ],
+        "pages": 456
+      },
+      {
+        "source": "Hardcover",
+        "id": "78881",
+        "title": "The Talented Mr. Ripley",
+        "authors": [
+          "Patricia Highsmith"
+        ],
+        "year": "1955",
+        "cover": "https://assets.hardcover.app/edition/30555490/b1c8fe1a25908d34bd146334fec20bd8cf16e98d.jpeg",
+        "genres": [
+          "Mystery",
+          "Murder",
+          " Tom (Fictitious character)"
+        ],
+        "pages": 275
+      },
+      {
+        "source": "Hardcover",
+        "id": "370972",
+        "title": "Les Miserables",
+        "authors": [
+          "Victor Hugo"
+        ],
+        "year": "1862",
+        "cover": "https://assets.hardcover.app/edition/1019043/811428da-ae12-4ff3-aa51-104d4e986c36.png",
+        "genres": [
+          "Classics",
+          "Historical Fiction",
+          "History"
+        ],
+        "pages": 1458
+      },
+      {
+        "source": "Hardcover",
+        "id": "381100",
+        "title": "The Dead Zone",
+        "authors": [
+          "Stephen King"
+        ],
+        "year": "1979",
+        "cover": "https://assets.hardcover.app/edition/30498708/3acfee0c28e02c4cf66de9424ff4e2eee5f77915.jpeg",
+        "genres": [
+          "Horror"
+        ],
+        "pages": 595
+      },
+      {
+        "source": "Hardcover",
+        "id": "547",
+        "title": "Misery",
+        "authors": [
+          "Stephen King"
+        ],
+        "year": "1987",
+        "cover": "https://assets.hardcover.app/edition/32041345/d2963373-bde8-4a1c-b336-8d4d0c02ebda.jpg",
+        "genres": [
+          "Horror"
+        ],
+        "pages": 384
+      },
+      {
+        "source": "Hardcover",
+        "id": "437460",
+        "title": "The Plot",
+        "authors": [
+          "Jean Hanff Korelitz"
+        ],
+        "year": "2021",
+        "cover": "https://assets.hardcover.app/edition/21144555/dc973ee41c821f87630f278ef17227ce10ad5cde.jpeg",
+        "genres": [
+          "Mystery",
+          "Suspense",
+          "Thriller"
+        ],
+        "pages": 336
+      },
+      {
+        "source": "Hardcover",
+        "id": "375205",
+        "title": "Rosemary's Baby",
+        "authors": [
+          "Ira Levin"
+        ],
+        "year": "1967",
+        "cover": "https://assets.hardcover.app/edition/30400376/a63149b5-dab1-4f93-9216-4854f745b2fe.jpg",
+        "genres": [
+          "Horror"
+        ],
+        "pages": 246
+      },
+      {
+        "source": "Hardcover",
+        "id": "432756",
+        "title": "Bird Box",
+        "authors": [
+          "Josh Malerman"
+        ],
+        "year": "2014",
+        "cover": "https://assets.hardcover.app/external_data/678994/285bf4ee2eda94a33839fb452c4a47b47048c0f6.jpeg",
+        "genres": [
+          "Horror",
+          "Science Fiction",
+          "Dystopian"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "286800",
+        "title": "The Chain",
+        "authors": [
+          "Adrian McKinty"
+        ],
+        "year": "2019",
+        "cover": "https://assets.hardcover.app/editions/30401526/c2f565f3-a25c-418a-9047-9bd17e76fcb3.jpg",
+        "genres": [
+          "Thriller",
+          "Crime",
+          "Psychological"
+        ],
+        "pages": 369
+      },
+      {
+        "source": "Hardcover",
+        "id": "187993",
+        "title": "The Silent Patient",
+        "authors": [
+          "Alex Michaelides"
+        ],
+        "year": "2019",
+        "cover": "https://assets.hardcover.app/edition/30408097/283e4f71-ecbc-4e2c-8876-6fdfad786456.jpg",
+        "genres": [
+          "Mystery",
+          "Thriller",
+          "Crime"
+        ],
+        "pages": 290
+      },
+      {
+        "source": "Hardcover",
+        "id": "474446",
+        "title": "The Maidens",
+        "authors": [
+          "Alex Michaelides"
+        ],
+        "year": "2021",
+        "cover": "https://assets.hardcover.app/external_data/40674758/285064a5ee4ea66d200f1e35d336cc714aa85fad.jpeg",
+        "genres": [
+          "Thriller",
+          "Mystery",
+          "Murder"
+        ],
+        "pages": 336
+      },
+      {
+        "source": "Hardcover",
+        "id": "435685",
+        "title": "V for Vendetta",
+        "authors": [
+          "Alan Moore",
+          "David Lloyd"
+        ],
+        "year": "1990",
+        "cover": "https://assets.hardcover.app/editions/13065679/1687472402469130-A1GQ8YsGz2L._SL1500_.jpg",
+        "genres": [
+          "Dystopian"
+        ],
+        "pages": 288
+      },
+      {
+        "source": "Hardcover",
+        "id": "308",
+        "title": "Watchmen",
+        "authors": [
+          "Alan Moore",
+          "Dave Gibbons"
+        ],
+        "year": "1987",
+        "cover": "https://assets.hardcover.app/edition/30806897/f45cbdf0f15a21a6ff5368cafeef8ff9c039de2a.jpeg",
+        "genres": [
+          "Superheroes"
+        ],
+        "pages": 448
+      },
+      {
+        "source": "Hardcover",
+        "id": "454061",
+        "title": "The Lost Apothecary",
+        "authors": [
+          "Sarah Penner"
+        ],
+        "year": "2021",
+        "cover": "https://assets.hardcover.app/edition/21373583/56296d40afd83524667821387fc911ffb6d3c8b2.jpeg",
+        "genres": [
+          "Fantasy",
+          "Mystery",
+          "Historical Fiction"
+        ],
+        "pages": 320
+      },
+      {
+        "source": "Hardcover",
+        "id": "446835",
+        "title": "Gates of Fire",
+        "authors": [
+          "Steven Pressfield"
+        ],
+        "year": "1998",
+        "cover": "https://assets.hardcover.app/edition/11087452/e9bcbb22f2e06af59b682ff3002ab6026a0f5c90.jpeg",
+        "genres": [
+          "Historical Fiction",
+          "War",
+          "History"
+        ],
+        "pages": 386
+      },
+      {
+        "source": "Hardcover",
+        "id": "379217",
+        "title": "The Name of the Wind",
+        "authors": [
+          "Patrick Rothfuss"
+        ],
+        "year": "2007",
+        "cover": "https://assets.hardcover.app/editions/19454574/9509867934646082.jpg",
+        "genres": [
+          "Fantasy",
+          "Epic Fantasy",
+          "Magic"
+        ],
+        "pages": 661
+      },
+      {
+        "source": "Hardcover",
+        "id": "427524",
+        "title": "The Invisible Life of Addie LaRue",
+        "authors": [
+          "V. E. Schwab"
+        ],
+        "year": "2020",
+        "cover": "https://assets.hardcover.app/edition/9887800/25a0234922dc176711a9f418e70af29bc5a6153c.jpeg",
+        "genres": [
+          "Fantasy",
+          "Romance",
+          "Historical Fiction"
+        ],
+        "pages": 448
+      },
+      {
+        "source": "Hardcover",
+        "id": "28722",
+        "title": "Frankenstein",
+        "authors": [
+          "Mary Shelley"
+        ],
+        "year": "1818",
+        "cover": "https://assets.hardcover.app/edition/6102664/d50847756fe3edcebf1e8f0069ee35900d7c8fb8.jpeg",
+        "genres": [
+          "Science Fiction",
+          "Horror"
+        ],
+        "pages": 303
+      },
+      {
+        "source": "Hardcover",
+        "id": "427587",
+        "title": "The Art of Racing in the Rain",
+        "authors": [
+          "Garth Stein"
+        ],
+        "year": "2008",
+        "cover": "https://assets.hardcover.app/external_data/32829154/3c966632b23e6410cb5478cc2a94e6e748294d64.jpeg",
+        "genres": [
+          "Animals",
+          "Literary Fiction",
+          "Contemporary Fiction"
+        ],
+        "pages": 321
+      },
+      {
+        "source": "Hardcover",
+        "id": "428657",
+        "title": "Dracula",
+        "authors": [
+          "Bram Stoker"
+        ],
+        "year": "1897",
+        "cover": "https://assets.hardcover.app/edition/32347806/7c660df9-8073-4138-9664-b6adb8f4ad98.jpg",
+        "genres": [
+          "Horror"
+        ],
+        "pages": 408
+      },
+      {
+        "source": "Hardcover",
+        "id": "69589",
+        "title": "The Time Machine",
+        "authors": [
+          "H.G. Wells"
+        ],
+        "year": "1895",
+        "cover": "https://assets.hardcover.app/external_data/1369765/e33e2b4de400a166a9c5febb34a8b6396a8acd1d.jpeg",
+        "genres": [
+          "Science Fiction",
+          "Classics"
+        ],
+        "pages": 114
+      }
+    ]
+  },
+  {
+    "id": "2f9b6d10c7e3485a",
+    "name": "Modern Library: 100 best novels",
+    "description": "The 100 best novels of the 20th century, as voted by the board of the Modern Library in 1998.",
+    "ranked": true,
+    "sourceName": "Modern Library",
+    "sourceUrl": "https://sites.prh.com/modern-library-top-100",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "427513",
+        "title": "Ulysses",
+        "authors": [
+          "James Joyce"
+        ],
+        "year": "1922",
+        "cover": "https://assets.hardcover.app/external_data/61208607/8f93e37eab6201f6f715f24fc35fdca81d7c14db.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "Literary Fiction"
+        ],
+        "pages": 1068
+      },
+      {
+        "source": "Hardcover",
+        "id": "377193",
+        "title": "The Great Gatsby",
+        "authors": [
+          "F. Scott Fitzgerald"
+        ],
+        "year": "1925",
+        "cover": "https://assets.hardcover.app/edition/20216419/2a81c52c-7cf2-4477-9bfc-726d0c69f43e.jpg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Romance"
+        ],
+        "pages": 180
+      },
+      {
+        "source": "Hardcover",
+        "id": "429802",
+        "title": "A Portrait of the Artist as a Young Man",
+        "authors": [
+          "James Joyce"
+        ],
+        "year": "1916",
+        "cover": "https://assets.hardcover.app/edition/30133589/832b32e3-b290-404c-a2fb-1d10d6d28862.jpg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Romance"
+        ],
+        "pages": 329
+      },
+      {
+        "source": "Hardcover",
+        "id": "373875",
+        "title": "Lolita",
+        "authors": [
+          "Vladimir Nabokov"
+        ],
+        "year": "1955",
+        "cover": "https://assets.hardcover.app/edition/17689704/9a48d6942044157f27c509964f32328398b5ac4b.jpeg",
+        "genres": [
+          "Classics",
+          "Literary Fiction"
+        ],
+        "pages": 309
+      },
+      {
+        "source": "Hardcover",
+        "id": "374328",
+        "title": "Brave New World",
+        "authors": [
+          "Aldous Huxley"
+        ],
+        "year": "1932",
+        "cover": "https://assets.hardcover.app/edition/3299811/3e542fb1d6aed92c0f4e9cd0ac9b2f6892ca97a3.jpeg",
+        "genres": [
+          "Science Fiction",
+          "Dystopian"
+        ],
+        "pages": 332
+      },
+      {
+        "source": "Hardcover",
+        "id": "61065",
+        "title": "The Sound and the Fury",
+        "authors": [
+          "William Faulkner"
+        ],
+        "year": "1929",
+        "cover": "https://assets.hardcover.app/editions/31705729/104e251d-3bd8-4e04-af40-1655585a847a.jpg",
+        "genres": [
+          "Classics",
+          "Gothic"
+        ],
+        "pages": 274
+      },
+      {
+        "source": "Hardcover",
+        "id": "70825",
+        "title": "Catch-22",
+        "authors": [
+          "Joseph Heller"
+        ],
+        "year": "1961",
+        "cover": "https://assets.hardcover.app/edition/2487014/4d22c606-a1c0-4a82-9570-32a6a0464cae.jpg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Historical Fiction"
+        ],
+        "pages": 472
+      },
+      {
+        "source": "Hardcover",
+        "id": "439905",
+        "title": "Darkness at Noon",
+        "authors": [
+          "Arthur Koestler"
+        ],
+        "year": "1940",
+        "cover": "https://assets.hardcover.app/external_data/4228051/9ecfbb578b705f71132649b0821423bdfa382f48.jpeg",
+        "genres": [
+          "Classics",
+          "Science Fiction",
+          "War"
+        ],
+        "pages": 267
+      },
+      {
+        "source": "Hardcover",
+        "id": "435584",
+        "title": "Sons and Lovers",
+        "authors": [
+          "D.H. Lawrence"
+        ],
+        "year": "1913",
+        "cover": "https://assets.hardcover.app/edition/20453388/d597d11ea9d11c091b549013d7111c7d7a2ccf6f.jpeg",
+        "genres": [
+          "General",
+          "Classics",
+          "Family life"
+        ],
+        "pages": 493
+      },
+      {
+        "source": "Hardcover",
+        "id": "169516",
+        "title": "The Grapes of Wrath",
+        "authors": [
+          "John Steinbeck"
+        ],
+        "year": "1939",
+        "cover": "https://assets.hardcover.app/editions/10573597/8270357984760670-grapesofwrath.jpg",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 496
+      },
+      {
+        "source": "Hardcover",
+        "id": "162665",
+        "title": "Under the Volcano",
+        "authors": [
+          "Malcolm Lowry"
+        ],
+        "year": "1947",
+        "cover": "https://assets.hardcover.app/external_data/3774448/252798f9a0016b02dc7ee8f102ca09f01a856935.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "Literary Fiction"
+        ],
+        "pages": 363
+      },
+      {
+        "source": "Hardcover",
+        "id": "206577",
+        "title": "The Way of All Flesh",
+        "authors": [
+          "Samuel Butler"
+        ],
+        "year": "1903",
+        "cover": "https://assets.hardcover.app/external_data/47662430/2969d5c0417d9dd11fa7e7307487bccbd34450d9.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "Young Adult"
+        ],
+        "pages": 315
+      },
+      {
+        "source": "Hardcover",
+        "id": "379760",
+        "title": "1984",
+        "authors": [
+          "George Orwell"
+        ],
+        "year": "1949",
+        "cover": "https://assets.hardcover.app/edition/29258002/fb69559e-7c34-40cb-8518-3ef4898b830c.jpg",
+        "genres": [
+          "Classics",
+          "Dystopian"
+        ],
+        "pages": 336
+      },
+      {
+        "source": "Hardcover",
+        "id": "429575",
+        "title": "I, Claudius",
+        "authors": [
+          "Robert Graves"
+        ],
+        "year": "1934",
+        "cover": "https://assets.hardcover.app/external_data/4859166/ae2d7d0f6a11e4ba5f234a5185bc0ebaed3be7a9.jpeg",
+        "genres": [
+          "Biographical fiction",
+          "Literature",
+          "Classics"
+        ],
+        "pages": 482
+      },
+      {
+        "source": "Hardcover",
+        "id": "252416",
+        "title": "To the Lighthouse",
+        "authors": [
+          "Virginia Woolf"
+        ],
+        "year": "1927",
+        "cover": "https://assets.hardcover.app/edition/18970180/7335767e23690cf6477d0039e5730b6277d4417e.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "Lighthouses"
+        ],
+        "pages": 260
+      },
+      {
+        "source": "Hardcover",
+        "id": "48148",
+        "title": "An American Tragedy",
+        "authors": [
+          "Theodore Dreiser"
+        ],
+        "year": "1925",
+        "cover": "https://assets.hardcover.app/edition/1171355/fca3d49c4c389a7416150a3dd03432be1687ada8.jpeg",
+        "genres": [
+          "Classics",
+          "Mystery",
+          "Romance"
+        ],
+        "pages": 502
+      },
+      {
+        "source": "Hardcover",
+        "id": "52625",
+        "title": "The Heart Is a Lonely Hunter",
+        "authors": [
+          "Carson McCullers"
+        ],
+        "year": "1940",
+        "cover": "https://assets.hardcover.app/editions/23761141/5101213824851758-theheartisalonelyhunter.jpg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "Friendship"
+        ],
+        "pages": 368
+      },
+      {
+        "source": "Hardcover",
+        "id": "122240",
+        "title": "Slaughterhouse-Five",
+        "authors": [
+          "Kurt Vonnegut"
+        ],
+        "year": "1969",
+        "cover": "https://assets.hardcover.app/edition/17079379/6cd33f6e07aae9f2a3f5299de4fe48c07571dd66.jpeg",
+        "genres": [
+          "Science Fiction",
+          "Satire",
+          "Historical Fiction"
+        ],
+        "pages": 215
+      },
+      {
+        "source": "Hardcover",
+        "id": "261317",
+        "title": "Invisible Man",
+        "authors": [
+          "Ralph Ellison"
+        ],
+        "year": "1952",
+        "cover": "https://assets.hardcover.app/external_data/4049609/10ca8857cf6647f99bdf87774a74d27b849b2ede.jpeg",
+        "genres": [
+          "Classics",
+          "Science Fiction",
+          "African Americans"
+        ],
+        "pages": 610
+      },
+      {
+        "source": "Hardcover",
+        "id": "385172",
+        "title": "Native Son",
+        "authors": [
+          "Richard Wright"
+        ],
+        "year": "1940",
+        "cover": "https://assets.hardcover.app/external_data/49418049/729578dc3cdbece929e3416d51ca78d28f56ff2e.jpeg",
+        "genres": [
+          "Classics",
+          "African American men in literature",
+          "History"
+        ]
+      },
+      {
+        "source": "Hardcover",
+        "id": "431139",
+        "title": "Henderson the Rain King",
+        "authors": [
+          "Saul Bellow"
+        ],
+        "year": "1959",
+        "cover": "https://assets.hardcover.app/edition/2180447/6509258-L.jpg",
+        "genres": [
+          "Classics",
+          "Adventure",
+          "Travel"
+        ],
+        "pages": 354
+      },
+      {
+        "source": "Hardcover",
+        "id": "115563",
+        "title": "Appointment in Samarra",
+        "authors": [
+          "John O'Hara"
+        ],
+        "year": "1934",
+        "cover": "https://assets.hardcover.app/edition/15348239/565275922e6927654e58f27bae5c0138fd9d8d01.jpeg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "General"
+        ],
+        "pages": 251
+      },
+      {
+        "source": "Hardcover",
+        "id": "482021",
+        "title": "U.S.A.",
+        "authors": [
+          "John Dos Passos"
+        ],
+        "year": "1938",
+        "cover": "https://assets.hardcover.app/edition/30422030/521cca24222cdf994d628c6ad6c9bd81be757dd6.jpeg",
+        "genres": [
+          "Fiction in English",
+          "Classics",
+          "History"
+        ],
+        "pages": 1184
+      },
+      {
+        "source": "Hardcover",
+        "id": "434213",
+        "title": "Winesburg, Ohio",
+        "authors": [
+          "Sherwood Anderson"
+        ],
+        "year": "1919",
+        "cover": "https://assets.hardcover.app/edition/2024943/d15e6ea4c2ae06f5e05f96126e3b58b71f537635.jpeg",
+        "genres": [
+          "Classics",
+          "Young Adult",
+          "Literature"
+        ],
+        "pages": 257
+      },
+      {
+        "source": "Hardcover",
+        "id": "376405",
+        "title": "A Passage to India",
+        "authors": [
+          "E.M. Forster"
+        ],
+        "year": "1924",
+        "cover": "https://assets.hardcover.app/edition/14889618/0cd6b2fd92d49e0a2546edb461dcb4b0432d072f.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "History"
+        ],
+        "pages": 376
+      },
+      {
+        "source": "Hardcover",
+        "id": "37433",
+        "title": "The Wings of the Dove",
+        "authors": [
+          "Henry James"
+        ],
+        "year": "1902",
+        "cover": "https://assets.hardcover.app/external_data/4003507/0e1540533f0801a25c715170298360d391729bf2.jpeg",
+        "genres": [
+          "General",
+          "Classics",
+          "Historical"
+        ],
+        "pages": 592
+      },
+      {
+        "source": "Hardcover",
+        "id": "288666",
+        "title": "The Ambassadors",
+        "authors": [
+          "Henry James"
+        ],
+        "year": "1903",
+        "cover": "https://assets.hardcover.app/edition/17560742/1951fff6560154fe230be14990a21fde8eb2559e.jpeg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "General"
+        ],
+        "pages": 495
+      },
+      {
+        "source": "Hardcover",
+        "id": "440297",
+        "title": "Tender Is the Night",
+        "authors": [
+          "F. Scott Fitzgerald"
+        ],
+        "year": "1934",
+        "cover": "https://assets.hardcover.app/edition/3310624/35fffb6ecfed61cee2141446a02afed42f59d91c.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "Psychology"
+        ],
+        "pages": 446
+      },
+      {
+        "source": "Hardcover",
+        "id": "300258",
+        "title": "The Studs Lonigan Trilogy",
+        "authors": [
+          "James T. Farrell"
+        ],
+        "year": "1935",
+        "cover": "https://assets.hardcover.app/edition/9550482/108077-L.jpg",
+        "genres": [
+          "Classics",
+          "War"
+        ],
+        "pages": 486
+      },
+      {
+        "source": "Hardcover",
+        "id": "447883",
+        "title": "The Good Soldier",
+        "authors": [
+          "Ford Madox Ford"
+        ],
+        "year": "1915",
+        "cover": "https://assets.hardcover.app/external_data/4440726/c619f6ae2574cad40d90684521e4145cd0976a50.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "Friendship"
+        ],
+        "pages": 372
+      },
+      {
+        "source": "Hardcover",
+        "id": "356467",
+        "title": "Animal Farm",
+        "authors": [
+          "George Orwell"
+        ],
+        "year": "1945",
+        "cover": "https://assets.hardcover.app/edition/22658835/7019472-L.jpg",
+        "genres": [
+          "Classics",
+          "Satire",
+          "Allegory"
+        ],
+        "pages": 112
+      },
+      {
+        "source": "Hardcover",
+        "id": "512104",
+        "title": "The Golden Bowl",
+        "authors": [
+          "Henry James"
+        ],
+        "year": "1904",
+        "cover": "https://assets.hardcover.app/edition/30464381/7fc6d6342d4dbd34f2736ed6a159381eab885762.jpeg",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 591
+      },
+      {
+        "source": "Hardcover",
+        "id": "210938",
+        "title": "Sister Carrie",
+        "authors": [
+          "Theodore Dreiser"
+        ],
+        "year": "1900",
+        "cover": "https://assets.hardcover.app/edition/16674320/fa03b88f63fe42cd245cf7b0e0190342c3e12d76.jpeg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "Literary"
+        ],
+        "pages": 534
+      },
+      {
+        "source": "Hardcover",
+        "id": "448188",
+        "title": "A Handful of Dust",
+        "authors": [
+          "Evelyn Waugh"
+        ],
+        "year": "1934",
+        "cover": "https://assets.hardcover.app/edition/30433986/0894021a780aa061a88f99a052d3943377921efa.jpeg",
+        "genres": [
+          "Classics",
+          "Adultery",
+          "Literary Fiction"
+        ],
+        "pages": 255
+      },
+      {
+        "source": "Hardcover",
+        "id": "305151",
+        "title": "As I Lay Dying",
+        "authors": [
+          "William Faulkner"
+        ],
+        "year": "1930",
+        "cover": "https://assets.hardcover.app/edition/13400647/ea10e8e4-8464-40fb-9c7b-6beb12f2e496.jpeg",
+        "genres": [
+          "Classics",
+          "Gothic"
+        ],
+        "pages": 292
+      },
+      {
+        "source": "Hardcover",
+        "id": "302346",
+        "title": "All the King's Men",
+        "authors": [
+          "Robert Penn Warren"
+        ],
+        "year": "1946",
+        "cover": "https://assets.hardcover.app/editions/31876432/884c638a-a580-4963-8653-e70be4a9dfe0.jpg",
+        "genres": [
+          "Classic literature",
+          "Politicians",
+          "Political corruption"
+        ],
+        "pages": 660
+      },
+      {
+        "source": "Hardcover",
+        "id": "116230",
+        "title": "The Bridge of San Luis Rey",
+        "authors": [
+          "Thornton Wilder"
+        ],
+        "year": "1927",
+        "cover": "https://assets.hardcover.app/edition/24693017/686e3176ffd74d08768eabca7ba5ebec7debc2dd.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "History"
+        ],
+        "pages": 192
+      },
+      {
+        "source": "Hardcover",
+        "id": "170118",
+        "title": "Howards End",
+        "authors": [
+          "E.M. Forster"
+        ],
+        "year": "1910",
+        "cover": "https://assets.hardcover.app/edition/26721768/3e73298e1411f5f375a542a49c765b72de20548d.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "Romance"
+        ],
+        "pages": 286
+      },
+      {
+        "source": "Hardcover",
+        "id": "68665",
+        "title": "Go Tell It on the Mountain",
+        "authors": [
+          "James Baldwin"
+        ],
+        "year": "1953",
+        "cover": "https://assets.hardcover.app/edition/21947475/8f95330c7a9f7e15b43c41c68d17a5eadc612be1.jpeg",
+        "genres": [
+          "Religion",
+          "Classics",
+          "LGBTQ"
+        ],
+        "pages": 184
+      },
+      {
+        "source": "Hardcover",
+        "id": "443595",
+        "title": "The Heart of the Matter",
+        "authors": [
+          "Graham Greene"
+        ],
+        "year": "1948",
+        "cover": "https://assets.hardcover.app/edition/27752354/6b27d08ca58495a5a87dc7b250975ad85697f711.jpeg",
+        "genres": [
+          "Classics",
+          "War",
+          "Literary Fiction"
+        ],
+        "pages": 272
+      },
+      {
+        "source": "Hardcover",
+        "id": "374481",
+        "title": "Lord of the Flies",
+        "authors": [
+          "William Golding"
+        ],
+        "year": "1954",
+        "cover": "https://assets.hardcover.app/editions/5311461/6685526815468095-8016155.jpg",
+        "genres": [
+          "Young Adult"
+        ],
+        "pages": 208
+      },
+      {
+        "source": "Hardcover",
+        "id": "51092",
+        "title": "Deliverance",
+        "authors": [
+          "James Dickey"
+        ],
+        "year": "1970",
+        "cover": "https://assets.hardcover.app/edition/3892189/ca6542c87647120a6b83cb94ed4cf87accc7f15b.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Classics",
+          "Adventure"
+        ],
+        "pages": 288
+      },
+      {
+        "source": "Hardcover",
+        "id": "351654",
+        "title": "A Dance to the Music of Time",
+        "authors": [
+          "Anthony Powell"
+        ],
+        "year": "1951",
+        "cover": "https://assets.hardcover.app/edition/23419305/b0d17d82092b90d1d34752dcbad3fe9ff02c3a2c.jpeg",
+        "genres": [
+          "Classics",
+          "History"
+        ],
+        "pages": 717
+      },
+      {
+        "source": "Hardcover",
+        "id": "510106",
+        "title": "Point Counter Point",
+        "authors": [
+          "Aldous Huxley"
+        ],
+        "year": "1928",
+        "cover": "https://assets.hardcover.app/edition/31780023/48f677278ca74a31bd150521aa2c1edd8da62abb.jpeg",
+        "genres": [
+          "Classics",
+          "Science Fiction",
+          "Literature"
+        ],
+        "pages": 452
+      },
+      {
+        "source": "Hardcover",
+        "id": "39192",
+        "title": "The Sun Also Rises",
+        "authors": [
+          "Ernest Hemingway"
+        ],
+        "year": "1926",
+        "cover": "https://assets.hardcover.app/editions/26368002/7943617386022284.jpg",
+        "genres": [
+          "Classics",
+          "War",
+          "Literature"
+        ],
+        "pages": 264
+      },
+      {
+        "source": "Hardcover",
+        "id": "40461",
+        "title": "The Secret Agent",
+        "authors": [
+          "Joseph Conrad"
+        ],
+        "year": "1907",
+        "cover": "https://assets.hardcover.app/edition/23865618/f3bc0d8c26cc41dcb6d9a35564134fb2912a3d2f.jpeg",
+        "genres": [
+          "Classics",
+          "Science Fiction",
+          "Thrillers"
+        ],
+        "pages": 354
+      },
+      {
+        "source": "Hardcover",
+        "id": "126268",
+        "title": "Nostromo",
+        "authors": [
+          "Joseph Conrad"
+        ],
+        "year": "1904",
+        "cover": "https://assets.hardcover.app/edition/19755538/086d60f9e6f8f42bbd20ff9c5e1faf8b5cfe39ba.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Adventure",
+          "Romance"
+        ],
+        "pages": 575
+      },
+      {
+        "source": "Hardcover",
+        "id": "42198",
+        "title": "The Rainbow",
+        "authors": [
+          "D.H. Lawrence"
+        ],
+        "year": "1915",
+        "cover": "https://assets.hardcover.app/external_data/3424613/81fa80ad01f67a6b102bb5ef50729fd630e8d3df.jpeg",
+        "genres": [
+          "Classics",
+          "Religion",
+          "Family"
+        ],
+        "pages": 491
+      },
+      {
+        "source": "Hardcover",
+        "id": "218054",
+        "title": "Women in Love",
+        "authors": [
+          "D.H. Lawrence"
+        ],
+        "year": "1920",
+        "cover": "https://assets.hardcover.app/edition/33076966/16d1ad90d28f9cd343e84ca95f2328b388cdc4b0.jpeg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "Women"
+        ],
+        "pages": 592
+      },
+      {
+        "source": "Hardcover",
+        "id": "443310",
+        "title": "Tropic of Cancer",
+        "authors": [
+          "Henry Miller"
+        ],
+        "year": "1934",
+        "cover": "https://assets.hardcover.app/book_mappings/7332227/8d6554d1a2336e448c4e40688fc9c092f9ed3fd2.jpeg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Literary classics"
+        ],
+        "pages": 256
+      },
+      {
+        "source": "Hardcover",
+        "id": "23645",
+        "title": "The Naked and the Dead",
+        "authors": [
+          "Norman Mailer"
+        ],
+        "year": "1948",
+        "cover": "https://assets.hardcover.app/external_data/3408736/b64c55c714017180d63a8adddb4a62c60ecc3dee.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "War",
+          "Classics"
+        ],
+        "pages": 738
+      },
+      {
+        "source": "Hardcover",
+        "id": "2824",
+        "title": "Portnoy's Complaint",
+        "authors": [
+          "Philip Roth"
+        ],
+        "year": "1969",
+        "cover": "https://assets.hardcover.app/external_data/4073784/15f158c0b6cc744088f17453079fedc37aa95938.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "Humor"
+        ],
+        "pages": 256
+      },
+      {
+        "source": "Hardcover",
+        "id": "141104",
+        "title": "Pale Fire",
+        "authors": [
+          "Vladimir Nabokov"
+        ],
+        "year": "1962",
+        "cover": "https://assets.hardcover.app/edition/13861009/07988f1f82b7bdb58ee50860130bcfbcf754633c.jpeg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Verse novel"
+        ],
+        "pages": 282
+      },
+      {
+        "source": "Hardcover",
+        "id": "319780",
+        "title": "Light in August",
+        "authors": [
+          "William Faulkner"
+        ],
+        "year": "1932",
+        "cover": "https://assets.hardcover.app/editions/11578609/3792118728010174.jpg",
+        "genres": [
+          "Classics",
+          "Gothic"
+        ],
+        "pages": 480
+      },
+      {
+        "source": "Hardcover",
+        "id": "380932",
+        "title": "On the Road",
+        "authors": [
+          "Jack Kerouac"
+        ],
+        "year": "1957",
+        "cover": "https://assets.hardcover.app/edition/32160428/0fab2171-fef5-4b63-9b67-1a3c77bd7ed1.jpg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Literature"
+        ],
+        "pages": 304
+      },
+      {
+        "source": "Hardcover",
+        "id": "18510",
+        "title": "The Maltese Falcon",
+        "authors": [
+          "Dashiell Hammett"
+        ],
+        "year": "1930",
+        "cover": "https://assets.hardcover.app/edition/30455107/2e85a1116bbc6a7babd9649a755dfb4c9ba435be.jpeg",
+        "genres": [
+          "Mystery",
+          "Thrillers",
+          "Classics"
+        ],
+        "pages": 213
+      },
+      {
+        "source": "Hardcover",
+        "id": "277229",
+        "title": "Parade's End",
+        "authors": [
+          "Ford Madox Ford"
+        ],
+        "year": "1928",
+        "cover": "https://assets.hardcover.app/edition/14757493/f730557474aa0db5e613c3fe2de4ae96b7a3e79a.jpeg",
+        "genres": [
+          "France",
+          "Classics",
+          "War"
+        ],
+        "pages": 906
+      },
+      {
+        "source": "Hardcover",
+        "id": "369458",
+        "title": "The Age of Innocence",
+        "authors": [
+          "Edith Wharton"
+        ],
+        "year": "1920",
+        "cover": "https://assets.hardcover.app/edition/28365521/473ac8c69a2de8d9dc887f6c3f88912b797883ce.jpeg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Romance"
+        ],
+        "pages": 320
+      },
+      {
+        "source": "Hardcover",
+        "id": "489180",
+        "title": "Zuleika Dobson",
+        "authors": [
+          "Max Beerbohm"
+        ],
+        "year": "1911",
+        "cover": "https://assets.hardcover.app/edition/30477801/787658f98f370af3fb7d6f3dc4517da6ef64de91.jpeg",
+        "genres": [
+          "Classics",
+          "Fantasy",
+          "Comics"
+        ],
+        "pages": 252
+      },
+      {
+        "source": "Hardcover",
+        "id": "442196",
+        "title": "The Moviegoer",
+        "authors": [
+          "Walker Percy"
+        ],
+        "year": "1961",
+        "cover": "https://assets.hardcover.app/external_data/4556195/31e95efe66f6f88e1b70c75c4e3f96d7babe2d37.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Classic literature",
+          "Classics"
+        ],
+        "pages": 199
+      },
+      {
+        "source": "Hardcover",
+        "id": "431146",
+        "title": "Death Comes for the Archbishop",
+        "authors": [
+          "Willa Cather"
+        ],
+        "year": "1927",
+        "cover": "https://assets.hardcover.app/external_data/24067376/faae865607c2363bdf3db81fb8f88d433606162a.jpeg",
+        "genres": [
+          "Classics",
+          "History",
+          "Literary Fiction"
+        ],
+        "pages": 176
+      },
+      {
+        "source": "Hardcover",
+        "id": "435343",
+        "title": "From Here to Eternity",
+        "authors": [
+          "James Jones"
+        ],
+        "year": "1951",
+        "cover": "https://assets.hardcover.app/edition/22685909/2398138-L.jpg",
+        "genres": [
+          "Classics",
+          "War",
+          "History"
+        ],
+        "pages": 821
+      },
+      {
+        "source": "Hardcover",
+        "id": "487385",
+        "title": "The Wapshot Chronicle",
+        "authors": [
+          "John Cheever"
+        ],
+        "year": "1957",
+        "cover": "https://assets.hardcover.app/edition/30434179/458fb3880f83f37426b489b95740c00285ed96ed.jpeg",
+        "genres": [
+          "Classics",
+          "Family",
+          "Romance"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "381379",
+        "title": "The Catcher in the Rye",
+        "authors": [
+          "J.D. Salinger"
+        ],
+        "year": "1951",
+        "cover": "https://assets.hardcover.app/editions/20025793/2524829738512264-91YXaY-I9VS._SL1500_.jpg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Coming of Age"
+        ],
+        "pages": 277
+      },
+      {
+        "source": "Hardcover",
+        "id": "61179",
+        "title": "A Clockwork Orange",
+        "authors": [
+          "Anthony Burgess"
+        ],
+        "year": "1962",
+        "cover": "https://assets.hardcover.app/edition/24599945/a18266d2-3500-4641-99b3-035c7dc55d2a.jpg",
+        "genres": [
+          "Science Fiction",
+          "Dystopian",
+          "Classics"
+        ],
+        "pages": 144
+      },
+      {
+        "source": "Hardcover",
+        "id": "44968",
+        "title": "Of Human Bondage",
+        "authors": [
+          "W. Somerset Maugham"
+        ],
+        "year": "1915",
+        "cover": "https://assets.hardcover.app/edition/15955950/8a49fb8f6f22ed2d7850eb74be53484ee7e62176.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "Historical"
+        ],
+        "pages": 618
+      },
+      {
+        "source": "Hardcover",
+        "id": "31677",
+        "title": "Heart of Darkness",
+        "authors": [
+          "Joseph Conrad"
+        ],
+        "year": "1902",
+        "cover": "https://assets.hardcover.app/external_data/3431377/48a9c088af3c98971dc1e6c5663590b04c7da65a.jpeg",
+        "genres": [
+          "Classics",
+          "War"
+        ],
+        "pages": 228
+      },
+      {
+        "source": "Hardcover",
+        "id": "779489",
+        "title": "Main Street",
+        "authors": [
+          "Sinclair Lewis"
+        ],
+        "year": "1920",
+        "cover": "https://assets.hardcover.app/editions/32001787/dc511cd6-a891-4e08-85b2-26745d3c9877.jpeg",
+        "genres": [
+          "Classics",
+          "Literature"
+        ],
+        "pages": 444
+      },
+      {
+        "source": "Hardcover",
+        "id": "347505",
+        "title": "The House of Mirth",
+        "authors": [
+          "Edith Wharton"
+        ],
+        "year": "1905",
+        "cover": "https://assets.hardcover.app/edition/30401111/c54072dcdb41cb313681c7acb54d1b4d70bf4631.jpeg",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 286
+      },
+      {
+        "source": "Hardcover",
+        "id": "936091",
+        "title": "The Alexandria Quartet",
+        "authors": [
+          "Lawrence Durrell"
+        ],
+        "year": "1960",
+        "cover": "https://assets.hardcover.app/external_data/4026335/e875610179ad85d4584656b39231a3e711b39e6c.jpeg",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 884
+      },
+      {
+        "source": "Hardcover",
+        "id": "442314",
+        "title": "A High Wind in Jamaica",
+        "authors": [
+          "Richard Hughes"
+        ],
+        "year": "1929",
+        "cover": "https://assets.hardcover.app/edition/22328770/a3e32483762bd2e511bc6bd7bd0d7e3ec43742ac.jpeg",
+        "genres": [
+          "Classics",
+          "Young Adult",
+          "Adventure"
+        ],
+        "pages": 192
+      },
+      {
+        "source": "Hardcover",
+        "id": "242613",
+        "title": "A House for Mr Biswas",
+        "authors": [
+          "V.S. Naipaul"
+        ],
+        "year": "1961",
+        "cover": "https://assets.hardcover.app/edition/16614521/bc6f16c9-33b2-4710-9ef8-3b9c539ca5b0.png",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "autobiography"
+        ],
+        "pages": 590
+      },
+      {
+        "source": "Hardcover",
+        "id": "477474",
+        "title": "The Day of the Locust",
+        "authors": [
+          "Nathanael West"
+        ],
+        "year": "1939",
+        "cover": "https://assets.hardcover.app/external_data/34617046/84ca6cf7a5e645c2328154f3a7e521b21a94d4c1.jpeg",
+        "genres": [
+          "Classics",
+          "Hollywood (Los Angeles",
+          "History"
+        ],
+        "pages": 118
+      },
+      {
+        "source": "Hardcover",
+        "id": "271546",
+        "title": "A Farewell to Arms",
+        "authors": [
+          "Ernest Hemingway"
+        ],
+        "year": "1929",
+        "cover": "https://assets.hardcover.app/external_data/3309645/ba66bced530b505b7730d34cbcb25fe85f2568ce.jpeg",
+        "genres": [
+          "Classics",
+          "Contemporary Fiction",
+          "Romance"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "482208",
+        "title": "Scoop",
+        "authors": [
+          "Evelyn Waugh"
+        ],
+        "year": "1938",
+        "cover": "https://assets.hardcover.app/edition/30422223/f70df0da20be5620c08628409bdfc5ea80dcbb0f.jpeg",
+        "genres": [
+          "Classics",
+          "Comics",
+          "War"
+        ],
+        "pages": 304
+      },
+      {
+        "source": "Hardcover",
+        "id": "182654",
+        "title": "The Prime of Miss Jean Brodie",
+        "authors": [
+          "Muriel Spark"
+        ],
+        "year": "1961",
+        "cover": "https://assets.hardcover.app/edition/26467482/7841d1f90712b2c33dab1a31afbe226be0558669.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Classics",
+          "History"
+        ],
+        "pages": 164
+      },
+      {
+        "source": "Hardcover",
+        "id": "228092",
+        "title": "Finnegans Wake",
+        "authors": [
+          "James Joyce"
+        ],
+        "year": "1939",
+        "cover": "https://assets.hardcover.app/edition/29778793/d99d80ff9cd3ab7622b39938e928f8df782cb267.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "Literature"
+        ],
+        "pages": 628
+      },
+      {
+        "source": "Hardcover",
+        "id": "61788",
+        "title": "Kim",
+        "authors": [
+          "Rudyard Kipling"
+        ],
+        "year": "1901",
+        "cover": "https://assets.hardcover.app/edition/462233/5faffd3bf77d7c6abaed75364928c2b4e2898d92.jpeg",
+        "genres": [
+          "Classics",
+          "Young Adult",
+          "Adventure"
+        ],
+        "pages": 312
+      },
+      {
+        "source": "Hardcover",
+        "id": "431110",
+        "title": "A Room with a View",
+        "authors": [
+          "E.M. Forster"
+        ],
+        "year": "1908",
+        "cover": "https://assets.hardcover.app/edition/32497583/1e9f7d74-e10f-44a4-993c-f72c6b5b1c20.png",
+        "genres": [
+          "Classics",
+          "Romance",
+          "Literature"
+        ],
+        "pages": 256
+      },
+      {
+        "source": "Hardcover",
+        "id": "74035",
+        "title": "Brideshead Revisited",
+        "authors": [
+          "Evelyn Waugh"
+        ],
+        "year": "1945",
+        "cover": "https://assets.hardcover.app/external_data/49459231/84211588995e1a080247832d98b53b47af53a5ae.jpeg",
+        "genres": [
+          "LGBTQ",
+          "Classics",
+          "Friendship"
+        ],
+        "pages": 368
+      },
+      {
+        "source": "Hardcover",
+        "id": "433096",
+        "title": "The Adventures of Augie March",
+        "authors": [
+          "Saul Bellow"
+        ],
+        "year": "1953",
+        "cover": "https://assets.hardcover.app/edition/5666411/43aef3c7863036f22092b2d550f797a0559c909a.jpeg",
+        "genres": [
+          "Classics",
+          "Adventure",
+          "Americans"
+        ],
+        "pages": 586
+      },
+      {
+        "source": "Hardcover",
+        "id": "201771",
+        "title": "Angle of Repose",
+        "authors": [
+          "Wallace Stegner"
+        ],
+        "year": "1971",
+        "cover": "https://assets.hardcover.app/edition/30571433/fa87729e-4d85-4eee-b8dd-b7d4705d31c2.png",
+        "genres": [
+          "Literary Fiction",
+          "Classics",
+          "Literature"
+        ],
+        "pages": 672
+      },
+      {
+        "source": "Hardcover",
+        "id": "431152",
+        "title": "A Bend in the River",
+        "authors": [
+          "V.S. Naipaul"
+        ],
+        "year": "1979",
+        "cover": "https://assets.hardcover.app/edition/16084625/8b155b181248cf57bafad328fad5ec13d12a0626.jpeg",
+        "genres": [
+          "Classics",
+          "Politics",
+          "General"
+        ],
+        "pages": 326
+      },
+      {
+        "source": "Hardcover",
+        "id": "489159",
+        "title": "The Death of the Heart",
+        "authors": [
+          "Elizabeth Bowen"
+        ],
+        "year": "1938",
+        "cover": "https://assets.hardcover.app/edition/30950619/950f26d6-b22c-44af-87bb-4a8aa9bd0179.jpg",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 432
+      },
+      {
+        "source": "Hardcover",
+        "id": "229223",
+        "title": "Lord Jim",
+        "authors": [
+          "Joseph Conrad"
+        ],
+        "year": "1900",
+        "cover": "https://assets.hardcover.app/external_data/34062950/caad25ad2e9ac50307c60cfc2481b257daa2e545.jpeg",
+        "genres": [
+          "Classics",
+          "Young Adult",
+          "Adventure"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "429553",
+        "title": "Ragtime",
+        "authors": [
+          "E.L. Doctorow"
+        ],
+        "year": "1975",
+        "cover": "https://assets.hardcover.app/editions/21283912/8660773210915835.jpg",
+        "genres": [
+          "Literary Fiction",
+          "Historical Fiction",
+          "New York (State)"
+        ],
+        "pages": 369
+      },
+      {
+        "source": "Hardcover",
+        "id": "1583456",
+        "title": "The Old Wives' Tale",
+        "authors": [
+          "Arnold Bennett"
+        ],
+        "year": "1908",
+        "cover": "https://assets.hardcover.app/edition/21766416/f9141aa54f723bec3a8bf056eb3a1e86a4d9d761.jpeg",
+        "genres": [
+          "Classics",
+          "Science",
+          "General"
+        ],
+        "pages": 615
+      },
+      {
+        "source": "Hardcover",
+        "id": "374556",
+        "title": "The Call of the Wild",
+        "authors": [
+          "Jack London"
+        ],
+        "year": "1903",
+        "cover": "https://assets.hardcover.app/external_data/4291353/d2696506764c5180023f37271c55df6bde03f175.jpeg",
+        "genres": [
+          "Adventure",
+          "Young Adult"
+        ],
+        "pages": 196
+      },
+      {
+        "source": "Hardcover",
+        "id": "434620",
+        "title": "Loving",
+        "authors": [
+          "Henry Green"
+        ],
+        "year": "1945",
+        "cover": "https://assets.hardcover.app/edition/26729040/415a1dcc2bbf7f7133d272e8ae50f6175ec87d08.jpeg",
+        "genres": [
+          "Classics",
+          "War",
+          "Castles"
+        ],
+        "pages": 201
+      },
+      {
+        "source": "Hardcover",
+        "id": "234994",
+        "title": "Midnight's Children",
+        "authors": [
+          "Salman Rushdie"
+        ],
+        "year": "1981",
+        "cover": "https://assets.hardcover.app/edition/30621178/e84b610d-3883-4b60-baa0-042c557bcd7f.jpg",
+        "genres": [
+          "India",
+          "Literary Fiction",
+          "Classics"
+        ],
+        "pages": 674
+      },
+      {
+        "source": "Hardcover",
+        "id": "297825",
+        "title": "Tobacco Road",
+        "authors": [
+          "Erskine Caldwell"
+        ],
+        "year": "1932",
+        "cover": "https://assets.hardcover.app/edition/23189844/182e3193d6ff9bf206b22e5e32a14dc095e86dc9.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Classics",
+          "Farm life"
+        ],
+        "pages": 192
+      },
+      {
+        "source": "Hardcover",
+        "id": "432382",
+        "title": "Ironweed",
+        "authors": [
+          "William Kennedy"
+        ],
+        "year": "1983",
+        "cover": "https://assets.hardcover.app/edition/17976097/f1b1cab2389f46f96be9563b866d7e6d26d91df3.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Albany (N.Y.)",
+          "Family"
+        ],
+        "pages": 260
+      },
+      {
+        "source": "Hardcover",
+        "id": "11611",
+        "title": "The Magus",
+        "authors": [
+          "John Fowles"
+        ],
+        "year": "1965",
+        "cover": "https://assets.hardcover.app/book/11611/12e94cd6-9b37-45e9-afcf-7fccda071254.jpg",
+        "genres": [
+          "Literary Fiction",
+          "Fantasy",
+          "Classics"
+        ]
+      },
+      {
+        "source": "Hardcover",
+        "id": "163387",
+        "title": "Wide Sargasso Sea",
+        "authors": [
+          "Jean Rhys"
+        ],
+        "year": "1966",
+        "cover": "https://assets.hardcover.app/edition/30401010/a1cf4b009fc89c8b24a16b886812138b0d92300a.jpeg",
+        "genres": [
+          "Classics",
+          "Historical Fiction",
+          "General"
+        ],
+        "pages": 189
+      },
+      {
+        "source": "Hardcover",
+        "id": "110656",
+        "title": "Under the Net",
+        "authors": [
+          "Iris Murdoch"
+        ],
+        "year": "1954",
+        "cover": "https://assets.hardcover.app/external_data/3659237/7b6d073cc66f5994f4f251dcbc6efec8c0817e2a.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "General"
+        ],
+        "pages": 246
+      },
+      {
+        "source": "Hardcover",
+        "id": "434145",
+        "title": "Sophie's Choice",
+        "authors": [
+          "William Styron"
+        ],
+        "year": "1979",
+        "cover": "https://assets.hardcover.app/edition/30251697/e6397f41fd0804af22c29830481da93aff60f34f.jpeg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "War"
+        ],
+        "pages": 632
+      },
+      {
+        "source": "Hardcover",
+        "id": "862958",
+        "title": "The Sheltering Sky",
+        "authors": [
+          "Paul Bowles"
+        ],
+        "year": "1949",
+        "cover": "https://assets.hardcover.app/external_data/1909175/14ca26243cc20dfca2d0a9fd53b2211250cffe09.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Classics",
+          "Adventure"
+        ],
+        "pages": 349
+      },
+      {
+        "source": "Hardcover",
+        "id": "467332",
+        "title": "The Postman Always Rings Twice",
+        "authors": [
+          "James M. Cain"
+        ],
+        "year": "1934",
+        "cover": "https://assets.hardcover.app/edition/32575283/91445f67312461f94261836bd97bc33596e68ed6.jpeg",
+        "genres": [
+          "Classics",
+          "Adventure",
+          "Mystery"
+        ],
+        "pages": 128
+      },
+      {
+        "source": "Hardcover",
+        "id": "684217",
+        "title": "The Ginger Man",
+        "authors": [
+          "J.P. Donleavy"
+        ],
+        "year": "1955",
+        "cover": "https://assets.hardcover.app/edition/32785831/0c158911-725b-408d-a439-5bc006d46ff1.jpg",
+        "genres": [
+          "General",
+          "Dark humor",
+          "Action & Adventure"
+        ],
+        "pages": 348
+      },
+      {
+        "source": "Hardcover",
+        "id": "432257",
+        "title": "The Magnificent Ambersons",
+        "authors": [
+          "Booth Tarkington"
+        ],
+        "year": "1918",
+        "cover": "https://assets.hardcover.app/edition/30885370/b14ede7d6fc342fb62236ea7ec63e643d6dd0b87.jpeg",
+        "genres": [
+          "Literature",
+          "History",
+          "General"
+        ],
+        "pages": 278
+      }
+    ]
+  },
+  {
+    "id": "b04a8e6153df972c",
+    "name": "Modern Library: 100 best nonfiction",
+    "description": "The 100 best nonfiction books of the 20th century, as voted by the board of the Modern Library in 1999.",
+    "ranked": true,
+    "sourceName": "Modern Library",
+    "sourceUrl": "https://sites.prh.com/modern-library-top-100",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "319735",
+        "title": "The Education of Henry Adams",
+        "authors": [
+          "Henry Adams"
+        ],
+        "year": "1918",
+        "cover": "https://assets.hardcover.app/external_data/34599728/c29770e1576fb3901cbc47d982fad3ec06c94612.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "Biography"
+        ],
+        "pages": 320
+      },
+      {
+        "source": "Hardcover",
+        "id": "431280",
+        "title": "The Varieties of Religious Experience",
+        "authors": [
+          "William James"
+        ],
+        "year": "1902",
+        "cover": "https://assets.hardcover.app/external_data/24972713/9fecf38f16aee2661c8684b395965323ab47c283.jpeg",
+        "genres": [
+          "Philosophy",
+          "Classics",
+          "General"
+        ],
+        "pages": 824
+      },
+      {
+        "source": "Hardcover",
+        "id": "435776",
+        "title": "Up from Slavery",
+        "authors": [
+          "Booker T. Washington"
+        ],
+        "year": "1901",
+        "cover": "https://assets.hardcover.app/editions/30876272/6149192537023409.jpg",
+        "genres": [
+          "Classics",
+          "African Americans",
+          "Biography"
+        ],
+        "pages": 176
+      },
+      {
+        "source": "Hardcover",
+        "id": "241667",
+        "title": "A Room of One's Own",
+        "authors": [
+          "Virginia Woolf"
+        ],
+        "year": "1929",
+        "cover": "https://assets.hardcover.app/edition/30785855/fb1f01a500b33556806d844fa93b57515b1e0b79.jpeg",
+        "genres": [
+          "Classics",
+          "Literature",
+          "Essays"
+        ],
+        "pages": 93
+      },
+      {
+        "source": "Hardcover",
+        "id": "170652",
+        "title": "Silent Spring",
+        "authors": [
+          "Rachel Carson"
+        ],
+        "year": "1962",
+        "cover": "https://assets.hardcover.app/external_data/4087793/db46e22fbd1796675dc470e0be6e8c92bef09db9.jpeg",
+        "genres": [
+          "Nature",
+          "Science",
+          "Human beings"
+        ],
+        "pages": 347
+      },
+      {
+        "source": "Google Books",
+        "id": "JrJaAAAAMAAJ",
+        "title": "Selected Essays, 1917-1932",
+        "authors": [
+          "T. S. Eliot"
+        ],
+        "year": "1932",
+        "cover": "https://books.google.com/books/content?id=JrJaAAAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 482
+      },
+      {
+        "source": "Hardcover",
+        "id": "306516",
+        "title": "The Double Helix",
+        "authors": [
+          "James D. Watson"
+        ],
+        "year": "1968",
+        "cover": "https://assets.hardcover.app/external_data/30188047/e2c6f88ff0c95bc2859cd76c6b0c621fc41ad24f.jpeg",
+        "genres": [
+          "Classics",
+          "DNA.",
+          "Biography"
+        ],
+        "pages": 189
+      },
+      {
+        "source": "Hardcover",
+        "id": "1602805",
+        "title": "Speak, Memory",
+        "authors": [
+          "Vladimir Nabokov"
+        ],
+        "year": "1951",
+        "cover": "https://assets.hardcover.app/edition/31676034/2fd03d7f737c3fafc3ecfc8dabb247471079c5c6.jpeg",
+        "genres": [
+          "Classics",
+          "Biography",
+          "General"
+        ],
+        "pages": 402
+      },
+      {
+        "source": "Hardcover",
+        "id": "488795",
+        "title": "The American Language",
+        "authors": [
+          "H. L. Mencken"
+        ],
+        "year": "1919",
+        "cover": "https://assets.hardcover.app/edition/30435760/5701088-L.jpg",
+        "genres": [],
+        "pages": 816
+      },
+      {
+        "source": "Hardcover",
+        "id": "575713",
+        "title": "The General Theory of Employment, Interest, and Money",
+        "authors": [
+          "John Maynard Keynes"
+        ],
+        "year": "1936",
+        "cover": "https://assets.hardcover.app/edition/30539437/cf3da5d8ed4a75df365d4a8b6469ad77d19c6afd.jpeg",
+        "genres": [
+          "Business & Economics",
+          "Economics",
+          "Classics"
+        ],
+        "pages": 403
+      },
+      {
+        "source": "Hardcover",
+        "id": "431111",
+        "title": "The Lives of a Cell",
+        "authors": [
+          "Lewis Thomas"
+        ],
+        "year": "1974",
+        "cover": "https://assets.hardcover.app/edition/2695897/ad59c23b-5f40-4466-a64c-2bb2832c41dc.jpeg",
+        "genres": [
+          "Classics",
+          "Philosophy",
+          "Science"
+        ],
+        "pages": 153
+      },
+      {
+        "source": "Hardcover",
+        "id": "895301",
+        "title": "The Frontier in American History",
+        "authors": [
+          "Frederick Jackson Turner"
+        ],
+        "year": "1920",
+        "cover": "https://assets.hardcover.app/external_data/34942831/eb284564a38b1d0c347a1181fad694414c83a84a.jpeg",
+        "genres": [
+          "Classics",
+          "History",
+          "United States"
+        ],
+        "pages": 404
+      },
+      {
+        "source": "Hardcover",
+        "id": "24165",
+        "title": "Black Boy",
+        "authors": [
+          "Richard Wright"
+        ],
+        "year": "1945",
+        "cover": "https://assets.hardcover.app/edition/18331452/feba550c14fcf8d3c2769cf3f38b42e53709cc09.jpeg",
+        "genres": [
+          "Classics",
+          "Young Adult",
+          "Biography"
+        ],
+        "pages": 272
+      },
+      {
+        "source": "Hardcover",
+        "id": "25035",
+        "title": "Aspects of the Novel",
+        "authors": [
+          "E. M. Forster"
+        ],
+        "year": "1927",
+        "cover": "https://assets.hardcover.app/edition/11784017/2fe2af6ef9c7041aae90d00341f0b54b68c0f7a0.jpeg",
+        "genres": [
+          "History",
+          "Literature",
+          "Education"
+        ],
+        "pages": 196
+      },
+      {
+        "source": "Hardcover",
+        "id": "504836",
+        "title": "The Civil War",
+        "authors": [
+          "Shelby Foote"
+        ],
+        "year": "1963",
+        "cover": "https://assets.hardcover.app/edition/30455252/4948866b0d7aad176103fc81c42b5085297de04a.jpeg",
+        "genres": [
+          "War",
+          "Classics"
+        ]
+      },
+      {
+        "source": "Hardcover",
+        "id": "381670",
+        "title": "The Guns of August",
+        "authors": [
+          "Barbara Tuchman"
+        ],
+        "year": "1962",
+        "cover": "https://assets.hardcover.app/edition/8333062/4fb28370b918bd4192540a455d3b5c3906a85074.jpeg",
+        "genres": [
+          "History",
+          "War",
+          "non-fiction"
+        ],
+        "pages": 658
+      },
+      {
+        "source": "Hardcover",
+        "id": "591067",
+        "title": "The Proper Study of Mankind",
+        "authors": [
+          "Isaiah Berlin"
+        ],
+        "year": "1997",
+        "cover": "https://assets.hardcover.app/edition/30558593/8b10274ea1f2dcd9b59a9fa775995c68f880b292.jpeg",
+        "genres": [],
+        "pages": 637
+      },
+      {
+        "source": "Hardcover",
+        "id": "347530",
+        "title": "The Nature and Destiny of Man",
+        "authors": [
+          "Reinhold Niebuhr"
+        ],
+        "year": "1941",
+        "cover": "https://assets.hardcover.app/edition/12772692/399761-L.jpg",
+        "genres": [],
+        "pages": 684
+      },
+      {
+        "source": "Hardcover",
+        "id": "351532",
+        "title": "Notes of a Native Son",
+        "authors": [
+          "James Baldwin"
+        ],
+        "year": "1955",
+        "cover": "https://assets.hardcover.app/edition/30948772/bfb37cc648e765f79b4de2ebc9ccee40ca609294.jpeg",
+        "genres": [
+          "Classics",
+          "African Americans",
+          "LGBTQ"
+        ],
+        "pages": 209
+      },
+      {
+        "source": "Hardcover",
+        "id": "47771",
+        "title": "The Autobiography of Alice B. Toklas",
+        "authors": [
+          "Gertrude Stein"
+        ],
+        "year": "1933",
+        "cover": "https://assets.hardcover.app/edition/24238120/470dc591f8e5eca835786bad7173dfed8d2bc2d4.jpeg",
+        "genres": [
+          "Memoir",
+          "LGBTQ",
+          "Biography"
+        ],
+        "pages": 272
+      },
+      {
+        "source": "Hardcover",
+        "id": "376609",
+        "title": "The Elements of Style",
+        "authors": [
+          "William Strunk",
+          "E. B. White"
+        ],
+        "year": "1959",
+        "cover": "https://assets.hardcover.app/external_data/33689665/8af00646e53ca70c7962e0853f24b88edf7246e1.jpeg",
+        "genres": [
+          "Writing",
+          "Craft",
+          "reference"
+        ],
+        "pages": 178
+      },
+      {
+        "source": "Hardcover",
+        "id": "435757",
+        "title": "An American Dilemma",
+        "authors": [
+          "Gunnar Myrdal"
+        ],
+        "year": "1944",
+        "cover": "https://assets.hardcover.app/edition/25881973/788441-L.jpg",
+        "genres": [
+          "African Americans"
+        ],
+        "pages": 1483
+      },
+      {
+        "source": "Hardcover",
+        "id": "1564215",
+        "title": "Principia Mathematica",
+        "authors": [
+          "Alfred North Whitehead",
+          "Bertrand Russell"
+        ],
+        "year": "1910",
+        "cover": "https://assets.hardcover.app/external_data/1067670/5428654ada466dc922937b0735dd56e7573a13e8.jpeg",
+        "genres": [
+          "Classics",
+          "Logic",
+          " Symbolic and mathematical"
+        ],
+        "pages": 680
+      },
+      {
+        "source": "Hardcover",
+        "id": "433057",
+        "title": "The Mismeasure of Man",
+        "authors": [
+          "Stephen Jay Gould"
+        ],
+        "year": "1981",
+        "cover": "https://assets.hardcover.app/edition/30570099/ff3ed06e562f57bcda484a57ff30292040811413.jpeg",
+        "genres": [
+          "Classics",
+          "Science",
+          "History"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "489294",
+        "title": "The Mirror and the Lamp",
+        "authors": [
+          "Meyer Howard Abrams"
+        ],
+        "year": "1953",
+        "cover": "https://assets.hardcover.app/edition/30436309/92628a1b77cf00b13c1ba708da8607200ce702d2.jpeg",
+        "genres": [],
+        "pages": 406
+      },
+      {
+        "source": "Hardcover",
+        "id": "866681",
+        "title": "The Art of the Soluble",
+        "authors": [
+          "Peter B. Medawar"
+        ],
+        "year": "1967",
+        "cover": "https://assets.hardcover.app/edition/30883541/edbc94cdb9e1d1c6b4f9db49337d0379e92ee553.jpeg",
+        "genres": [
+          "Philosophy",
+          "Science",
+          "Young Adult"
+        ],
+        "pages": 176
+      },
+      {
+        "source": "Hardcover",
+        "id": "943740",
+        "title": "The Ants",
+        "authors": [
+          "Bert Hoelldobler",
+          "Edward O. Wilson"
+        ],
+        "year": "1990",
+        "cover": "https://assets.hardcover.app/external_data/27547290/01db45f5b9f852b64501afc86868f95e5f423e2c.jpeg",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 784
+      },
+      {
+        "source": "Hardcover",
+        "id": "442232",
+        "title": "A Theory of Justice",
+        "authors": [
+          "John Rawls"
+        ],
+        "year": "1971",
+        "cover": "https://assets.hardcover.app/edition/2654557/6098303b2d2a90ebcf14d12c8e7bee3073c65d50.jpeg",
+        "genres": [
+          "Classics",
+          "Philosophy",
+          "Political theory"
+        ],
+        "pages": 824
+      },
+      {
+        "source": "Hardcover",
+        "id": "1933030",
+        "title": "Art and Illusion",
+        "authors": [
+          "Ernest H. Gombrich"
+        ],
+        "year": "1960",
+        "cover": "https://assets.hardcover.app/edition/32085393/41d0c329253105c3790b0d8bf5c989fd4a02904d.jpeg",
+        "genres": [
+          "Art",
+          "Psychology"
+        ],
+        "pages": 466
+      },
+      {
+        "source": "Hardcover",
+        "id": "120360",
+        "title": "The Making of the English Working Class",
+        "authors": [
+          "E. P. Thompson"
+        ],
+        "year": "1963",
+        "cover": "https://assets.hardcover.app/external_data/4098728/7b37cbbd85627fadc80b8c78f724409719fe5048.jpeg",
+        "genres": [
+          "Classics",
+          "History",
+          "Great Britain"
+        ],
+        "pages": 960
+      },
+      {
+        "source": "Hardcover",
+        "id": "6700",
+        "title": "The Souls of Black Folk",
+        "authors": [
+          "W.E.B. Du Bois"
+        ],
+        "year": "1903",
+        "cover": "https://assets.hardcover.app/edition/26963792/6325146f249af02e3dfab6287144b286ffa8abc1.jpeg",
+        "genres": [
+          "Classics",
+          "Mystery",
+          "General"
+        ],
+        "pages": 189
+      },
+      {
+        "source": "Hardcover",
+        "id": "985234",
+        "title": "Principia Ethica",
+        "authors": [
+          "G. E. Moore"
+        ],
+        "year": "1903",
+        "cover": "https://assets.hardcover.app/edition/32007318/72dd42e5a512c811f23c643ddf0d6a16b0fab646.jpeg",
+        "genres": [
+          "Philosophy",
+          "Classics"
+        ],
+        "pages": 141
+      },
+      {
+        "source": "Google Books",
+        "id": "MedlWlLCrSQC",
+        "title": "Philosophy and Civilization",
+        "authors": [
+          "John Dewey"
+        ],
+        "year": "1931",
+        "cover": "https://books.google.com/books/content?id=MedlWlLCrSQC&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [],
+        "pages": 358
+      },
+      {
+        "source": "Hardcover",
+        "id": "632738",
+        "title": "On Growth and Form",
+        "authors": [
+          "D'Arcy Thompson"
+        ],
+        "year": "1917",
+        "cover": "https://assets.hardcover.app/edition/30609559/f8faa678393db88822cc07272f6ca226b4652331.jpeg",
+        "genres": [
+          "Science",
+          "Classics",
+          "History"
+        ],
+        "pages": 1140
+      },
+      {
+        "source": "Hardcover",
+        "id": "441407",
+        "title": "Ideas and Opinions",
+        "authors": [
+          "Albert Einstein"
+        ],
+        "year": "1954",
+        "cover": "https://assets.hardcover.app/edition/15191296/8661092-L.jpg",
+        "genres": [
+          "Classics",
+          "Religion",
+          "Science"
+        ],
+        "pages": 385
+      },
+      {
+        "source": "Hardcover",
+        "id": "440806",
+        "title": "The Age of Jackson",
+        "authors": [
+          "Arthur Schlesinger Jr."
+        ],
+        "year": "1945",
+        "cover": "https://assets.hardcover.app/edition/32301573/0f0895ee2186feb408c2b99a310843d2be3a6a0e.jpeg",
+        "genres": [
+          "History",
+          "Classics",
+          "Biography"
+        ],
+        "pages": 577
+      },
+      {
+        "source": "Hardcover",
+        "id": "364674",
+        "title": "The Making of the Atomic Bomb",
+        "authors": [
+          "Richard Rhodes"
+        ],
+        "year": "1986",
+        "cover": "https://assets.hardcover.app/book/364674/a080db4c-bd8e-445c-9198-0e10b07173cd.png",
+        "genres": [
+          "History",
+          "Science",
+          "War"
+        ],
+        "pages": 896
+      },
+      {
+        "source": "Hardcover",
+        "id": "441714",
+        "title": "Black Lamb and Grey Falcon",
+        "authors": [
+          "Rebecca West"
+        ],
+        "year": "1941",
+        "cover": "https://assets.hardcover.app/edition/11621689/a17dc895c2548a7555d90e01f5b595eb04385731.jpeg",
+        "genres": [
+          "Travel",
+          "History",
+          "Eastern question (Balkan)"
+        ],
+        "pages": 1181
+      },
+      {
+        "source": "Hardcover",
+        "id": "2486902",
+        "title": "Autobiographies",
+        "authors": [
+          "W. B. Yeats"
+        ],
+        "year": "1926",
+        "cover": "https://assets.hardcover.app/edition/32777693/b0c2c40db9e2cee9eaf0a87299311fb130bdd875.jpeg",
+        "genres": [
+          "Business & Economics"
+        ],
+        "pages": 560
+      },
+      {
+        "source": "Google Books",
+        "id": "y4hDuFMhGr8C",
+        "title": "Science and Civilization in China",
+        "authors": [
+          "Joseph Needham"
+        ],
+        "year": "1954",
+        "cover": "https://books.google.com/books/content?id=y4hDuFMhGr8C&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [],
+        "pages": 746
+      },
+      {
+        "source": "Hardcover",
+        "id": "482181",
+        "title": "Goodbye to All That",
+        "authors": [
+          "Robert Graves"
+        ],
+        "year": "1929",
+        "cover": "https://assets.hardcover.app/edition/30422195/216f21c6-fd17-438d-a59c-444df47e5181.png",
+        "genres": [
+          "Classics",
+          "War",
+          "Biography"
+        ],
+        "pages": 282
+      },
+      {
+        "source": "Hardcover",
+        "id": "384442",
+        "title": "Homage to Catalonia",
+        "authors": [
+          "George Orwell"
+        ],
+        "year": "1938",
+        "cover": "https://assets.hardcover.app/edition/305497/0a07ed3f-fc6d-4c02-8e64-0a81a97c76c8.jpg",
+        "genres": [
+          "Biography & Autobiography",
+          "non-fiction",
+          "History"
+        ],
+        "pages": 232
+      },
+      {
+        "source": "Hardcover",
+        "id": "439640",
+        "title": "The Autobiography of Mark Twain",
+        "authors": [
+          "Mark Twain"
+        ],
+        "year": "1924",
+        "cover": "https://assets.hardcover.app/external_data/49448268/8abe54081cad4eec2df892b4d15b3dd1b7e34b69.jpeg",
+        "genres": [
+          "Classics",
+          "Biography & Autobiography",
+          "Biography"
+        ],
+        "pages": 564
+      },
+      {
+        "source": "Google Books",
+        "id": "wFZ2AAAAMAAJ",
+        "title": "Children of Crisis",
+        "authors": [
+          "Robert Coles"
+        ],
+        "year": "1967",
+        "cover": "https://books.google.com/books/content?id=wFZ2AAAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [],
+        "pages": 436
+      },
+      {
+        "source": "Hardcover",
+        "id": "318613",
+        "title": "A Study of History",
+        "authors": [
+          "Arnold J. Toynbee"
+        ],
+        "year": "1934",
+        "cover": "https://assets.hardcover.app/edition/3373914/6903081-L.jpg",
+        "genres": [],
+        "pages": 484
+      },
+      {
+        "source": "Hardcover",
+        "id": "441971",
+        "title": "The Affluent Society",
+        "authors": [
+          "John Kenneth Galbraith"
+        ],
+        "year": "1958",
+        "cover": "https://assets.hardcover.app/edition/17376299/100632-L.jpg",
+        "genres": [
+          "Classics",
+          "History"
+        ],
+        "pages": 291
+      },
+      {
+        "source": "Hardcover",
+        "id": "440814",
+        "title": "Present at the Creation",
+        "authors": [
+          "Dean Acheson"
+        ],
+        "year": "1969",
+        "cover": "https://assets.hardcover.app/edition/30252252/248451-L.jpg",
+        "genres": [
+          "Biography"
+        ],
+        "pages": 848
+      },
+      {
+        "source": "Hardcover",
+        "id": "326955",
+        "title": "The Great Bridge",
+        "authors": [
+          "David McCullough"
+        ],
+        "year": "1972",
+        "cover": "https://assets.hardcover.app/edition/29188874/129e76a587dc33a9f0eea693253b46cf0e822015.jpeg",
+        "genres": [
+          "General",
+          "History"
+        ],
+        "pages": 608
+      },
+      {
+        "source": "Google Books",
+        "id": "xO23DwAAQBAJ",
+        "title": "Patriotic Gore",
+        "authors": [
+          "Edmund Wilson"
+        ],
+        "year": "1962",
+        "cover": "https://books.google.com/books/content?id=xO23DwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [],
+        "pages": 755
+      },
+      {
+        "source": "Hardcover",
+        "id": "440830",
+        "title": "Samuel Johnson",
+        "authors": [
+          "Walter Jackson Bate"
+        ],
+        "year": "1977",
+        "cover": "https://assets.hardcover.app/edition/17611248/934775-L.jpg",
+        "genres": [
+          "Biography"
+        ],
+        "pages": 672
+      },
+      {
+        "source": "Hardcover",
+        "id": "377817",
+        "title": "The Autobiography of Malcolm X",
+        "authors": [
+          "Alex Haley",
+          "Malcolm X"
+        ],
+        "year": "1965",
+        "cover": "https://assets.hardcover.app/edition/26959980/b836252262705ee95beb5687f1b5af3e21cbe16e.jpeg",
+        "genres": [
+          "Biography",
+          "Black Muslims",
+          "History"
+        ],
+        "pages": 466
+      },
+      {
+        "source": "Hardcover",
+        "id": "440283",
+        "title": "The Right Stuff",
+        "authors": [
+          "Tom Wolfe"
+        ],
+        "year": "1979",
+        "cover": "https://assets.hardcover.app/external_data/40675704/e403ce157a69c39cb9efc7dba7fcdae442be68e2.jpeg",
+        "genres": [
+          "Language Arts & Disciplines",
+          "History",
+          "Space"
+        ],
+        "pages": 448
+      },
+      {
+        "source": "Hardcover",
+        "id": "189252",
+        "title": "Eminent Victorians",
+        "authors": [
+          "Lytton Strachey"
+        ],
+        "year": "1918",
+        "cover": "https://assets.hardcover.app/external_data/3231555/d35a987d3440981b4c3b87ce3e4eca0d045a5a42.jpeg",
+        "genres": [
+          "Classics",
+          "Biography",
+          "History"
+        ],
+        "pages": 573
+      },
+      {
+        "source": "Hardcover",
+        "id": "429734",
+        "title": "Working",
+        "authors": [
+          "Studs Terkel"
+        ],
+        "year": "1972",
+        "cover": "https://assets.hardcover.app/external_data/32814918/7eab02b7f07a1010cea3ec0d5f69db4e582b0cc2.jpeg",
+        "genres": [
+          "Classics",
+          "United States",
+          "social science"
+        ],
+        "pages": 642
+      },
+      {
+        "source": "Hardcover",
+        "id": "139667",
+        "title": "Darkness Visible",
+        "authors": [
+          "William Styron"
+        ],
+        "year": "1990",
+        "cover": "https://assets.hardcover.app/edition/6967437/2f9af5455cc632591554708d57a7f8452be6954d.jpeg",
+        "genres": [
+          "Biography",
+          "Classics",
+          "Biography & Autobiography"
+        ],
+        "pages": 96
+      },
+      {
+        "source": "Hardcover",
+        "id": "482302",
+        "title": "The Liberal Imagination",
+        "authors": [
+          "Lionel Trilling"
+        ],
+        "year": "1950",
+        "cover": "https://assets.hardcover.app/edition/31795736/ea74dab3ebdf47405c1bbc2b42cb2f9231c63615.jpeg",
+        "genres": [
+          "literary criticism",
+          "Classics",
+          "non-fiction"
+        ],
+        "pages": 339
+      },
+      {
+        "source": "Hardcover",
+        "id": "328580",
+        "title": "The Second World War",
+        "authors": [
+          "Winston Churchill"
+        ],
+        "year": "1948",
+        "cover": "https://assets.hardcover.app/edition/171787/1d10c520-8db7-4fd2-98f2-3a81c07efdcb.jpg",
+        "genres": [
+          "History",
+          "War",
+          "Biography"
+        ],
+        "pages": 4736
+      },
+      {
+        "source": "Hardcover",
+        "id": "134933",
+        "title": "Out of Africa",
+        "authors": [
+          "Isak Dinesen"
+        ],
+        "year": "1937",
+        "cover": "https://assets.hardcover.app/external_data/4207935/45952c4e20f3a3f6b7a1e03bafe1382c3a71912c.jpeg",
+        "genres": [
+          "Classics",
+          "Adventure",
+          "Travel"
+        ],
+        "pages": 401
+      },
+      {
+        "source": "Hardcover",
+        "id": "2215563",
+        "title": "Jefferson and His Time",
+        "authors": [
+          "Dumas Malone"
+        ],
+        "year": "1948",
+        "cover": "https://books.google.com/books/content?id=SmnCtAEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [
+          "Biography & Autobiography"
+        ],
+        "pages": 3300
+      },
+      {
+        "source": "Hardcover",
+        "id": "1889657",
+        "title": "In the American Grain",
+        "authors": [
+          "William Carlos Williams"
+        ],
+        "year": "1925",
+        "cover": "https://assets.hardcover.app/edition/32030515/3d82d005ad48ec3b8351c8ec887483640f49182f.jpeg",
+        "genres": [
+          "Classics",
+          "History"
+        ],
+        "pages": 264
+      },
+      {
+        "source": "Hardcover",
+        "id": "287318",
+        "title": "Cadillac Desert",
+        "authors": [
+          "Marc Reisner"
+        ],
+        "year": "1986",
+        "cover": "https://assets.hardcover.app/external_data/43295129/8913ec3c0c303589f11b8436eb397c9ff600c215.jpeg",
+        "genres": [
+          "Classics",
+          "Technology & Engineering",
+          "History"
+        ],
+        "pages": 33
+      },
+      {
+        "source": "Hardcover",
+        "id": "431070",
+        "title": "The House of Morgan",
+        "authors": [
+          "Ron Chernow"
+        ],
+        "year": "1990",
+        "cover": "https://assets.hardcover.app/edition/30878898/920d5110-26ff-48c4-928b-7fd47e1b5305.png",
+        "genres": [
+          "Biography & Autobiography",
+          "Business",
+          "Banks and banking"
+        ],
+        "pages": 848
+      },
+      {
+        "source": "Hardcover",
+        "id": "1149493",
+        "title": "The Sweet Science",
+        "authors": [
+          "A. J. Liebling"
+        ],
+        "year": "1956",
+        "cover": "https://assets.hardcover.app/edition/32569813/411211e9753ee9535f4cfa998449696652f17de6.jpeg",
+        "genres": [
+          "Classics",
+          "History"
+        ],
+        "pages": 306
+      },
+      {
+        "source": "Hardcover",
+        "id": "340788",
+        "title": "The Open Society and Its Enemies",
+        "authors": [
+          "Karl Popper"
+        ],
+        "year": "1945",
+        "cover": "https://assets.hardcover.app/edition/17258547/cc1e9381dc6ab878a6f4197911f0aa801e32ec56.jpeg",
+        "genres": [
+          "Classics",
+          "Philosophy",
+          "Hegel"
+        ],
+        "pages": 896
+      },
+      {
+        "source": "Hardcover",
+        "id": "447377",
+        "title": "The Art of Memory",
+        "authors": [
+          "Frances A. Yates"
+        ],
+        "year": "1966",
+        "cover": "https://assets.hardcover.app/edition/30408168/ee2a9d031d599a90dcd2a6198570daf8b135fa24.jpeg",
+        "genres": [
+          "Memory",
+          "Classics",
+          "History"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "657418",
+        "title": "Religion and the Rise of Capitalism",
+        "authors": [
+          "R. H. Tawney"
+        ],
+        "year": "1926",
+        "cover": "https://assets.hardcover.app/edition/30639503/e28a0b51a2098906c477fedf732dc371d3d083da.jpeg",
+        "genres": [
+          "History",
+          "Religion",
+          "General"
+        ],
+        "pages": 339
+      },
+      {
+        "source": "Hardcover",
+        "id": "865411",
+        "title": "A Preface to Morals",
+        "authors": [
+          "Walter Lippmann"
+        ],
+        "year": "1929",
+        "cover": "https://assets.hardcover.app/external_data/46570830/cb75b20fc96d9580aefb8296c5521c5eca3f8b9b.jpeg",
+        "genres": [
+          "Philosophy"
+        ],
+        "pages": 356
+      },
+      {
+        "source": "Hardcover",
+        "id": "187967",
+        "title": "The Gate of Heavenly Peace",
+        "authors": [
+          "Jonathan D. Spence"
+        ],
+        "year": "1981",
+        "cover": "https://assets.hardcover.app/external_data/39833087/e8a35f72432bec31b868a9c933246621e1be20a0.jpeg",
+        "genres": [
+          "History"
+        ],
+        "pages": 465
+      },
+      {
+        "source": "Hardcover",
+        "id": "431193",
+        "title": "The Structure of Scientific Revolutions",
+        "authors": [
+          "Thomas S. Kuhn"
+        ],
+        "year": "1962",
+        "cover": "https://assets.hardcover.app/edition/30462205/a7cf46c830c3b7e70c2b22bc854a2062bf0ed84f.jpeg",
+        "genres": [
+          "Philosophy",
+          "Classics",
+          "Science"
+        ],
+        "pages": 263
+      },
+      {
+        "source": "Hardcover",
+        "id": "216285",
+        "title": "The Strange Career of Jim Crow",
+        "authors": [
+          "C. Vann Woodward"
+        ],
+        "year": "1955",
+        "cover": "https://assets.hardcover.app/edition/447407/125538-L.jpg",
+        "genres": [
+          "History",
+          "African Americans"
+        ],
+        "pages": 272
+      },
+      {
+        "source": "Hardcover",
+        "id": "442322",
+        "title": "The Rise of the West",
+        "authors": [
+          "William H. McNeill"
+        ],
+        "year": "1963",
+        "cover": "https://assets.hardcover.app/external_data/59396317/23ba0ce787bc55ddc2b3097a9c8781b62a71ebee.jpeg",
+        "genres": [],
+        "pages": 828
+      },
+      {
+        "source": "Hardcover",
+        "id": "351940",
+        "title": "The Gnostic Gospels",
+        "authors": [
+          "Elaine Pagels"
+        ],
+        "year": "1979",
+        "cover": "https://assets.hardcover.app/edition/14103746/c382f9ad-2679-4c62-909d-8fc57aea6511.jpeg",
+        "genres": [
+          "Religion",
+          "Classics",
+          "Apocryphal Gospels"
+        ],
+        "pages": 184
+      },
+      {
+        "source": "Hardcover",
+        "id": "675957",
+        "title": "James Joyce",
+        "authors": [
+          "Richard Ellmann"
+        ],
+        "year": "1959",
+        "cover": "https://assets.hardcover.app/edition/30662739/ca1b3358af89bf1e4a74f0c9b1b32334eba12385.jpeg",
+        "genres": [],
+        "pages": 887
+      },
+      {
+        "source": "Hardcover",
+        "id": "795604",
+        "title": "Florence Nightingale",
+        "authors": [
+          "Cecil Woodham-Smith"
+        ],
+        "year": "1950",
+        "cover": "https://assets.hardcover.app/edition/30801806/b2c925521a41f0a843c5c9834d952738d2b329bc.jpeg",
+        "genres": [
+          "Biography",
+          "Classics",
+          "Young Adult"
+        ],
+        "pages": 382
+      },
+      {
+        "source": "Hardcover",
+        "id": "30221",
+        "title": "The Great War and Modern Memory",
+        "authors": [
+          "Paul Fussell"
+        ],
+        "year": "1975",
+        "cover": "https://assets.hardcover.app/external_data/35430134/bb7a5d4b4c4f0ec385ac44e3ec8d5432c2034a70.jpeg",
+        "genres": [
+          "History",
+          "Poetry",
+          "War"
+        ],
+        "pages": 431
+      },
+      {
+        "source": "Hardcover",
+        "id": "431144",
+        "title": "The City in History",
+        "authors": [
+          "Lewis Mumford"
+        ],
+        "year": "1961",
+        "cover": "https://assets.hardcover.app/edition/3945536/763884aab334a261f648e21b3e0b87694ffaa698.jpeg",
+        "genres": [
+          "Classics",
+          "History",
+          "Cities and towns"
+        ],
+        "pages": 788
+      },
+      {
+        "source": "Hardcover",
+        "id": "172797",
+        "title": "Battle Cry of Freedom",
+        "authors": [
+          "James M. McPherson"
+        ],
+        "year": "1988",
+        "cover": "https://assets.hardcover.app/edition/6493278/c3c11b92d0feeb6444731b12a2aa6804e2391562.jpeg",
+        "genres": [
+          "Classics",
+          "War",
+          "History"
+        ],
+        "pages": 867
+      },
+      {
+        "source": "Hardcover",
+        "id": "435424",
+        "title": "Why We Can't Wait",
+        "authors": [
+          "Martin Luther King Jr."
+        ],
+        "year": "1964",
+        "cover": "https://assets.hardcover.app/edition/12744905/295659-L.jpg",
+        "genres": [
+          "Classics",
+          "social science",
+          "Civil rights"
+        ],
+        "pages": 120
+      },
+      {
+        "source": "Hardcover",
+        "id": "234421",
+        "title": "The Rise of Theodore Roosevelt",
+        "authors": [
+          "Edmund Morris"
+        ],
+        "year": "1979",
+        "cover": "https://assets.hardcover.app/external_data/4970069/30e0f79cdaca42c6a6b3d220af1ed4ef3697c3c8.jpeg",
+        "genres": [
+          "Biography",
+          "War",
+          "History"
+        ],
+        "pages": 960
+      },
+      {
+        "source": "Hardcover",
+        "id": "1649128",
+        "title": "Studies in Iconology",
+        "authors": [
+          "Erwin Panofsky"
+        ],
+        "year": "1939",
+        "cover": "https://assets.hardcover.app/edition/31732381/5266204194e64e59925bfdada0629a5b34be7206.jpeg",
+        "genres": [],
+        "pages": 262
+      },
+      {
+        "source": "Hardcover",
+        "id": "705829",
+        "title": "The Face of Battle",
+        "authors": [
+          "John Keegan"
+        ],
+        "year": "1976",
+        "cover": "https://assets.hardcover.app/edition/30928573/329c58487134f9dbb53f7cedf57a0a79cfcda1ac.jpeg",
+        "genres": [
+          "War",
+          "Classics",
+          "General"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "155214",
+        "title": "The Strange Death of Liberal England",
+        "authors": [
+          "George Dangerfield"
+        ],
+        "year": "1935",
+        "cover": "https://assets.hardcover.app/edition/6268963/80eb523172b891df900f2c618285b11c3f9964f7.jpeg",
+        "genres": [
+          "Politics",
+          "History"
+        ],
+        "pages": 372
+      },
+      {
+        "source": "Hardcover",
+        "id": "857978",
+        "title": "Vermeer",
+        "authors": [
+          "Lawrence Gowing"
+        ],
+        "year": "1952",
+        "cover": "https://assets.hardcover.app/edition/30874008/0dbd7255f2bc81f29065e2d18a4e7696dce88c6a.jpeg",
+        "genres": [
+          "Biography"
+        ],
+        "pages": 240
+      },
+      {
+        "source": "Hardcover",
+        "id": "237844",
+        "title": "A Bright Shining Lie",
+        "authors": [
+          "Neil Sheehan"
+        ],
+        "year": "1988",
+        "cover": "https://assets.hardcover.app/external_data/30182985/efad06635bfd99650bf0790882848be30cca1968.jpeg",
+        "genres": [
+          "Biography",
+          "War",
+          "History"
+        ],
+        "pages": 930
+      },
+      {
+        "source": "Hardcover",
+        "id": "381780",
+        "title": "West with the Night",
+        "authors": [
+          "Beryl Markham"
+        ],
+        "year": "1942",
+        "cover": "https://assets.hardcover.app/edition/30406898/c8f93567c23023cdc6b288211f71caae772b17e0.jpeg",
+        "genres": [
+          "Travel",
+          "Adventure",
+          "Biography"
+        ],
+        "pages": 304
+      },
+      {
+        "source": "Hardcover",
+        "id": "428155",
+        "title": "This Boy's Life",
+        "authors": [
+          "Tobias Wolff"
+        ],
+        "year": "1989",
+        "cover": "https://assets.hardcover.app/edition/9493296/42512-L.jpg",
+        "genres": [
+          "Memoir",
+          "Classics",
+          "Young Adult"
+        ],
+        "pages": 288
+      },
+      {
+        "source": "Hardcover",
+        "id": "357930",
+        "title": "A Mathematician's Apology",
+        "authors": [
+          "G. H. Hardy"
+        ],
+        "year": "1940",
+        "cover": "https://assets.hardcover.app/edition/31991860/0b9d1e14706dc9d774cfd1c1a61aa6239ff59459.jpeg",
+        "genres": [
+          "Mathematics",
+          "Classics",
+          "Essays"
+        ],
+        "pages": 153
+      },
+      {
+        "source": "Hardcover",
+        "id": "434175",
+        "title": "Six Easy Pieces",
+        "authors": [
+          "Richard P. Feynman"
+        ],
+        "year": "1994",
+        "cover": "https://assets.hardcover.app/external_data/36306512/74c38ab9d69be3267e6ac94175dc1030fc7f1475.jpeg",
+        "genres": [
+          "Science",
+          "Physics",
+          "Scientific essay"
+        ],
+        "pages": 138
+      },
+      {
+        "source": "Hardcover",
+        "id": "429896",
+        "title": "Pilgrim at Tinker Creek",
+        "authors": [
+          "Annie Dillard"
+        ],
+        "year": "1974",
+        "cover": "https://assets.hardcover.app/edition/30440106/da1e9cc38818e6cf94115b20f7a3cbf3bc4e1be2.jpeg",
+        "genres": [
+          "Natural history",
+          "Science",
+          "Biography"
+        ],
+        "pages": 271
+      },
+      {
+        "source": "Hardcover",
+        "id": "925025",
+        "title": "The Golden Bough",
+        "authors": [
+          "James George Frazer"
+        ],
+        "year": "1890",
+        "cover": "https://books.google.com/books/content?id=e13-dQbF9hUC&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [],
+        "pages": 414
+      },
+      {
+        "source": "Hardcover",
+        "id": "649317",
+        "title": "Shadow and Act",
+        "authors": [
+          "Ralph Ellison"
+        ],
+        "year": "1964",
+        "cover": "https://assets.hardcover.app/edition/30629446/421137-L.jpg",
+        "genres": [],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "266984",
+        "title": "The Power Broker",
+        "authors": [
+          "Robert A. Caro"
+        ],
+        "year": "1974",
+        "cover": "https://assets.hardcover.app/edition/764085/2920ddb6-2d99-4836-ba7f-b4870560170c.png",
+        "genres": [
+          "History",
+          "Biography",
+          "Biography & Autobiography"
+        ],
+        "pages": 1344
+      },
+      {
+        "source": "Hardcover",
+        "id": "657445",
+        "title": "The American Political Tradition",
+        "authors": [
+          "Richard Hofstadter"
+        ],
+        "year": "1948",
+        "cover": "https://assets.hardcover.app/edition/30639530/419839-L.jpg",
+        "genres": [
+          "History",
+          "non-fiction"
+        ],
+        "pages": 560
+      },
+      {
+        "source": "Hardcover",
+        "id": "2317126",
+        "title": "The Contours of American History",
+        "authors": [
+          "William Appleman Williams"
+        ],
+        "year": "1961",
+        "cover": "https://assets.hardcover.app/edition/32566375/6a6f65f112d9da171286d669b48096ef2420c234.jpeg",
+        "genres": [
+          "History",
+          "Philosophy"
+        ],
+        "pages": 513
+      },
+      {
+        "source": "Hardcover",
+        "id": "657799",
+        "title": "The Promise of American Life",
+        "authors": [
+          "Herbert Croly"
+        ],
+        "year": "1909",
+        "cover": "https://assets.hardcover.app/edition/30639915/774523-L.jpg",
+        "genres": [],
+        "pages": 468
+      },
+      {
+        "source": "Hardcover",
+        "id": "429559",
+        "title": "In Cold Blood",
+        "authors": [
+          "Truman Capote"
+        ],
+        "year": "1966",
+        "cover": "https://assets.hardcover.app/edition/29849845/baf7cf1a-33c5-4301-94b4-61be2d107492.jpg",
+        "genres": [
+          "True crime",
+          "Murder",
+          "Classics"
+        ],
+        "pages": 432
+      },
+      {
+        "source": "Hardcover",
+        "id": "251539",
+        "title": "The Journalist and the Murderer",
+        "authors": [
+          "Janet Malcolm"
+        ],
+        "year": "1990",
+        "cover": "https://assets.hardcover.app/edition/24243501/2071066c248f14dbb2edf0d3f1823b7181a4cee8.jpeg",
+        "genres": [
+          "Classics",
+          "Biography",
+          "Murder"
+        ],
+        "pages": 163
+      },
+      {
+        "source": "Hardcover",
+        "id": "968400",
+        "title": "The Taming of Chance",
+        "authors": [
+          "Ian Hacking"
+        ],
+        "year": "1990",
+        "cover": "https://assets.hardcover.app/external_data/60124151/09acaf482055df21693cb40bd2db29fc98ce1395.jpeg",
+        "genres": [],
+        "pages": 282
+      },
+      {
+        "source": "Hardcover",
+        "id": "741479",
+        "title": "Operating Instructions",
+        "authors": [
+          "Anne Lamott"
+        ],
+        "year": "1993",
+        "cover": "https://assets.hardcover.app/external_data/4614086/ca6ce81d332c64ca7be4780a67486eab525b1c63.jpeg",
+        "genres": [
+          "Family",
+          "Family & Relationships"
+        ],
+        "pages": 272
+      },
+      {
+        "source": "Google Books",
+        "id": "CttwAAAAIAAJ",
+        "title": "Melbourne",
+        "authors": [
+          "Lord David Cecil"
+        ],
+        "year": "1954",
+        "cover": "https://books.google.com/books/content?id=CttwAAAAIAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "genres": [],
+        "pages": 476
+      }
+    ]
+  },
+  {
+    "id": "a1f0c62be94d7e31",
+    "name": "The New York Times: 10 best books of 2026",
+    "description": "The ten books that the New York Times Book Review picked as the best of 2026. The first five are fiction, the others are nonfiction.",
+    "ranked": false,
+    "sourceName": "The New York Times",
+    "sourceUrl": "https://www.nytimes.com/2026/12/01/books/review/10-best-books-2026.html",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "2316425",
+        "title": "Cool Machine",
+        "authors": [
+          "Colson Whitehead"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32738125/02f96ada-91a3-4246-a2ab-a97184776c16.jpg",
+        "genres": [
+          "Afroamericana",
+          "Literature & Fiction",
+          "Literatura e Ficção"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "2467998",
+        "title": "The Disappearers",
+        "authors": [
+          "Marlon James"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/33121989/0114e19a6649e6a9e671fb4365de11d976aa9507.jpeg",
+        "genres": [
+          "Fiction / World Literature / Caribbean & West Indies",
+          "Fiction / LGBTQ+ / Gay",
+          "Fiction / Historical / 20th Century / General"
+        ],
+        "pages": 640
+      },
+      {
+        "source": "Hardcover",
+        "id": "2202397",
+        "title": "Kin",
+        "authors": [
+          "Tayari Jones"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32426142/52e140b7-444a-400d-a7e1-79ceaf489afb.jpg",
+        "genres": [
+          "LGBTQ",
+          "sapphic"
+        ],
+        "pages": 368
+      },
+      {
+        "source": "Hardcover",
+        "id": "2552608",
+        "title": "Stations",
+        "authors": [
+          "Louise Kennedy"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32849919/666841ac-c6ec-4f05-b0ce-3bd2b8e95538.jpg",
+        "genres": [],
+        "pages": 304
+      },
+      {
+        "source": "Hardcover",
+        "id": "2110962",
+        "title": "This Is Where the Serpent Lives",
+        "authors": [
+          "Daniyal Mueenuddin"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32475575/9d42399a780e99b56cbe805fe88f5561cc69b497.jpeg",
+        "genres": [
+          "Fiction; Literary"
+        ],
+        "pages": 343
+      },
+      {
+        "source": "Hardcover",
+        "id": "2579683",
+        "title": "Dangerous, Dirty, Violent, and Young",
+        "authors": [
+          "Zayd Ayers Dohrn"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32880568/9ff2e3c8-da4f-48ca-bf51-81b3d688d590.jpg",
+        "genres": [
+          "Memoir",
+          "Radicalism",
+          "Biography"
+        ],
+        "pages": 448
+      },
+      {
+        "source": "Hardcover",
+        "id": "2663769",
+        "title": "Days of Love and Rage",
+        "authors": [
+          "Anand Gopal"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32971915/c37ec5ebd67756b0a0c76727eb07203cd768f386.jpeg",
+        "genres": [
+          "War",
+          "History",
+          "Middle East"
+        ],
+        "pages": 582
+      },
+      {
+        "source": "Hardcover",
+        "id": "2284112",
+        "title": "Death of an Ordinary Man",
+        "authors": [
+          "Sarah Perry"
+        ],
+        "year": "2025",
+        "cover": "https://assets.hardcover.app/edition/32528519/02379490-13d0-41c0-9e3c-f1335cfa8232.jpg",
+        "genres": [
+          "Biography & Autobiography"
+        ],
+        "pages": 208
+      },
+      {
+        "source": "Hardcover",
+        "id": "2325796",
+        "title": "Fear and Fury",
+        "authors": [
+          "Heather Ann Thompson"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32577769/ddd0131ef505905c12a32746bf2193aa2ee8ca8f.jpeg",
+        "genres": [
+          "Culture; History; Non-Fiction; Politics",
+          "social science"
+        ],
+        "pages": 561
+      },
+      {
+        "source": "Hardcover",
+        "id": "2755977",
+        "title": "The Traveler",
+        "authors": [
+          "Andrea Wulf"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/33073184/065f9f58-2897-4a2f-822a-61b25e68305e.jpg",
+        "genres": [
+          "Adventure",
+          "Biography; History; Non-Fiction",
+          "Adventurers"
+        ],
+        "pages": 484
+      }
+    ]
+  },
+  {
+    "id": "5d83b7e04c1f9a26",
+    "name": "Goodreads Choice Awards 2026",
+    "description": "The books that readers on Goodreads voted for, from fiction to history. Yesteryear and The Calamity Club each won two of the fifteen awards.",
+    "ranked": false,
+    "sourceName": "Goodreads",
+    "sourceUrl": "https://www.goodreads.com/choiceawards/best-books-2026",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "1941363",
+        "title": "Yesteryear",
+        "authors": [
+          "Caro Claire Burke"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32720645/91d910bf-e696-4366-aa09-14f0a6a6cea9.jpg",
+        "genres": [
+          "Suspense",
+          "Thrillers",
+          "Psychological"
+        ],
+        "pages": 391
+      },
+      {
+        "source": "Hardcover",
+        "id": "2202408",
+        "title": "The Calamity Club",
+        "authors": [
+          "Kathryn Stockett"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32426153/65c4db51e280887c8a725bb00dfdd56ddcdaa5fe.jpeg",
+        "genres": [
+          "Fiction; Literary",
+          "Historical Fiction",
+          "Non-Fiction/Fiction"
+        ],
+        "pages": 656
+      },
+      {
+        "source": "Hardcover",
+        "id": "2022736",
+        "title": "Mad Mabel",
+        "authors": [
+          "Sally Hepworth"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32196929/673645cee6a5bd14a47f8c2907ee5dc8f5fd75a5.jpeg",
+        "genres": [
+          "Mystery",
+          "Suspense",
+          "adult"
+        ],
+        "pages": 352
+      },
+      {
+        "source": "Hardcover",
+        "id": "1988433",
+        "title": "The Night We Met",
+        "authors": [
+          "Abby Jimenez"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32154791/53916ee1-ba2b-49ab-80c2-c1e00ea34b15.jpg",
+        "genres": [
+          "Romance",
+          "Contemporary"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "2769384",
+        "title": "Threshing Day",
+        "authors": [
+          "Rebecca Yarros"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/33089282/bab991f2-9488-40a2-97e5-e01ef962fe90.jpg",
+        "genres": [
+          "Romance",
+          "Fantasy",
+          "Romantasy"
+        ],
+        "pages": 224
+      },
+      {
+        "source": "Hardcover",
+        "id": "2196720",
+        "title": "The Midnight Train",
+        "authors": [
+          "Matt Haig"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32457669/94d794a3-5bf7-475b-bc85-b8c15b83980c.jpg",
+        "genres": [
+          "Time Travel",
+          "Fantasy",
+          "Family life"
+        ],
+        "pages": 304
+      },
+      {
+        "source": "Hardcover",
+        "id": "1817542",
+        "title": "A Parade of Horribles",
+        "authors": [
+          "Matt Dinniman"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32462067/40a20ed0-0786-4425-b775-0af66472e853.jpg",
+        "genres": [
+          "Fantasy",
+          "litrpg",
+          "Science Fiction"
+        ],
+        "pages": 688
+      },
+      {
+        "source": "Hardcover",
+        "id": "2185503",
+        "title": "Kiss Slay Replay",
+        "authors": [
+          "Rachel Harrison"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32404112/5c8abc93-4dd1-4990-9fcd-d8e7c94b9f6b.jpg",
+        "genres": [
+          "Horror",
+          "Friendship",
+          "Occult"
+        ],
+        "pages": 336
+      },
+      {
+        "source": "Hardcover",
+        "id": "2042172",
+        "title": "Release Me",
+        "authors": [
+          "Tahereh Mafi"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32348130/30ab3047979b1e4574e13734bea251dc95637cae.jpeg",
+        "genres": [
+          "Young Adult Fiction",
+          "Fantasy",
+          "Young Adult"
+        ],
+        "pages": 383
+      },
+      {
+        "source": "Hardcover",
+        "id": "763429",
+        "title": "Heartstopper: Volume Six",
+        "authors": [
+          "Alice Oseman"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32459819/597a1fcc-a26b-497b-8594-8d5487db7a26.jpg",
+        "genres": [
+          "Graphic Novels",
+          "LGBTQ",
+          "Comics"
+        ],
+        "pages": 439
+      },
+      {
+        "source": "Hardcover",
+        "id": "2073053",
+        "title": "London Falling",
+        "authors": [
+          "Patrick Radden Keefe"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32260557/2979e5be-cf05-4304-86cb-28a46da78f27.jpg",
+        "genres": [
+          "Organized crime",
+          "Suicide",
+          "Investigative journalism"
+        ],
+        "pages": 361
+      },
+      {
+        "source": "Hardcover",
+        "id": "2329841",
+        "title": "Strangers",
+        "authors": [
+          "Belle Burden"
+        ],
+        "year": "2026",
+        "cover": "https://assets.hardcover.app/edition/32583276/5c3e96dddbd476a2d66ab58171180007bbc9984e.jpeg",
+        "genres": [
+          "Culture; Memoir; Non-Fiction",
+          "Family & Relationships",
+          "Divorce"
+        ],
+        "pages": 257
+      },
+      {
+        "source": "Hardcover",
+        "id": "2190580",
+        "title": "Ain't Nobody's Fool",
+        "authors": [
+          "Martha Ackmann"
+        ],
+        "year": "2025",
+        "cover": "https://assets.hardcover.app/edition/32410858/1fd48e6e8bc40e407c2beee7eb0fa61c87df9310.jpeg",
+        "genres": [
+          "Biography & Autobiography"
+        ],
+        "pages": 304
+      }
+    ]
+  },
+  {
+    "id": "c94e2a7f60b8d153",
+    "name": "The New York Times: best books of the 21st century",
+    "description": "The top 20 of the 100 best books since 2000, chosen in 2024 by hundreds of writers, critics and other book lovers.",
+    "ranked": true,
+    "sourceName": "The New York Times",
+    "sourceUrl": "https://www.nytimes.com/interactive/2024/books/best-books-21st-century.html",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "1809",
+        "title": "My Brilliant Friend",
+        "authors": [
+          "Elena Ferrante"
+        ],
+        "year": "2011",
+        "cover": "https://assets.hardcover.app/editions/30400919/8518085890194862.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Historical Fiction",
+          "Women"
+        ],
+        "pages": 331
+      },
+      {
+        "source": "Hardcover",
+        "id": "26303",
+        "title": "The Warmth of Other Suns",
+        "authors": [
+          "Isabel Wilkerson"
+        ],
+        "year": "2010",
+        "cover": "https://assets.hardcover.app/edition/18160680/9754d43c3c5b4e00ff622ad9a3b4bded9659f6b4.jpeg",
+        "genres": [
+          "History",
+          "Biography",
+          "20th Century"
+        ],
+        "pages": 622
+      },
+      {
+        "source": "Hardcover",
+        "id": "153901",
+        "title": "Wolf Hall",
+        "authors": [
+          "Hilary Mantel"
+        ],
+        "year": "2009",
+        "cover": "https://assets.hardcover.app/external_data/4930921/8752b818fa91d56e5fd37bea6812bc389ffa4da2.jpeg",
+        "genres": [
+          "Historical Fiction",
+          "Literary Fiction",
+          "Historical"
+        ],
+        "pages": 559
+      },
+      {
+        "source": "Hardcover",
+        "id": "1968427",
+        "title": "The Known World",
+        "authors": [
+          "Edward P. Jones"
+        ],
+        "year": "2003",
+        "cover": "https://assets.hardcover.app/edition/32130098/b1bae942-224a-42b3-b771-d6674c26e974.jpg",
+        "genres": [
+          "Historical Fiction",
+          "General",
+          "African Americans"
+        ],
+        "pages": 388
+      },
+      {
+        "source": "Hardcover",
+        "id": "378793",
+        "title": "The Corrections",
+        "authors": [
+          "Jonathan Franzen"
+        ],
+        "year": "2001",
+        "cover": "https://assets.hardcover.app/edition/30400468/7f6aa3170c9836ca85b784a4c40eb96e5181c924.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Contemporary Fiction",
+          "Murder"
+        ],
+        "pages": 676
+      },
+      {
+        "source": "Hardcover",
+        "id": "75726",
+        "title": "2666",
+        "authors": [
+          "Roberto Bolaño"
+        ],
+        "year": "2004",
+        "cover": "https://assets.hardcover.app/editions/25012766/3139588599243124.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Mystery",
+          "Women"
+        ],
+        "pages": 898
+      },
+      {
+        "source": "Hardcover",
+        "id": "1487609",
+        "title": "The Underground Railroad",
+        "authors": [
+          "Colson Whitehead"
+        ],
+        "year": "2016",
+        "cover": "https://assets.hardcover.app/edition/29620225/f008ccbc2d8fe0ea58cd84bbbcf294a46f869876.jpeg",
+        "genres": [
+          "Historical Fiction",
+          "History",
+          "Historical"
+        ],
+        "pages": 306
+      },
+      {
+        "source": "Hardcover",
+        "id": "435861",
+        "title": "Austerlitz",
+        "authors": [
+          "W.G. Sebald"
+        ],
+        "year": "2001",
+        "cover": "https://assets.hardcover.app/edition/13438558/6894b0016c0524a8384252ffbce690abd16e43e1.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "War",
+          "Religion"
+        ],
+        "pages": 414
+      },
+      {
+        "source": "Hardcover",
+        "id": "132314",
+        "title": "Never Let Me Go",
+        "authors": [
+          "Kazuo Ishiguro"
+        ],
+        "year": "2005",
+        "cover": "https://assets.hardcover.app/edition/7948364/44e188a4-f0fd-4764-9696-78f393cbc25e.jpeg",
+        "genres": [
+          "Science Fiction",
+          "Literary Fiction",
+          "Dystopian"
+        ],
+        "pages": 304
+      },
+      {
+        "source": "Hardcover",
+        "id": "247430",
+        "title": "Gilead",
+        "authors": [
+          "Marilynne Robinson"
+        ],
+        "year": "2004",
+        "cover": "https://assets.hardcover.app/edition/2243693/0dc7362972a0fe0212892b981be774b32060c2b7.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Epistolare",
+          "書簡"
+        ],
+        "pages": 289
+      },
+      {
+        "source": "Hardcover",
+        "id": "375620",
+        "title": "The Brief Wondrous Life of Oscar Wao",
+        "authors": [
+          "Junot Díaz"
+        ],
+        "year": "2007",
+        "cover": "https://assets.hardcover.app/edition/30402348/28cf993080cf5d0e4ab0a120bbe3050168565da6.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Coming of Age",
+          "Literary"
+        ],
+        "pages": 339
+      },
+      {
+        "source": "Hardcover",
+        "id": "24357",
+        "title": "The Year of Magical Thinking",
+        "authors": [
+          "Joan Didion"
+        ],
+        "year": "2005",
+        "cover": "https://assets.hardcover.app/edition/21940103/797214fc04e9b0a6e55daaf940e6c1aa5e26f32b.jpeg",
+        "genres": [
+          "Memoir",
+          "General",
+          "Biography"
+        ],
+        "pages": 241
+      },
+      {
+        "source": "Hardcover",
+        "id": "36087",
+        "title": "The Road",
+        "authors": [
+          "Cormac McCarthy"
+        ],
+        "year": "2006",
+        "cover": "https://assets.hardcover.app/editions/642392/7620614454245640-cormacmcarthytheroad.jpg",
+        "genres": [
+          "Science Fiction",
+          "Literary Fiction",
+          "Horror"
+        ],
+        "pages": 287
+      },
+      {
+        "source": "Hardcover",
+        "id": "447249",
+        "title": "Outline",
+        "authors": [
+          "Rachel Cusk"
+        ],
+        "year": "2014",
+        "cover": "https://assets.hardcover.app/external_data/35426942/53c98225579f5beedb69739bdb93ffc3ac9622b1.jpeg",
+        "genres": [
+          "Friendship",
+          "Athens (Greece)",
+          "Literary Fiction"
+        ],
+        "pages": 256
+      },
+      {
+        "source": "Hardcover",
+        "id": "127044",
+        "title": "Pachinko",
+        "authors": [
+          "Min Jin Lee"
+        ],
+        "year": "2017",
+        "cover": "https://assets.hardcover.app/external_data/40192242/fc70a33370b7cfd91a8b5356e33f3225f675156e.jpeg",
+        "genres": [
+          "Historical Fiction",
+          "Literary Fiction",
+          "Family saga"
+        ],
+        "pages": 484
+      },
+      {
+        "source": "Hardcover",
+        "id": "467910",
+        "title": "The Amazing Adventures of Kavalier & Clay",
+        "authors": [
+          "Michael Chabon"
+        ],
+        "year": "2000",
+        "cover": "https://assets.hardcover.app/edition/30385746/96cdd59ef83ad016f0a468bf76f0049bc36ec5da.jpeg",
+        "genres": [
+          "Action & Adventure",
+          "Literary Fiction",
+          "Humorous"
+        ],
+        "pages": 706
+      },
+      {
+        "source": "Hardcover",
+        "id": "13309",
+        "title": "The Sellout",
+        "authors": [
+          "Paul Beatty"
+        ],
+        "year": "2015",
+        "cover": "https://assets.hardcover.app/external_data/4351251/c6e21944d835f69dcb080660cd345ea280ad87c8.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Satire",
+          "Humour"
+        ],
+        "pages": 289
+      },
+      {
+        "source": "Hardcover",
+        "id": "377416",
+        "title": "Lincoln in the Bardo",
+        "authors": [
+          "George Saunders"
+        ],
+        "year": "2017",
+        "cover": "https://assets.hardcover.app/external_data/37178166/56a00c139c890ff18802c0a049fbc0a13c0d36bd.jpeg",
+        "genres": [
+          "Literary Fiction",
+          "Historical Fiction",
+          "Grief"
+        ],
+        "pages": 343
+      },
+      {
+        "source": "Hardcover",
+        "id": "460",
+        "title": "Say Nothing",
+        "authors": [
+          "Patrick Radden Keefe"
+        ],
+        "year": "2018",
+        "cover": "https://assets.hardcover.app/edition/30403054/7546560a25af33cdcfc85c25f03c57b78ca9f4ac.jpeg",
+        "genres": [
+          "History",
+          "True crime",
+          "Ireland"
+        ],
+        "pages": 519
+      },
+      {
+        "source": "Hardcover",
+        "id": "17297",
+        "title": "Erasure",
+        "authors": [
+          "Percival Everett"
+        ],
+        "year": "2001",
+        "cover": "https://assets.hardcover.app/edition/5392478/83269973b951967301d5604c3f4ee24801e30c4f.jpeg",
+        "genres": [
+          "Classics",
+          "General",
+          "LGBTQ"
+        ],
+        "pages": 265
+      }
+    ]
+  },
+  {
+    "id": "3b6d19f8e2a5704c",
+    "name": "Goodreads: best books ever",
+    "description": "The top 20 of the largest list on Goodreads, where readers vote for their favourites. This is how it looked on 29 December 2026.",
+    "ranked": true,
+    "sourceName": "Goodreads",
+    "sourceUrl": "https://www.goodreads.com/list/show/1.Best_Books_Ever",
+    "books": [
+      {
+        "source": "Hardcover",
+        "id": "88639",
+        "title": "The Hunger Games",
+        "authors": [
+          "Suzanne Collins"
+        ],
+        "year": "2008",
+        "cover": "https://assets.hardcover.app/editions/1589497/2979196565308831-lf%202.jpeg",
+        "genres": [
+          "Dystopian",
+          "Young Adult"
+        ],
+        "pages": 374
+      },
+      {
+        "source": "Hardcover",
+        "id": "428465",
+        "title": "Harry Potter and the Order of the Phoenix",
+        "authors": [
+          "J.K. Rowling"
+        ],
+        "year": "2003",
+        "cover": "https://assets.hardcover.app/editions/29262698/5437076485733479-lf.jpeg",
+        "genres": [
+          "Fantasy",
+          "Young Adult",
+          "Adventure"
+        ],
+        "pages": 896
+      },
+      {
+        "source": "Hardcover",
+        "id": "379647",
+        "title": "Pride and Prejudice",
+        "authors": [
+          "Jane Austen"
+        ],
+        "year": "1813",
+        "cover": "https://assets.hardcover.app/edition/16887026/056490b5-c085-4328-b2e0-f2106681b460.jpg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "Historical Fiction"
+        ],
+        "pages": 400
+      },
+      {
+        "source": "Hardcover",
+        "id": "149361",
+        "title": "To Kill a Mockingbird",
+        "authors": [
+          "Harper Lee"
+        ],
+        "year": "1960",
+        "cover": "https://assets.hardcover.app/edition/32422604/1e994e3a580b38fcb06b7c9d5dc0f19bd4f68eb6.jpeg",
+        "genres": [
+          "Classics"
+        ],
+        "pages": 320
+      },
+      {
+        "source": "Hardcover",
+        "id": "300042",
+        "title": "The Book Thief",
+        "authors": [
+          "Markus Zusak"
+        ],
+        "year": "2005",
+        "cover": "https://assets.hardcover.app/edition/22780979/8aa8a42b-08a7-4ba6-aed3-57e0edd2eac2.jpeg",
+        "genres": [
+          "Historical Fiction",
+          "Young Adult",
+          "Teen & Young Adult"
+        ],
+        "pages": 552
+      },
+      {
+        "source": "Hardcover",
+        "id": "302088",
+        "title": "Twilight",
+        "authors": [
+          "Stephenie Meyer"
+        ],
+        "year": "2005",
+        "cover": "https://assets.hardcover.app/edition/19228247/0e4edc828d09c7efd08df09e37b04aab3f4026dd.jpeg",
+        "genres": [
+          "Romance",
+          "Fantasy",
+          "Young Adult"
+        ],
+        "pages": 544
+      },
+      {
+        "source": "Hardcover",
+        "id": "356467",
+        "title": "Animal Farm",
+        "authors": [
+          "George Orwell"
+        ],
+        "year": "1945",
+        "cover": "https://assets.hardcover.app/edition/22658835/7019472-L.jpg",
+        "genres": [
+          "Classics",
+          "Satire",
+          "Allegory"
+        ],
+        "pages": 112
+      },
+      {
+        "source": "Hardcover",
+        "id": "377938",
+        "title": "The Lord of the Rings",
+        "authors": [
+          "J.R.R. Tolkien"
+        ],
+        "year": "1955",
+        "cover": "https://assets.hardcover.app/edition/15922335/9349c8b6-eb10-41cc-8001-2d4ccc7a8901.webp",
+        "genres": [
+          "Fantasy",
+          "Classics",
+          "Epic"
+        ],
+        "pages": 1178
+      },
+      {
+        "source": "Hardcover",
+        "id": "386658",
+        "title": "The Chronicles of Narnia",
+        "authors": [
+          "C.S. Lewis"
+        ],
+        "year": "1956",
+        "cover": "https://assets.hardcover.app/external_data/4096279/3579d5cec25ee3510801631c073170b2993e7274.jpeg",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "pages": 768
+      },
+      {
+        "source": "Hardcover",
+        "id": "197990",
+        "title": "The Fault in Our Stars",
+        "authors": [
+          "John Green"
+        ],
+        "year": "2012",
+        "cover": "https://assets.hardcover.app/edition/301456/bc81df089b50c0ea49478d65eed5598ca986f7d6.jpeg",
+        "genres": [
+          "Romance",
+          "Young Adult",
+          "Cancer in adolescence"
+        ],
+        "pages": 332
+      },
+      {
+        "source": "Hardcover",
+        "id": "436692",
+        "title": "The Picture of Dorian Gray",
+        "authors": [
+          "Oscar Wilde"
+        ],
+        "year": "1890",
+        "cover": "https://assets.hardcover.app/edition/31911557/6e0e7989-20c2-4aec-bcfd-5639451ce779.jpg",
+        "genres": [
+          "Classics",
+          "Gothic",
+          "Horror"
+        ],
+        "pages": 305
+      },
+      {
+        "source": "Hardcover",
+        "id": "219252",
+        "title": "The Lightning Thief",
+        "authors": [
+          "Rick Riordan"
+        ],
+        "year": "2005",
+        "cover": "https://assets.hardcover.app/edition/11185124/b076b406ccdf683e9fb871f8aa24c041ae354514.jpeg",
+        "genres": [
+          "Fantasy",
+          "Young Adult",
+          "Mythology"
+        ],
+        "pages": 377
+      },
+      {
+        "source": "Hardcover",
+        "id": "386401",
+        "title": "Wuthering Heights",
+        "authors": [
+          "Emily Brontë"
+        ],
+        "year": "1847",
+        "cover": "https://assets.hardcover.app/external_data/4267399/1b604fb711d4277282628e58e599a5fc3425cf77.jpeg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "Literary Fiction"
+        ],
+        "pages": 432
+      },
+      {
+        "source": "Hardcover",
+        "id": "210518",
+        "title": "The Giving Tree",
+        "authors": [
+          "Shel Silverstein"
+        ],
+        "year": "1964",
+        "cover": "https://assets.hardcover.app/edition/31488792/206b01f4-6696-43c0-adfb-0e9a2cd3beaa.jpg",
+        "genres": [
+          "Children's Literature"
+        ],
+        "pages": 64
+      },
+      {
+        "source": "Hardcover",
+        "id": "1162844",
+        "title": "The Perks of Being a Wallflower",
+        "authors": [
+          "Stephen Chbosky"
+        ],
+        "year": "1999",
+        "cover": "https://assets.hardcover.app/edition/6205525/8c3a7c27ba02822d3083c1cca67081c35d702c18.jpeg",
+        "genres": [
+          "Young Adult"
+        ],
+        "pages": 240
+      },
+      {
+        "source": "Hardcover",
+        "id": "115005",
+        "title": "The Little Prince",
+        "authors": [
+          "Antoine de Saint-Exupéry"
+        ],
+        "year": "1943",
+        "cover": "https://assets.hardcover.app/editions/30426444/4807756302554780-157993.jpg",
+        "genres": [
+          "Children's Literature"
+        ],
+        "pages": 136
+      },
+      {
+        "source": "Hardcover",
+        "id": "147900",
+        "title": "Gone with the Wind",
+        "authors": [
+          "Margaret Mitchell"
+        ],
+        "year": "1936",
+        "cover": "https://assets.hardcover.app/edition/31622645/867a196c050ef4e65cb7927174a153a6eeb963b4.jpeg",
+        "genres": [
+          "Classics",
+          "War",
+          "Women"
+        ],
+        "pages": 960
+      },
+      {
+        "source": "Hardcover",
+        "id": "386180",
+        "title": "Jane Eyre",
+        "authors": [
+          "Charlotte Brontë"
+        ],
+        "year": "1847",
+        "cover": "https://assets.hardcover.app/external_data/41549656/aa8022ec54a9cd5440302f413ed9deb3b401e318.jpeg",
+        "genres": [
+          "Classics",
+          "Romance",
+          "General"
+        ],
+        "pages": 555
+      },
+      {
+        "source": "Hardcover",
+        "id": "377193",
+        "title": "The Great Gatsby",
+        "authors": [
+          "F. Scott Fitzgerald"
+        ],
+        "year": "1925",
+        "cover": "https://assets.hardcover.app/edition/20216419/2a81c52c-7cf2-4477-9bfc-726d0c69f43e.jpg",
+        "genres": [
+          "Classics",
+          "Literary Fiction",
+          "Romance"
+        ],
+        "pages": 180
+      },
+      {
+        "source": "Hardcover",
+        "id": "469783",
+        "title": "Crime and Punishment",
+        "authors": [
+          "Fyodor Dostoevsky"
+        ],
+        "year": "1866",
+        "cover": "https://assets.hardcover.app/external_data/4181127/c5f35698e9e98606e8464f0c0e2d9d55d1f9dcb5.jpeg",
+        "genres": [
+          "Classics",
+          "Crime"
+        ],
+        "pages": 671
+      }
+    ]
+  }
+]

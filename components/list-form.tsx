@@ -1,7 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useState, type SubmitEvent } from "react";
+import {
+  startTransition,
+  useState,
+  useTransition,
+  type SubmitEvent,
+} from "react";
+import { saveList } from "@/app/lists/actions";
 import { BookFinder } from "@/components/book-finder";
 import { Select } from "@/components/select";
 import { SortableBooks } from "@/components/sortable-books";
@@ -10,10 +16,10 @@ import { useCoverFlip } from "@/lib/hooks/use-cover-flip";
 import {
   bookKey,
   compareBooks,
-  saveList,
   SORTS,
   type BookList,
   type ListBook,
+  type ListDraft,
   type Sort,
 } from "@/lib/lists";
 
@@ -50,8 +56,17 @@ function Fields({
   const [view, setView] = useState<View>("list");
   // Empty once the order has been changed by hand.
   const [sort, setSort] = useState<Sort | "">("");
-  const [failed, setFailed] = useState(false);
+  // What is in the other fields. The browser keeps the text itself. This copy
+  // only tells whether there is something to save.
+  const [typed, setTyped] = useState({
+    name: list?.name ?? "",
+    description: list?.description ?? "",
+    onProfile: list?.onProfile ?? true,
+  });
+  const [error, setError] = useState("");
+  const [isSaving, startSaving] = useTransition();
   const { stageRef, flip } = useCoverFlip();
+  const canSave = hasChanges({ ...typed, ranked, books }, list);
 
   function handleSort(value: string) {
     const newSort = value as Sort;
@@ -82,27 +97,25 @@ function Fields({
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    let id: string;
-    try {
-      id = saveList(
-        {
-          name: String(data.get("name")),
-          description: String(data.get("description")),
-          ranked,
-          books,
-        },
-        list?.id,
-      );
-    } catch {
-      setFailed(true);
-      return;
-    }
-    onLeave(`/lists/${id}`);
+    const draft = { ...readFields(event.currentTarget), ranked, books };
+    setError("");
+    startSaving(async () => {
+      try {
+        const saved = await saveList(draft, list?.id);
+        if ("id" in saved) onLeave(`/lists/${saved.id}`);
+        else setError(saved.error);
+      } catch {
+        setError("The list could not be saved. Check your connection.");
+      }
+    });
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-6">
+    <form
+      onSubmit={handleSubmit}
+      onChange={(event) => setTyped(readFields(event.currentTarget))}
+      className="mt-6"
+    >
       <div className="grid gap-x-12 gap-y-6 md:grid-cols-2">
         <div className="space-y-6">
           <label className="block">
@@ -137,6 +150,19 @@ function Fields({
             <span className="font-normal">Ranked list</span>
             <span className="ms-auto text-muted">
               Show position for each book.
+            </span>
+          </label>
+
+          <label className="flex cursor-pointer items-center gap-3 text-sm">
+            <input
+              type="checkbox"
+              name="onProfile"
+              defaultChecked={list?.onProfile ?? true}
+              className="size-4.5 cursor-pointer accent-foreground"
+            />
+            <span className="font-normal">On my profile</span>
+            <span className="ms-auto text-muted">
+              Otherwise only with the link.
             </span>
           </label>
         </div>
@@ -178,22 +204,24 @@ function Fields({
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => onLeave(list ? `/lists/${list.id}` : "/lists")}
+              onClick={() => onLeave(list ? `/lists/${list.id}` : "/profile")}
               className="h-10 cursor-pointer rounded-xs border border-line px-4 font-normal text-muted transition-colors hover:text-foreground"
             >
               Cancel
             </button>
-            <button className="h-10 cursor-pointer rounded-xs bg-foreground px-4 font-normal text-background">
-              Save
+            <button
+              disabled={isSaving || !canSave}
+              className="h-10 cursor-pointer rounded-xs bg-foreground px-4 font-normal text-background disabled:cursor-default disabled:opacity-40"
+            >
+              {isSaving ? "Saving…" : "Save"}
             </button>
           </div>
         </div>
       </div>
 
-      {failed && (
+      {error && (
         <p role="alert" className="mt-4">
-          The list could not be saved. Your browser&apos;s storage may be full
-          or blocked.
+          {error}
         </p>
       )}
 
@@ -213,5 +241,31 @@ function Fields({
         )}
       </div>
     </form>
+  );
+}
+
+function readFields(form: HTMLFormElement) {
+  const data = new FormData(form);
+  return {
+    name: String(data.get("name")),
+    description: String(data.get("description")),
+    onProfile: data.has("onProfile"),
+  };
+}
+
+/** Whether a list is different from the saved one. A new list only needs to have
+    something in it. Without a name, the browser asks for one after Save. */
+function hasChanges(draft: ListDraft, saved?: BookList) {
+  const name = draft.name.trim();
+  const description = draft.description.trim();
+  if (!saved) return Boolean(name || description || draft.books.length > 0);
+
+  const order = (books: ListBook[]) => books.map(bookKey).join();
+  return (
+    name !== saved.name ||
+    description !== saved.description ||
+    draft.ranked !== saved.ranked ||
+    draft.onProfile !== saved.onProfile ||
+    order(draft.books) !== order(saved.books)
   );
 }

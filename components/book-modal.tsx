@@ -3,6 +3,7 @@
 import { Fragment, useId } from "react";
 import { Cover } from "@/components/cover";
 import { Modal } from "@/components/modal";
+import { ParagraphSkeleton } from "@/components/skeletons";
 import type { Book, SearchResult } from "@/lib/books";
 import { useDescription } from "@/lib/descriptions";
 import { formatYear } from "@/lib/format-year";
@@ -88,7 +89,7 @@ export function BookModal({
             </p>
           ))}
           {found === null && <p className="text-muted">No description.</p>}
-          {found === undefined && <LoadingText />}
+          {found === undefined && <ParagraphSkeleton />}
         </div>
         {!book.description && found?.source === "Google Books" && (
           <p className="mt-4 text-xs text-muted">
@@ -113,21 +114,6 @@ export function BookModal({
         </ul>
       )}
     </Modal>
-  );
-}
-
-/** Grey lines in the place of the text. */
-function LoadingText() {
-  return (
-    <div className="animate-pulse space-y-3 pt-1.5 motion-reduce:animate-none">
-      <p className="sr-only">Looking for a description…</p>
-      {["w-full", "w-11/12", "w-full", "w-2/3"].map((width, index) => (
-        <div
-          key={index}
-          className={`h-3 rounded-xs bg-foreground/10 ${width}`}
-        />
-      ))}
-    </div>
   );
 }
 

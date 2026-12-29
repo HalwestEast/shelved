@@ -30,15 +30,19 @@ export function Poster({
       className={`relative block aspect-2/3 overflow-hidden rounded-xs bg-background ${className}`}
     >
       {src ? (
-        <Image
-          src={sizes ? src : getCoverUrl(src)}
-          unoptimized={!sizes} // The shared copy already is.
-          alt={alt}
-          fill
-          sizes={sizes}
-          loading="eager"
-          className="object-cover"
-        />
+        <>
+          {/* Light grey until the picture is there. */}
+          <span className="absolute inset-0 bg-foreground/5" />
+          <Image
+            src={sizes ? src : getCoverUrl(src)}
+            unoptimized={!sizes} // The shared copy already is.
+            alt={alt}
+            fill
+            sizes={sizes}
+            loading="eager"
+            className="object-cover"
+          />
+        </>
       ) : (
         <span
           dir="auto"

@@ -2,13 +2,20 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BookItem } from "@/components/book-item";
+import { BookGridSkeleton } from "@/components/skeletons";
 import { searchBooks, type SearchResult } from "@/lib/books";
 
 // Nothing links here for now.
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <main>
-      <Suspense fallback={<p className="page-width pt-10">Loading…</p>}>
+      <Suspense
+        fallback={
+          <div className="page-width pt-10 pb-16">
+            <BookGridSkeleton />
+          </div>
+        }
+      >
         <Search searchParams={searchParams} />
       </Suspense>
     </main>
@@ -26,7 +33,7 @@ async function Search({
   return (
     <div className="page-width pt-10 pb-16">
       <h1 className="sr-only">Books</h1>
-      <Suspense key={query} fallback={<p>Loading…</p>}>
+      <Suspense key={query} fallback={<BookGridSkeleton />}>
         <BookGrid query={query} />
       </Suspense>
     </div>
