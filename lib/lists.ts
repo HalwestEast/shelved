@@ -149,10 +149,6 @@ export function replaceCovers(covers: Map<string, string>) {
   );
 }
 
-export function deleteList(listId: string) {
-  writeLists(readLists().filter((list) => list.id !== listId));
-}
-
 // Sources can return a long tail of odd genres. The first few are the most
 // common ones, which is enough for the book's details.
 const GENRES_PER_BOOK = 3;

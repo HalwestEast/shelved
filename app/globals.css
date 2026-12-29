@@ -29,11 +29,17 @@ body {
 
 /* For a row that scrolls sideways: each item travels over an arc, like a fan of
    cards. It is sharp at the top, and smaller, faded and blurry at both ends.
-   Scrolling plays the animation instead of a clock. Browsers that can't do that
-   yet show a plain row. */
+   Scrolling plays the animation instead of a clock.
+
+   Older phones can't do that. For them the animation is paused, and --arc says
+   which moment of it to show: 0 is the start, 1 is the end. A negative delay
+   skips ahead to that moment. moveOverTheArc in classics-carousel.tsx sets it. */
 @utility over-the-arc {
+  transform-origin: center 140%;
+  animation: over-the-arc 1s linear both paused;
+  animation-delay: calc(var(--arc, 0.5) * -1s);
+
   @supports (animation-timeline: view(inline)) {
-    transform-origin: center 140%;
     animation: over-the-arc linear both;
     animation-timeline: view(inline);
   }

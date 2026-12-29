@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { BookModal } from "@/components/book-modal";
 import { BookText } from "@/components/book-summary";
 import { Icon } from "@/components/icon";
 import { ListNotFound } from "@/components/list-not-found";
 import { ListShelf } from "@/components/list-shelf";
-import { Modal } from "@/components/modal";
 import { Poster } from "@/components/poster";
 import { ViewToggle, type View } from "@/components/view-toggle";
 import { preloadDescriptions } from "@/lib/descriptions";
@@ -17,7 +15,6 @@ import { restoreCovers } from "@/lib/restore-covers";
 import {
   bookKey,
   countBooks,
-  deleteList,
   useLists,
   type BookList,
   type ListBook,
@@ -26,39 +23,29 @@ import { timeAgo } from "@/lib/time-ago";
 
 export function ListDetail({ id }: { id: string }) {
   const lists = useLists();
-  const router = useRouter();
-  const [confirming, setConfirming] = useState(false);
-  const [deleted, setDeleted] = useState(false);
 
   if (!lists) return <p>Loading…</p>;
-  // Avoids showing "List not found" while the browser moves to the lists page.
-  if (deleted) return null;
 
   const list = lists.find((candidate) => candidate.id === id);
   if (!list) return <ListNotFound />;
 
-  function handleDelete() {
-    deleteList(id);
-    setDeleted(true);
-    router.replace("/lists");
-  }
-
   return (
     <article>
-      <div className="flex items-start justify-between gap-6">
-        <h1
-          dir="auto"
-          className="min-w-0 flex-1 text-3xl font-light tracking-tight wrap-break-word"
-        >
-          {list.name}
-        </h1>
-        <Link
-          href={`/lists/${id}/edit`}
-          className="flex h-9 shrink-0 items-center rounded-xs border border-line px-4 text-sm font-normal text-muted transition-colors hover:text-foreground"
-        >
-          Edit list
-        </Link>
-      </div>
+      <Link
+        href="/lists"
+        className="-mt-2 mb-4 inline-flex h-9 items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+      >
+        <Icon name="back" />
+        <span>
+          Back<span className="sr-only"> to lists</span>
+        </span>
+      </Link>
+      <h1
+        dir="auto"
+        className="text-3xl font-light tracking-tight wrap-break-word"
+      >
+        {list.name}
+      </h1>
       {list.description && (
         <p
           dir="auto"
@@ -69,24 +56,6 @@ export function ListDetail({ id }: { id: string }) {
       )}
 
       <Books list={list} />
-
-      <div className="mt-16 border-t border-line pt-4">
-        <button
-          type="button"
-          onClick={() => setConfirming(true)}
-          className="cursor-pointer text-sm text-muted transition-colors hover:text-foreground"
-        >
-          Delete list
-        </button>
-      </div>
-
-      {confirming && (
-        <DeleteModal
-          list={list}
-          onDelete={handleDelete}
-          onClose={() => setConfirming(false)}
-        />
-      )}
     </article>
   );
 }
@@ -135,9 +104,7 @@ function Books({ list }: { list: BookList }) {
 
       <div ref={stageRef} className="relative">
         {list.books.length === 0 && (
-          <p className="mt-8 text-muted">
-            No books yet. Edit the list to add some.
-          </p>
+          <p className="mt-8 text-muted">No books yet.</p>
         )}
 
         {view === "shelf" && (
@@ -199,42 +166,5 @@ function Books({ list }: { list: BookList }) {
 
       {details && <BookModal book={details} onClose={() => setDetails(null)} />}
     </>
-  );
-}
-
-function DeleteModal({
-  list,
-  onDelete,
-  onClose,
-}: {
-  list: BookList;
-  onDelete: () => void;
-  onClose: () => void;
-}) {
-  const titleId = useId();
-
-  return (
-    <Modal labelledBy={titleId} onClose={onClose}>
-      <h2 id={titleId} className="text-2xl font-light tracking-tight">
-        Delete “<bdi>{list.name}</bdi>”?
-      </h2>
-      <p className="mt-2 text-muted">This can’t be undone.</p>
-      <div className="mt-6 flex gap-3 text-sm">
-        <button
-          type="button"
-          onClick={onDelete}
-          className="h-10 cursor-pointer rounded-xs bg-foreground px-4 font-normal text-background"
-        >
-          Delete list
-        </button>
-        <button
-          type="button"
-          onClick={onClose}
-          className="h-10 cursor-pointer rounded-xs border border-line px-4 font-normal text-muted transition-colors hover:text-foreground"
-        >
-          Keep list
-        </button>
-      </div>
-    </Modal>
   );
 }

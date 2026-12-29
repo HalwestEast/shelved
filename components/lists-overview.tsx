@@ -9,17 +9,23 @@ const STACK_SIZE = 5;
 export function ListsOverview() {
   const lists = useLists();
 
-  if (!lists) return <p className="mt-8">Loading…</p>;
+  if (!lists) return <p>Loading…</p>;
   if (lists.length === 0) {
     return (
-      <p className="mt-8 text-muted">
-        No lists yet. Create one and add some books.
+      <p className="text-muted">
+        No lists yet.{" "}
+        <Link
+          href="/lists/new"
+          className="text-foreground underline decoration-1 underline-offset-4"
+        >
+          Create one
+        </Link>
       </p>
     );
   }
 
   return (
-    <ul className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {lists.map((list) => (
         <li key={list.id} className="min-w-0">
           <ListCard list={list} />

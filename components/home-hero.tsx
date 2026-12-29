@@ -11,34 +11,27 @@ const sentient = localFont({
 
 /**
  * The text on the homepage. On wide screens it lies on top of the books,
- * so the mouse goes through to them, except on the links. On phones it comes
+ * so the mouse goes through to them, except on the link. On phones it comes
  * below them.
  */
 export function HomeHero() {
   return (
     <div className="page-width flex flex-col items-center pb-10 text-center md:pointer-events-none md:absolute md:inset-0 md:justify-center md:pt-18 md:pb-0">
+      {/* The text grows with the screen (vw), so it always fits between the
+          books. */}
       <h1
-        className={`text-5xl leading-none font-normal tracking-tighter text-balance md:w-90 lg:w-120 lg:text-7xl ${sentient.className}`}
+        className={`text-[clamp(1.75rem,8.6vw,2.25rem)] leading-[1.08] font-normal tracking-tight md:text-[clamp(1.875rem,3.9vw,4rem)] ${sentient.className}`}
       >
-        Every story needs a shelf
+        <span className="block">Discover great books, </span>
+        <span className="block">create and share </span>
+        <span className="block">your own lists</span>
       </h1>
-      <p className="mt-5 max-w-80 text-muted">
-        Collect the books you love, and put them in lists of your own.
-      </p>
-      <div className="mt-7 flex items-center gap-6 text-sm md:*:pointer-events-auto">
-        <Link
-          href="/lists/new"
-          className="flex h-10 items-center rounded-xs bg-foreground px-5 font-normal text-background"
-        >
-          Make a list
-        </Link>
-        <Link
-          href="/lists"
-          className="flex h-10 items-center text-muted transition-colors hover:text-foreground"
-        >
-          See your lists
-        </Link>
-      </div>
+      <Link
+        href="/lists"
+        className="mt-6 px-4 py-2 font-normal underline decoration-1 underline-offset-6 transition-colors hover:text-muted md:pointer-events-auto"
+      >
+        Explore
+      </Link>
     </div>
   );
 }

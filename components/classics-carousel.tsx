@@ -14,7 +14,7 @@ const COPIES = [0, 1, 2];
 /**
  * The homepage books on a phone: an endless arc to swipe through. The book in
  * the middle is sharp, and the others tilt, fade and blur. All of that is CSS:
- * see `over-the-arc` in globals.css.
+ * see `over-the-arc` in globals.css. Only older phones need moveOverTheArc.
  */
 export function ClassicsCarousel({
   shown,
@@ -27,7 +27,12 @@ export function ClassicsCarousel({
   useLayoutEffect(() => {
     const row = rowRef.current;
     if (!row || !shown) return;
-    return keepInMiddle(row);
+    const stopArc = moveOverTheArc(row);
+    const stopLoop = keepInMiddle(row);
+    return () => {
+      stopArc();
+      stopLoop();
+    };
   }, [shown]);
 
   return (
@@ -59,6 +64,38 @@ export function ClassicsCarousel({
       )}
     </ul>
   );
+}
+
+/**
+ * Tells each book how far it is over the arc, in browsers where CSS can't find
+ * that out by itself (such as Safari before version 26). Returns a function that
+ * stops it.
+ */
+function moveOverTheArc(row: HTMLElement) {
+  if (CSS.supports("animation-timeline: view(inline)")) return () => {};
+
+  const books = Array.from(row.children) as HTMLElement[];
+  function update() {
+    const { right, width } = row.getBoundingClientRect();
+    // Measure every book first and change them after. Taking turns would make
+    // the browser calculate the whole page again for each book.
+    const boxes = books.map((book) => book.getBoundingClientRect());
+    boxes.forEach((box, index) => {
+      // 0 when it comes in on the right, 1 when it has left on the left.
+      const progress = (right - box.left) / (width + box.width);
+      const arc = Math.min(1, Math.max(0, progress));
+      books[index].style.setProperty("--arc", arc.toFixed(3));
+    });
+  }
+
+  update();
+  row.addEventListener("scroll", update, { passive: true });
+  const observer = new ResizeObserver(update); // such as turning the phone
+  observer.observe(row);
+  return () => {
+    row.removeEventListener("scroll", update);
+    observer.disconnect();
+  };
 }
 
 /**
