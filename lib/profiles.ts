@@ -44,6 +44,15 @@ export async function getOwnProfile({ id, name }: User): Promise<Profile> {
   return readOrMakeProfile(id, suggestUsername(name));
 }
 
+/**
+ * Makes the profile of a new account. Someone may have had this username before,
+ * so this also forgets the kept page that says that nobody has it.
+ */
+export async function makeProfile(user: User) {
+  const { username } = await getOwnProfile(user);
+  updateTag(TAGS.username(username));
+}
+
 // It is fine to keep this answer although it can add something to the database:
 // that only happens when there is no profile yet, so once is enough.
 async function readOrMakeProfile(

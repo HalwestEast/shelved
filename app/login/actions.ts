@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
+import { makeProfile } from "@/lib/profiles";
 
 /** What went wrong, and what was typed, so the form can show it again. */
 export type LoginState = { message: string; name: string; email: string };
@@ -54,13 +55,18 @@ export async function signUp(
   // The browser checks this too, but anyone can send a form without it.
   if (!name) return { message: "Enter your name.", name, email };
 
-  const { error } = await auth.signUp.email({ name, email, password });
+  const { data: account, error } = await auth.signUp.email({
+    name,
+    email,
+    password,
+  });
   if (error) {
     // The SDK gives a taken email the same code as other invalid answers.
     const isTaken = /already exists/i.test(error.message ?? "");
     const code = isTaken ? "user_already_exists" : error.code;
     return { message: explain(code, error.message), name, email };
   }
+  await makeProfile({ id: account.user.id, name, isAdmin: false });
   redirect("/lists/new");
 }
 

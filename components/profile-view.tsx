@@ -27,29 +27,22 @@ export async function ProfileView({
             >
               {name}
             </h1>
-            <p className="mt-1 text-sm text-muted">
-              {isOwn ? (
-                <Link
-                  href="/profile/edit"
-                  title="Edit profile"
-                  className="decoration-1 underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                >
-                  @{username}
-                  <span className="sr-only">, edit profile</span>
-                </Link>
-              ) : (
-                `@${username}`
-              )}
-            </p>
+            <p className="mt-1 text-sm text-muted">@{username}</p>
           </div>
           {isOwn && (
-            <div className="flex shrink-0 gap-2">
+            <div className="flex shrink-0 flex-wrap gap-2">
               <Link
                 href="/lists/new"
                 className="flex h-10 items-center gap-2 rounded-xs border border-line px-4 text-sm font-normal transition-colors hover:border-foreground"
               >
                 <Icon name="plus" />
                 New list
+              </Link>
+              <Link
+                href="/profile/edit"
+                className="flex h-10 items-center rounded-xs border border-line px-4 text-sm font-normal transition-colors hover:border-foreground"
+              >
+                Edit profile
               </Link>
               <SignOutButton />
             </div>

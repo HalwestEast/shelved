@@ -62,6 +62,12 @@ export function ListDetail({ list }: { list: BookList }) {
   const canEdit = isOwner || (owner === null && user?.isAdmin === true);
   const canPublish = isOwner && user.isAdmin;
 
+  // The way back to where the list is. Someone who got a link to a list that is
+  // only on a profile didn't come from there, so they get none.
+  let back: { href: string; label: string } | null = null;
+  if (list.published || !owner) back = { href: "/lists", label: "All lists" };
+  else if (isOwner) back = { href: "/profile", label: owner.name };
+
   // Keep the view in the address the same as on the page. This doesn't load
   // anything, and the Back button still goes to the page before this one.
   const isKnown = view !== null;
@@ -73,19 +79,19 @@ export function ListDetail({ list }: { list: BookList }) {
 
   return (
     <article>
-      <Link
-        href={
-          list.published || !owner
-            ? "/lists"
-            : isOwner
-              ? "/profile"
-              : `/u/${owner.username}`
-        }
-        className="-mt-2 mb-4 inline-flex h-9 items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-      >
-        <Icon name="back" />
-        {owner && !list.published ? <bdi>{owner.name}</bdi> : "All lists"}
-      </Link>
+      {/* The row is always there, also without a link. The browser only knows
+          who the owner is a moment later, and then the title must not move. */}
+      <div className="-mt-2 mb-4 flex h-9 items-center">
+        {back && (
+          <Link
+            href={back.href}
+            className="flex h-full min-w-0 items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+          >
+            <Icon name="back" />
+            <bdi className="truncate">{back.label}</bdi>
+          </Link>
+        )}
+      </div>
       <div className="flex items-start justify-between gap-6">
         <h1
           dir="auto"

@@ -4,9 +4,16 @@ import { useFormStatus } from "react-dom";
 import { logOut } from "@/app/login/actions";
 import { setKnownUser } from "@/lib/known-user";
 
+// Both steps are in the action on purpose. After a click before the page has
+// started, React runs the action a moment later, but never an `onSubmit`.
+async function signOut() {
+  setKnownUser(null);
+  await logOut();
+}
+
 export function SignOutButton() {
   return (
-    <form action={logOut} onSubmit={() => setKnownUser(null)}>
+    <form action={signOut}>
       <Button />
     </form>
   );

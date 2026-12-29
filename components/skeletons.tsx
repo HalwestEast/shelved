@@ -89,8 +89,9 @@ export function ProfileSkeleton({ isOwn = false }: { isOwn?: boolean }) {
             </p>
           </div>
           {isOwn && (
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Box className="h-10 w-28" />
+              <Box className="h-10 w-27" />
               <Box className="h-10 w-23" />
             </div>
           )}
@@ -107,9 +108,8 @@ export function ProfileSkeleton({ isOwn = false }: { isOwn?: boolean }) {
 export function ListSkeleton() {
   return (
     <Pulse>
-      <p className="-mt-2 mb-4 flex h-9 items-center text-sm">
-        <Bar className="w-20" />
-      </p>
+      {/* The row of the link back. Not everyone gets that link. */}
+      <div className="-mt-2 mb-4 h-9" />
       <div className="flex items-start justify-between gap-6">
         <p className="min-w-0 flex-1 text-3xl">
           <Bar className="w-3/5" />
