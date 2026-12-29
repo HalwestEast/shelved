@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { findDescription } from "@/lib/books";
+import { CACHE } from "@/lib/cache-headers";
 
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
@@ -15,9 +16,8 @@ export async function GET(request: NextRequest) {
       isbn: params.get("isbn")?.match(/^\d{13}$/)?.[0],
       hardcoverId: Number(params.get("hardcoverId")?.match(/^\d{1,9}$/)?.[0]),
     });
-    // The browser keeps the answer for a day.
     return Response.json(found, {
-      headers: { "Cache-Control": "private, max-age=86400" },
+      headers: { "Cache-Control": CACHE.book },
     });
   } catch (error) {
     console.error("Description lookup failed:", error);

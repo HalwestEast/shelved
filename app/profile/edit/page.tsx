@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { logOut } from "@/app/login/actions";
 import { ProfileForm } from "@/components/profile-form";
 import { ProfileFormSkeleton } from "@/components/skeletons";
 import { requireUser } from "@/lib/auth";
@@ -17,11 +16,6 @@ export default function EditProfilePage() {
         <Suspense fallback={<ProfileFormSkeleton />}>
           <EditProfile />
         </Suspense>
-        <form action={logOut} className="mt-10 border-t border-line pt-6">
-          <button className="cursor-pointer text-sm underline decoration-1 underline-offset-4">
-            Log out
-          </button>
-        </form>
       </div>
     </main>
   );

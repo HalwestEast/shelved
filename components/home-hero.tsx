@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 import Link from "next/link";
-import { ThinNearMouse } from "@/components/thin-near-mouse";
+import { ThinOnHover } from "@/components/thin-on-hover";
 
 // Sentient with every weight from 200 to 700, from fontshare.com. It has the same
 // licence as the logo's font in site-header.tsx.
@@ -29,7 +29,7 @@ export function HomeHero() {
       <h1
         className={`text-[clamp(1.5rem,8.2vw,2.25rem)] leading-[1.08] tracking-tight md:text-[clamp(1.875rem,3.9vw,4rem)] ${sentient.className}`}
       >
-        <ThinNearMouse lines={HEADLINE} />
+        <ThinOnHover lines={HEADLINE} />
       </h1>
       <Link
         href="/lists"

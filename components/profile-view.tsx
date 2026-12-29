@@ -1,25 +1,25 @@
 import Link from "next/link";
-import { BrowserLists } from "@/components/browser-lists";
 import { Icon } from "@/components/icon";
 import { ListsOverview } from "@/components/lists-overview";
+import { SignOutButton } from "@/components/sign-out-button";
 import { getListsBy } from "@/lib/list-store";
 import type { Profile } from "@/lib/profiles";
 
 /** Someone's name, a few words about them, and their lists. */
 export async function ProfileView({
   profile: { userId, username, name, bio },
-  isOwn,
+  isOwn = false,
 }: {
   profile: Profile;
-  /** Whether it is the profile of the person who is looking. */
-  isOwn: boolean;
+  /** Whether to show it with everything that is only for its owner. */
+  isOwn?: boolean;
 }) {
   const lists = await getListsBy(userId, isOwn);
 
   return (
     <>
       <header className="border-b border-line pb-8">
-        <div className="flex items-start justify-between gap-6">
+        <div className="flex justify-between gap-x-6 gap-y-5 max-sm:flex-col sm:items-start">
           <div className="min-w-0">
             <h1
               dir="auto"
@@ -43,13 +43,16 @@ export async function ProfileView({
             </p>
           </div>
           {isOwn && (
-            <Link
-              href="/lists/new"
-              className="flex h-10 shrink-0 items-center gap-2 rounded-xs border border-line px-4 text-sm font-normal transition-colors hover:border-foreground"
-            >
-              <Icon name="plus" />
-              New list
-            </Link>
+            <div className="flex shrink-0 gap-2">
+              <Link
+                href="/lists/new"
+                className="flex h-10 items-center gap-2 rounded-xs border border-line px-4 text-sm font-normal transition-colors hover:border-foreground"
+              >
+                <Icon name="plus" />
+                New list
+              </Link>
+              <SignOutButton />
+            </div>
           )}
         </div>
         {bio && (
@@ -60,7 +63,6 @@ export async function ProfileView({
             {bio}
           </p>
         )}
-        {isOwn && <BrowserLists />}
       </header>
 
       <section aria-label="Lists" className="mt-8">

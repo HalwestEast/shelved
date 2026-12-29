@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { EagerLink } from "@/components/eager-link";
 import { Poster } from "@/components/poster";
 import { countBooks, SUMMARY_COVERS, type ListSummary } from "@/lib/lists";
 
@@ -18,7 +18,7 @@ export function ListsOverview({ lists }: { lists: ListSummary[] }) {
 
 function ListCard({ list }: { list: ListSummary }) {
   return (
-    <Link href={`/lists/${list.id}`} className="group block">
+    <EagerLink href={`/lists/${list.id}`} className="group block">
       <CoverStack list={list} />
       <h2
         dir="auto"
@@ -38,7 +38,7 @@ function ListCard({ list }: { list: ListSummary }) {
           {list.description}
         </p>
       )}
-    </Link>
+    </EagerLink>
   );
 }
 

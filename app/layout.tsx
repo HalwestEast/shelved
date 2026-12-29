@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NoScriptNotice } from "@/components/no-script-notice";
 import { SiteHeader } from "@/components/site-header";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SITE_ORIGIN } from "@/lib/site-origin";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -17,8 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: SITE_ORIGIN,
   title: "Shelved",
-  description: "Book search with Google Books and Open Library",
+  description: "Discover great books, create and share your own lists.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

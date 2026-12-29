@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { auth } from "@/lib/auth/server";
-import { updateProfile, USERNAME } from "@/lib/profiles";
+import { clearProfile, updateProfile, USERNAME } from "@/lib/profiles";
 
 export type ProfileState = {
   message: string;
@@ -42,6 +42,7 @@ export async function saveProfile(
   if (typed.name !== user.name) {
     const { error } = await auth.updateUser({ name: typed.name });
     if (error) return { message: "Your name could not be saved.", ...typed };
+    clearProfile(user);
   }
-  redirect(`/u/${typed.username}`);
+  redirect("/profile");
 }

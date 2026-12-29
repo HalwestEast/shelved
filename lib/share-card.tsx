@@ -1,6 +1,7 @@
 import "server-only";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
+import { CACHE } from "@/lib/cache-headers";
 
 // Draws the picture that WhatsApp, Telegram and others show with a link.
 
@@ -15,6 +16,8 @@ type Card = {
   /** The line below the title. */
   subtitle: string;
   covers: (string | null | undefined)[];
+  /** How long browsers and the CDN may keep it. */
+  cache: string;
 };
 
 // The library that draws text puts the letters of Kurdish, Arabic and Hebrew in
@@ -22,7 +25,7 @@ type Card = {
 // to the picture anyway.
 const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
 
-export async function drawCard({ title, subtitle, covers }: Card) {
+export async function drawCard({ title, subtitle, covers, cache }: Card) {
   const hasText = !RIGHT_TO_LEFT.test(title);
   const height = hasText ? 282 : 360;
   const maxBooks = hasText ? 5 : 4;
@@ -110,7 +113,8 @@ export async function drawCard({ title, subtitle, covers }: Card) {
   return new Response(new Uint8Array(jpeg), {
     headers: {
       "Content-Type": "image/jpeg",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      // A cover that didn't load in time may do so the next time.
+      "Cache-Control": books.length < loaded.length ? CACHE.incomplete : cache,
     },
   });
 }

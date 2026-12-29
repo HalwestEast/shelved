@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ListForm } from "@/components/list-form";
+import { RememberUser } from "@/components/remember-user";
 import { ListFormSkeleton } from "@/components/skeletons";
 import { requireUser } from "@/lib/auth";
+import { getOwnProfile } from "@/lib/profiles";
 
 export const metadata: Metadata = { title: "New list · Shelved" };
 
@@ -20,6 +22,13 @@ export default function NewListPage() {
 }
 
 async function NewList() {
-  await requireUser();
-  return <ListForm />;
+  const user = await requireUser();
+  const { username } = await getOwnProfile(user);
+  return (
+    <>
+      {/* People come here right after they have logged in. */}
+      <RememberUser username={username} isAdmin={user.isAdmin} />
+      <ListForm />
+    </>
+  );
 }

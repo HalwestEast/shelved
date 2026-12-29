@@ -16,6 +16,10 @@ export type Book = {
 
 const LIMIT = 12;
 
+// Hardcover and Google allow only so many questions a minute. So the functions
+// with "use cache: remote" keep their answers in a cache that all copies of the
+// server share. When one of them fails, nothing is kept.
+
 type GoogleVolume = {
   id: string;
   volumeInfo: {
@@ -50,9 +54,10 @@ function googleCover(thumbnail?: string) {
 }
 
 // On your computer the keys are in .env.local. Git leaves that file out, so an
-// online copy of the site needs them in the settings of its host.
-function readKey(name: "GOOGLE_BOOKS_API_KEY" | "HARDCOVER_API_TOKEN") {
-  const key = process.env[name];
+// online copy of the site needs them in the settings of its host. Always write
+// the whole `process.env.NAME`: otherwise Next.js can't tell which settings an
+// answer depends on, and empties the cache below at every deploy.
+function readKey(name: string, key: string | undefined) {
   if (!key) {
     throw new Error(
       `${name} is missing. Add it to .env.local, or online to the environment variables of your host.`,
@@ -65,7 +70,7 @@ async function fetchGoogleVolumes(
   query: string,
   limit: number,
 ): Promise<GoogleVolume[]> {
-  const key = readKey("GOOGLE_BOOKS_API_KEY");
+  const key = readKey("GOOGLE_BOOKS_API_KEY", process.env.GOOGLE_BOOKS_API_KEY);
 
   const params = new URLSearchParams({ q: query, maxResults: String(limit) });
   const res = await fetch(
@@ -82,6 +87,9 @@ async function fetchGoogleVolumes(
 }
 
 export async function searchGoogleBooks(query: string): Promise<Book[]> {
+  "use cache: remote";
+  cacheLife("days");
+
   const volumes = await fetchGoogleVolumes(query, LIMIT);
   return volumes.map(({ id, volumeInfo }) => ({
     id,
@@ -194,7 +202,10 @@ async function queryHardcover(
   variables: Record<string, string | number | number[]>,
 ): Promise<HardcoverResponse["data"]> {
   // Hardcover's site may show the token with "Bearer " in front; accept both.
-  const token = readKey("HARDCOVER_API_TOKEN").replace(/^Bearer\s+/i, "");
+  const token = readKey(
+    "HARDCOVER_API_TOKEN",
+    process.env.HARDCOVER_API_TOKEN,
+  ).replace(/^Bearer\s+/i, "");
 
   const res = await fetch("https://api.hardcover.app/v1/graphql", {
     method: "POST",
@@ -220,6 +231,9 @@ async function queryHardcover(
 }
 
 export async function searchHardcover(query: string): Promise<Book[]> {
+  "use cache: remote";
+  cacheLife("days");
+
   const data = await queryHardcover(HARDCOVER_SEARCH, { query, limit: LIMIT });
   return (data?.search?.results?.hits ?? []).map(({ document }) => ({
     id: String(document.id),
@@ -243,23 +257,28 @@ export type SearchResult = {
   books: Book[];
   /** Why Hardcover was skipped, when Google Books was used instead. */
   fallbackReason?: string;
+  /** Whether Hardcover failed. Then the next search could find more. */
+  isIncomplete?: boolean;
 };
 
 // Hardcover is the default. Google Books is used only if Hardcover fails or
 // finds nothing.
 export async function searchBooks(query: string): Promise<SearchResult> {
   let fallbackReason = "no results";
+  let isIncomplete = false;
   try {
     const books = await searchHardcover(query);
     if (books.length > 0) return { source: "Hardcover", books };
   } catch (error) {
     fallbackReason = error instanceof Error ? error.message : "request failed";
+    isIncomplete = true;
     console.error("Hardcover search failed:", fallbackReason);
   }
   return {
     source: "Google Books",
     books: await searchGoogleBooks(query),
     fallbackReason,
+    isIncomplete,
   };
 }
 
@@ -275,8 +294,8 @@ function normalizeTitle(title: string) {
 export async function getDescriptions(
   ids: number[],
 ): Promise<Record<string, string>> {
-  "use cache";
-  cacheLife("days");
+  "use cache: remote";
+  cacheLife("weeks");
 
   const data = await queryHardcover(HARDCOVER_DESCRIPTIONS, { ids });
   const descriptions: Record<string, string> = {};
@@ -290,8 +309,8 @@ export async function getDescriptions(
 export async function getDefaultCovers(
   ids: number[],
 ): Promise<Record<string, string>> {
-  "use cache";
-  cacheLife("days");
+  "use cache: remote";
+  cacheLife("weeks");
 
   const data = await queryHardcover(HARDCOVER_COVERS, { ids });
   const covers: Record<string, string> = {};
@@ -315,6 +334,10 @@ export async function findDescription(book: {
   isbn?: string;
   hardcoverId?: number;
 }): Promise<Description | null> {
+  "use cache: remote";
+  cacheLife("weeks");
+
+  let failure: unknown;
   if (book.hardcoverId) {
     try {
       const data = await queryHardcover(HARDCOVER_DESCRIPTION, {
@@ -324,10 +347,14 @@ export async function findDescription(book: {
       if (description) return { description, source: "Hardcover" };
     } catch (error) {
       console.error("Hardcover description failed:", error);
+      failure = error;
     }
   }
   const description = await findGoogleDescription(book);
-  return description ? { description, source: "Google Books" } : null;
+  if (description) return { description, source: "Google Books" };
+  // Hardcover may still have one, so don't keep "nothing" as the answer.
+  if (failure) throw failure;
+  return null;
 }
 
 // An ISBN identifies one exact book, so it goes first. A title search can return

@@ -1,13 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import { getUser } from "@/lib/auth";
+import { useKnownUser } from "@/lib/known-user";
 
 /**
  * "Profile", only for someone who is logged in. Everyone else gets to the login
  * page by itself when they create a list or open their lists in the menu.
  */
-export async function AccountLink() {
-  const user = await getUser();
-  if (!user) return null;
+export function AccountLink() {
+  if (!useKnownUser()) return null;
 
   return (
     <Link

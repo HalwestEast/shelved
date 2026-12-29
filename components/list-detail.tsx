@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { publishList } from "@/app/lists/actions";
 import { BookModal } from "@/components/book-modal";
 import { BookText } from "@/components/book-summary";
@@ -9,10 +9,18 @@ import { Icon } from "@/components/icon";
 import { ListShelf } from "@/components/list-shelf";
 import { Poster } from "@/components/poster";
 import { ShareButton } from "@/components/share-button";
+import { LateViewSkeleton, PickView } from "@/components/skeletons";
 import { ViewToggle, type View } from "@/components/view-toggle";
 import { preloadDescriptions } from "@/lib/descriptions";
 import { useCoverFlip } from "@/lib/hooks/use-cover-flip";
-import { getListCard, getListPath, LIST_VIEWS } from "@/lib/list-link";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
+import { useKnownUser } from "@/lib/known-user";
+import {
+  getListCard,
+  getListPath,
+  LIST_VIEWS,
+  readView,
+} from "@/lib/list-link";
 import { restoreCovers } from "@/lib/restore-covers";
 import { bookKey, countBooks, type BookList, type ListBook } from "@/lib/lists";
 import { timeAgo } from "@/lib/time-ago";
@@ -20,34 +28,59 @@ import { timeAgo } from "@/lib/time-ago";
 const LINK =
   "text-foreground underline decoration-1 underline-offset-4 cursor-pointer";
 
-export function ListDetail({
-  list,
-  initialView,
-  canEdit,
-  canPublish,
-}: {
-  list: BookList;
-  /** The view in the address of the page. */
-  initialView: View;
-  canEdit: boolean;
-  canPublish: boolean;
-}) {
+const subscribe = () => () => {};
+
+/**
+ * The view in the address of this list. Null on the server and in the render that
+ * hydrates its HTML: that is made once for everyone, so it can't know it.
+ */
+function useViewInAddress(id: string) {
+  return useSyncExternalStore(
+    subscribe,
+    () =>
+      // After a click on a link, the address changes a moment later than the
+      // page. Links on this site always open the shelf.
+      location.pathname === getListPath(id)
+        ? readView(new URLSearchParams(location.search).get("view"))
+        : "shelf",
+    () => null,
+  );
+}
+
+/** Everything about a list. It is the same for everyone until it is in the
+    browser, so that the server has to make it only once. */
+export function ListDetail({ list }: { list: BookList }) {
   const { id, name, owner, source } = list;
-  const [view, setView] = useState(initialView);
-  const path = getListPath(id, view);
+  const viewInAddress = useViewInAddress(id);
+  const [chosenView, setChosenView] = useState<View | null>(null);
+  const view = chosenView ?? viewInAddress;
+  const path = getListPath(id, view ?? "shelf");
+
+  // These only decide which links to show. The server checks everything again.
+  const user = useKnownUser();
+  const isOwner = user !== null && user.username === owner?.username;
+  const canEdit = isOwner || (owner === null && user?.isAdmin === true);
+  const canPublish = isOwner && user.isAdmin;
 
   // Keep the view in the address the same as on the page. This doesn't load
   // anything, and the Back button still goes to the page before this one.
+  const isKnown = view !== null;
   useEffect(() => {
-    if (location.pathname + location.search !== path) {
+    if (isKnown && location.pathname + location.search !== path) {
       history.replaceState(null, "", path);
     }
-  }, [path]);
+  }, [isKnown, path]);
 
   return (
     <article>
       <Link
-        href={owner && !list.published ? `/u/${owner.username}` : "/lists"}
+        href={
+          list.published || !owner
+            ? "/lists"
+            : isOwner
+              ? "/profile"
+              : `/u/${owner.username}`
+        }
         className="-mt-2 mb-4 inline-flex h-9 items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
       >
         <Icon name="back" />
@@ -103,7 +136,7 @@ export function ListDetail({
         </p>
       )}
 
-      <Books list={list} view={view} onViewChange={setView} />
+      <Books list={list} view={view} onViewChange={setChosenView} />
     </article>
   );
 }
@@ -111,11 +144,12 @@ export function ListDetail({
 /** The line of settings and the books below it. */
 function Books({
   list,
-  view,
+  view: knownView,
   onViewChange,
 }: {
   list: BookList;
-  view: View;
+  /** Null when it isn't known yet: see useViewInAddress. */
+  view: View | null;
   onViewChange: (view: View) => void;
 }) {
   // The book that is pulled out of the shelf, once one has been chosen.
@@ -124,6 +158,12 @@ function Books({
   const [sound, setSound] = useState(false);
   const [betterCovers, setBetterCovers] = useState(new Map<string, string>());
   const { stageRef, flip } = useCoverFlip();
+
+  // Almost everyone gets the shelf, so that is what the server makes. For the few
+  // links to another view, `data-view` hides the shelf behind a skeleton until
+  // that view is here.
+  const isWaiting = knownView === null;
+  const view = knownView ?? "shelf";
 
   const books = useMemo(
     () =>
@@ -144,12 +184,16 @@ function Books({
   }, [list.books]);
 
   return (
-    <>
+    <div
+      id="books"
+      data-view={view}
+      suppressHydrationWarning // PickView may change data-view.
+      className="group/books"
+    >
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 border-y border-line py-1 text-sm text-muted">
         <p className="py-2">
-          {countBooks(books.length)} · Updated{" "}
-          {/* The server can be in another time zone, where it is another day. */}
-          <span suppressHydrationWarning>{timeAgo(list.updatedAt)}</span>
+          {countBooks(books.length)}
+          <Updated date={list.updatedAt} />
         </p>
         <div className="flex">
           {view === "shelf" && (
@@ -175,15 +219,22 @@ function Books({
       <div ref={stageRef} className="relative">
         {books.length === 0 && <p className="mt-8 text-muted">No books yet.</p>}
 
+        {isWaiting && <LateViewSkeleton />}
         {view === "shelf" && (
-          <ListShelf
-            books={books}
-            ranked={list.ranked}
-            openId={openId}
-            onOpen={setOpenId}
-            sound={sound}
-            onShowDetails={setDetails}
-          />
+          <div
+            className={
+              isWaiting ? "hidden group-data-[view=shelf]/books:block" : ""
+            }
+          >
+            <ListShelf
+              books={books}
+              ranked={list.ranked}
+              openId={openId}
+              onOpen={setOpenId}
+              sound={sound}
+              onShowDetails={setDetails}
+            />
+          </div>
         )}
         {view !== "shelf" && (
           <ol
@@ -232,7 +283,13 @@ function Books({
         )}
       </div>
 
+      {isWaiting && <PickView id="books" />}
       {details && <BookModal book={details} onClose={() => setDetails(null)} />}
-    </>
+    </div>
   );
+}
+
+/** Only in the browser: the page can be days old, and "today" would be wrong. */
+function Updated({ date }: { date: string }) {
+  return useHydrated() && ` · Updated ${timeAgo(date)}`;
 }

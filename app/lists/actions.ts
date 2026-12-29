@@ -35,17 +35,6 @@ export async function saveList(draft: ListDraft, id?: string): Promise<Saved> {
   return isSaved ? { id } : { error: "This list isn’t yours to change." };
 }
 
-/** Adds a list from before there were accounts. Returns whether it worked. */
-export async function moveList(list: unknown): Promise<boolean> {
-  const user = await getUser();
-  const draft = parseListDraft(list);
-  if (!user || !draft) return false;
-  await getOwnProfile(user);
-  await createList(user, draft);
-  refresh();
-  return true;
-}
-
 export async function removeList(id: string) {
   await deleteList(await requireUser(), String(id));
   redirect("/profile");

@@ -84,7 +84,9 @@ export function BookFinder({
     requestRef.current = request;
     setSearch({ status: "loading" });
     try {
-      const res = await fetch(`/api/search?${new URLSearchParams({ q: text })}`, {
+      // "Dune" and "dune" find the same books, so they share one kept answer.
+      const params = new URLSearchParams({ q: text.toLowerCase() });
+      const res = await fetch(`/api/search?${params}`, {
         signal: request.signal,
       });
       if (!res.ok) throw new Error(`Search failed: ${res.status}`);

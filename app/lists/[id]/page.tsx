@@ -3,18 +3,24 @@ import { Suspense } from "react";
 import { ListDetail } from "@/components/list-detail";
 import { ListNotFound } from "@/components/list-not-found";
 import { ListSkeleton } from "@/components/skeletons";
-import { getUser } from "@/lib/auth";
-import { getListCard, getListPath, readView } from "@/lib/list-link";
-import { canEdit, getList } from "@/lib/list-store";
+import { getListCard, getListPath } from "@/lib/list-link";
+import { getList, getPublishedLists } from "@/lib/list-store";
 import { countBooks } from "@/lib/lists";
 import { getShareMetadata } from "@/lib/share-metadata";
 
 type Props = PageProps<"/lists/[id]">;
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: Props): Promise<Metadata> {
+// This page is the same for everyone. The lists on the lists page are made during
+// the build. Any other list is made at its first visit, and then kept until
+// someone changes it. So don't ask here who is looking or for `searchParams`: that
+// needs the server at every visit. ListDetail does both in the browser.
+export async function generateStaticParams() {
+  const lists = await getPublishedLists();
+  // Next.js needs at least one, also when the database is still empty.
+  return lists.length > 0 ? lists.map(({ id }) => ({ id })) : [{ id: "none" }];
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const found = await getList(id);
   if (!found) {
@@ -22,14 +28,13 @@ export async function generateMetadata({
   }
 
   const { list } = found;
-  const { view } = await searchParams;
   const titles = list.books.slice(0, 3).map(({ title }) => title);
   return getShareMetadata({
     title: list.name,
     description:
       list.description ||
       `${countBooks(list.books.length)}${titles.length > 0 ? `, such as ${titles.join(", ")}` : ""}`,
-    path: getListPath(id, readView(view)),
+    path: getListPath(id),
     card: getListCard(list),
     isHidden: !list.onProfile && !list.published,
   });
@@ -48,19 +53,8 @@ export default function ListPage(props: Props) {
   );
 }
 
-async function List({ params, searchParams }: Props) {
+async function List({ params }: Props) {
   const { id } = await params;
-  const [found, user] = await Promise.all([getList(id), getUser()]);
-  if (!found) return <ListNotFound />;
-
-  const { list, ownerId } = found;
-  return (
-    <ListDetail
-      key={id}
-      list={list}
-      initialView={readView((await searchParams).view)}
-      canEdit={canEdit(user, ownerId)}
-      canPublish={user !== null && user.isAdmin && user.id === ownerId}
-    />
-  );
+  const found = await getList(id);
+  return found ? <ListDetail key={id} list={found.list} /> : <ListNotFound />;
 }

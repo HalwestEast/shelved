@@ -1,12 +1,14 @@
 import "server-only";
-import { headers } from "next/headers";
 
-/** Where this site is, such as https://example.com. Chat apps need that. */
-export async function getSiteOrigin() {
-  const request = await headers();
-  const read = (name: string) => request.get(name)?.split(",")[0].trim();
-  const host = read("x-forwarded-host") ?? read("host") ?? "localhost:3000";
-  const isLocal = /^(localhost|127\.|192\.168\.)/.test(host);
-  const protocol = read("x-forwarded-proto") ?? (isLocal ? "http" : "https");
-  return URL.parse(`${protocol}://${host}`) ?? new URL("http://localhost:3000");
-}
+// Where this site is. Chat apps and search engines need the whole address of a
+// page or a picture. Reading it from each visit would work everywhere, but then
+// no page could be kept ready in the cache.
+//
+// Vercel fills in the first one by itself. The second is for when it doesn't.
+const host =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+  (process.env.NODE_ENV === "production" ? "shelv-ed.vercel.app" : null);
+
+export const SITE_ORIGIN = new URL(
+  host ? `https://${host}` : "http://localhost:3000",
+);

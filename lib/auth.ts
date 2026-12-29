@@ -34,7 +34,7 @@ const sessions = createAuthServer({
 
 /**
  * The person who is logged in, or null. Neon Auth checks that the session is
- * real. `cache` makes the header and the page share one check per request.
+ * real. `cache` lets everything on a page share one check per visit.
  */
 export const getUser = cache(async (): Promise<User | null> => {
   // Wait for a real visit. Next.js also renders pages in advance.

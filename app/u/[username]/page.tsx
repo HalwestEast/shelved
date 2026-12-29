@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProfileView } from "@/components/profile-view";
 import { ProfileSkeleton } from "@/components/skeletons";
-import { getUser } from "@/lib/auth";
 import { getProfile } from "@/lib/profiles";
 import { getShareMetadata } from "@/lib/share-metadata";
 
 type Props = PageProps<"/u/[username]">;
+
+// This page is the same for everyone, also for the person it is about: their own
+// view of it is at /profile. So it is made at the first visit, and then kept until
+// they change something. Next.js needs one example to know that it can do that.
+export function generateStaticParams() {
+  return [{ username: "example" }];
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const profile = await getProfile((await params).username);
@@ -32,8 +38,7 @@ export default function ProfilePage(props: Props) {
 }
 
 async function Profile({ params }: Props) {
-  const { username } = await params;
-  const [profile, user] = await Promise.all([getProfile(username), getUser()]);
+  const profile = await getProfile((await params).username);
   if (!profile) {
     return (
       <>
@@ -46,5 +51,5 @@ async function Profile({ params }: Props) {
       </>
     );
   }
-  return <ProfileView profile={profile} isOwn={user?.id === profile.userId} />;
+  return <ProfileView profile={profile} />;
 }

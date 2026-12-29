@@ -75,16 +75,26 @@ export function ListsOverviewSkeleton({
 }
 
 /** See ProfileView. */
-export function ProfileSkeleton() {
+export function ProfileSkeleton({ isOwn = false }: { isOwn?: boolean }) {
   return (
     <>
       <Pulse className="border-b border-line pb-8">
-        <p className="text-3xl">
-          <Bar className="w-48" />
-        </p>
-        <p className="mt-1 text-sm">
-          <Bar className="w-24" />
-        </p>
+        <div className="flex justify-between gap-x-6 gap-y-5 max-sm:flex-col sm:items-start">
+          <div>
+            <p className="text-3xl">
+              <Bar className="w-48" />
+            </p>
+            <p className="mt-1 text-sm">
+              <Bar className="w-24" />
+            </p>
+          </div>
+          {isOwn && (
+            <div className="flex gap-2">
+              <Box className="h-10 w-28" />
+              <Box className="h-10 w-23" />
+            </div>
+          )}
+        </div>
       </Pulse>
       <div className="mt-8">
         <ListsOverviewSkeleton count={3} withText={false} />
@@ -124,13 +134,19 @@ export function ListSkeleton() {
   );
 }
 
-// The server makes the skeleton of a list before anyone asks for it, so it can't
-// know which view the address asks for. This picks the right one in the browser.
-const PICK_VIEW = `{
-  const view = new URLSearchParams(location.search).get("view");
-  const books = document.getElementById("books-skeleton");
-  if (books && ${JSON.stringify(LIST_VIEWS)}.includes(view)) books.dataset.view = view;
-}`;
+/**
+ * The server makes the page of a list before anyone asks for it, so it can't know
+ * which view the address asks for. This puts it in the `data-view` of an element,
+ * before the browser shows that element.
+ */
+export function PickView({ id }: { id: string }) {
+  const script = `{
+    const view = new URLSearchParams(location.search).get("view");
+    const books = document.getElementById("${id}");
+    if (books && ${JSON.stringify(LIST_VIEWS)}.includes(view)) books.dataset.view = view;
+  }`;
+  return <InlineScript html={script} />;
+}
 
 /** The books of a list, in the view of the address. Links on this site always
     open the shelf. */
@@ -146,19 +162,37 @@ function BooksSkeleton() {
         <div className="hidden group-data-[view=shelf]/books:block">
           <ShelfSkeleton />
         </div>
-        <div className="hidden grid-cols-3 gap-x-4 gap-y-5 pt-8 group-data-[view=grid]/books:grid sm:grid-cols-4 md:grid-cols-5">
-          {Array.from({ length: 15 }, (_, index) => (
-            <Box key={index} className="aspect-2/3" />
-          ))}
-        </div>
-        <div className="hidden divide-y divide-line group-data-[view=list]/books:block">
-          {Array.from({ length: 8 }, (_, index) => (
-            <BookRow key={index} />
-          ))}
-        </div>
+        <OtherViewsSkeleton />
       </div>
-      <InlineScript html={PICK_VIEW} />
+      <PickView id="books-skeleton" />
     </>
+  );
+}
+
+/** The grid and the list. Each one only shows when `data-view` asks for it. */
+function OtherViewsSkeleton() {
+  return (
+    <>
+      <div className="hidden grid-cols-3 gap-x-4 gap-y-5 pt-8 group-data-[view=grid]/books:grid sm:grid-cols-4 md:grid-cols-5">
+        {Array.from({ length: 15 }, (_, index) => (
+          <Box key={index} className="aspect-2/3" />
+        ))}
+      </div>
+      <div className="hidden divide-y divide-line group-data-[view=list]/books:block">
+        {Array.from({ length: 8 }, (_, index) => (
+          <BookRow key={index} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** For the moment before ListDetail can show another view than the shelf. */
+export function LateViewSkeleton() {
+  return (
+    <Pulse className="group-data-[view=shelf]/books:hidden">
+      <OtherViewsSkeleton />
+    </Pulse>
   );
 }
 

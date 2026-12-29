@@ -1,6 +1,5 @@
 import localFont from "next/font/local";
 import Link from "next/link";
-import { Suspense } from "react";
 import { AccountLink } from "@/components/account-link";
 import { ListsMenu } from "@/components/lists-menu";
 
@@ -28,11 +27,7 @@ export function SiteHeader() {
           Shelved
         </Link>
         <div className="flex items-center gap-2">
-          {/* Only this waits for the session. It has no skeleton, because most
-              visitors get nothing here, and it doesn't move the menu. */}
-          <Suspense>
-            <AccountLink />
-          </Suspense>
+          <AccountLink />
           <ListsMenu />
         </div>
       </div>

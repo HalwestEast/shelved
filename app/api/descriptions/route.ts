@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { parseBookIds } from "@/lib/book-ids";
 import { getDescriptions } from "@/lib/books";
+import { CACHE } from "@/lib/cache-headers";
 
 /** The descriptions of many books at once, by their Hardcover id. */
 export async function GET(request: NextRequest) {
@@ -8,9 +9,8 @@ export async function GET(request: NextRequest) {
   if (!ids) return Response.json({ error: "Invalid ids" }, { status: 400 });
 
   try {
-    // The browser keeps the answer for a day.
     return Response.json(await getDescriptions(ids), {
-      headers: { "Cache-Control": "private, max-age=86400" },
+      headers: { "Cache-Control": CACHE.book },
     });
   } catch (error) {
     console.error("Descriptions failed:", error);

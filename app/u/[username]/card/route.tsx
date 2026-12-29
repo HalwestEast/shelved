@@ -1,3 +1,4 @@
+import { CACHE } from "@/lib/cache-headers";
 import { getListsBy } from "@/lib/list-store";
 import { getProfile } from "@/lib/profiles";
 import { drawCard } from "@/lib/share-card";
@@ -23,5 +24,6 @@ export async function GET(
         ),
       ),
     ],
+    cache: CACHE.profile,
   });
 }

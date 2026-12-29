@@ -1,9 +1,9 @@
 import "server-only";
 import type { Metadata } from "next";
-import { getSiteOrigin } from "@/lib/site-origin";
+import { SITE_ORIGIN } from "@/lib/site-origin";
 
 /** What chat apps and search engines show with a link to a page. */
-export async function getShareMetadata({
+export function getShareMetadata({
   title,
   description,
   path,
@@ -16,10 +16,10 @@ export async function getShareMetadata({
   card: string;
   /** Keeps the page out of search engines. */
   isHidden?: boolean;
-}): Promise<Metadata> {
+}): Metadata {
   const images = [{ url: card, width: 1200, height: 630, alt: title }];
   return {
-    metadataBase: await getSiteOrigin(),
+    metadataBase: SITE_ORIGIN,
     title: `${title} · Shelved`,
     description,
     openGraph: {

@@ -1,7 +1,8 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { cache } from "react";
+import { cacheLife, cacheTag, updateTag } from "next/cache";
 import type { User } from "@/lib/auth";
+import { TAGS } from "@/lib/cache-tags";
 import { sql } from "@/lib/db";
 import {
   SUMMARY_COVERS,
@@ -12,16 +13,35 @@ import {
 
 // Every question about lists for the database. The ones that change a list take
 // the person who asks, and only touch lists that this person may change.
+//
+// The answers stay in a cache that all copies of the server share, so most
+// visits never reach the database. Every function that changes something also
+// clears what was kept about it.
+
+const LIST_ID = /^[0-9a-f]{16}$/;
 
 /** One list for anyone who has its link, or null. */
-export const getList = cache(async (id: string) => {
+export async function getList(id: string) {
+  // Nothing else can be an id, so the database doesn't need to look for it.
+  return LIST_ID.test(id) ? readList(id) : null;
+}
+
+async function readList(id: string) {
+  "use cache: remote";
+  cacheTag(TAGS.list(id));
+
   const [row] = await sql`
     select l.*, u.name as owner_name, p.username
     from lists l
     left join neon_auth."user" u on u.id = l.owner_id
     left join profiles p on p.user_id = l.owner_id
     where l.id = ${id}`;
-  if (!row) return null;
+  if (!row) {
+    cacheLife("minutes");
+    return null;
+  }
+  cacheLife("days");
+  if (row.owner_id) cacheTag(TAGS.user(row.owner_id)); // It shows their name.
 
   const list: BookList = {
     id: row.id,
@@ -36,7 +56,7 @@ export const getList = cache(async (id: string) => {
     updatedAt: row.updated_at.toISOString(),
   };
   return { list, ownerId: row.owner_id as string | null };
-});
+}
 
 // Everything a ListSummary needs. The books themselves stay in the database.
 const SUMMARY = sql`
@@ -50,6 +70,12 @@ const SUMMARY = sql`
 
 /** The lists page: only what an admin has published. */
 export async function getPublishedLists() {
+  "use cache: remote";
+  cacheTag(TAGS.publishedLists);
+  // `npm run db:setup` also adds lists, and can't clear this cache. An hour
+  // later they are there too.
+  cacheLife("hours");
+
   const rows = await sql`
     select ${SUMMARY} from lists
     where published_at is not null
@@ -60,6 +86,10 @@ export async function getPublishedLists() {
 
 /** The lists on someone's profile. Only they see the ones that are hidden. */
 export async function getListsBy(ownerId: string, withHidden: boolean) {
+  "use cache: remote";
+  cacheTag(TAGS.listsBy(ownerId));
+  cacheLife("days");
+
   const rows = await sql`
     select ${SUMMARY} from lists
     where owner_id = ${ownerId} and (on_profile or ${withHidden})
@@ -77,6 +107,7 @@ export async function createList(user: User, draft: ListDraft) {
     values
       (${id}, ${user.id}, ${draft.name}, ${draft.description}, ${draft.ranked},
        ${JSON.stringify(draft.books)}, ${draft.onProfile})`;
+  updateTag(TAGS.listsBy(user.id));
   return id;
 }
 
@@ -102,15 +133,16 @@ export async function updateList(user: User, id: string, draft: ListDraft) {
       on_profile = ${draft.onProfile},
       updated_at = now()
     where id = ${id} and ${mayEdit(user)}
-    returning id`;
-  return rows.length > 0;
+    returning id, owner_id, published_at`;
+  return clearCache(rows);
 }
 
 /** Returns false when there is no such list, or it is someone else's. */
 export async function deleteList(user: User, id: string) {
   const rows = await sql`
-    delete from lists where id = ${id} and ${mayEdit(user)} returning id`;
-  return rows.length > 0;
+    delete from lists where id = ${id} and ${mayEdit(user)}
+    returning id, owner_id, published_at`;
+  return clearCache(rows);
 }
 
 /** Puts an admin's own list on the lists page, or takes it off again. */
@@ -119,7 +151,18 @@ export async function setPublished(user: User, id: string, publish: boolean) {
   const rows = await sql`
     update lists set published_at = case when ${publish} then now() end
     where id = ${id} and owner_id = ${user.id}
-    returning id`;
+    returning id, owner_id`;
+  updateTag(TAGS.publishedLists);
+  return clearCache(rows);
+}
+
+/** Forgets the lists that have just changed. Returns whether there were any. */
+function clearCache(rows: Row[]) {
+  for (const { id, owner_id: ownerId, published_at: publishedAt } of rows) {
+    updateTag(TAGS.list(id));
+    if (ownerId) updateTag(TAGS.listsBy(ownerId));
+    if (publishedAt) updateTag(TAGS.publishedLists);
+  }
   return rows.length > 0;
 }
 
