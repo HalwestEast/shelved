@@ -3,7 +3,7 @@
 import Form from "next/form";
 import { useRef, useState } from "react";
 
-// Pressing Enter opens the search results, which are shown on the homepage.
+// Pressing Enter opens the search results.
 export function SearchBar({ query }: { query: string }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState(query);
@@ -22,7 +22,7 @@ export function SearchBar({ query }: { query: string }) {
 
   return (
     <Form
-      action="/"
+      action="/search"
       role="search"
       onBlur={(event) => {
         // Still counts as focused while focus moves between the input and the button.

@@ -4,7 +4,6 @@ import { useTexture } from "@react-three/drei";
 import { Canvas, invalidate, useFrame } from "@react-three/fiber";
 import gsap from "gsap";
 import Lenis from "lenis";
-import { getImageProps } from "next/image";
 import {
   Suspense,
   useEffect,
@@ -29,63 +28,48 @@ import {
 } from "@/lib/book-shader";
 import { CLASSICS } from "@/lib/classics";
 import { useMediaQuery } from "@/lib/hooks/use-media-query";
-import { createRandom } from "@/lib/random";
+import {
+  BACK_WIDTH,
+  CAMERA_Z,
+  EDGE_SPACE,
+  FIELD_OF_VIEW,
+  FIRST_BOOKS,
+  FULL_SIZE_ASPECT,
+  placeOnWheel,
+  ROLL_IN,
+  SMALLEST_SHARE,
+  START_ANGLE,
+  TEXT_SPACE,
+  WHEEL_BOOKS,
+} from "@/lib/wheel";
 
-// Numbers to play with.
-const RADIUS = 5; // size of the wheel
-const BOOK_HEIGHT = 2.5; // size of a book
-const BACK_SIZE = 0.72; // size of a book at the back, on top of the perspective
-const BACK_BLUR = 0.09; // how blurry books at the back are (0 = sharp)
-const BACK_FADE = 0.7; // how faded books at the back are (0 to 1)
-const TEXT_SPACE = 0.42; // how much of the width stays free for the text
-const UNEVEN = 0.08; // how uneven the wheel's edge is (0 = a perfect circle)
+// Numbers to play with. There are more in lib/wheel.ts.
 const BOOK_DISTANCE = 100; // pixels to scroll from one book to the next
 const DRAG_SPEED = 0.5; // how far it turns when dragged, compared to scrolling
 const SMOOTHNESS = 0.08; // smaller = the wheel glides for longer (0 to 1)
-const SEED = 7; // another number gives another arrangement
-
-const CAMERA_Z = 11;
-const FIELD_OF_VIEW = 55;
-const STEP = (Math.PI * 2) / CLASSICS.length; // angle between two books
-const GOLDEN_RATIO = 0.618034;
+const LONGEST_WAIT = 3000; // start after this time, even if a cover is missing
 
 // The wheel lies on its side, like a ferris wheel seen from the front: its axle
 // runs from left to right. Scrolling this far turns it around once, and then it
 // starts again.
 const FULL_TURN = CLASSICS.length * BOOK_DISTANCE;
 
-const BOOKS = createBooks();
-
-function createBooks() {
-  const random = createRandom(SEED);
-  return CLASSICS.map(({ cover }, index) => ({
-    // WebGL can't read images from other sites unless they allow it, so load a
-    // copy through Next.js, which serves it from our own address.
-    cover: getImageProps({
-      src: cover,
-      alt: "",
-      width: 320,
-      height: 480,
-      quality: 90,
-    }).props.src,
-    // Books take turns on the left (-1) and the right (1) of the text.
-    side: index % 2 === 0 ? -1 : 1,
-    // From 0 (near the text) to 1 (at the edge of the screen). Steps of the
-    // golden ratio keep each book away from the ones just before and after it.
-    lane: (index * GOLDEN_RATIO) % 1,
-    radius: RADIUS * (1 + (random() * 2 - 1) * UNEVEN),
-  }));
-}
-
 export default function ClassicsWheel({
   sectionRef,
+  started,
+  onStart,
 }: {
   /** Scrolling anywhere in here turns the wheel, so also over the text. */
   sectionRef: RefObject<HTMLElement | null>;
+  /** Until it starts, it stands still behind the pictures of FirstBooks. */
+  started: boolean;
+  /** Called when all of those books are drawn here too. */
+  onStart: () => void;
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis>(null);
-  const angleRef = useRef(0); // how far the wheel is turned, in radians
+  const angleRef = useRef(START_ANGLE); // how far it is turned, in radians
+  const waitingRef = useRef(new Set(FIRST_BOOKS)); // books not drawn yet
   const isOverRef = useRef(false); // is the mouse over the wheel?
   const still = useMediaQuery("(prefers-reduced-motion: reduce)");
   const background = getBackground();
@@ -95,15 +79,23 @@ export default function ClassicsWheel({
     invalidate(); // draw one new frame
   });
 
+  // Rolls in when it starts, and again when you come back to this page.
   const rollIn = useEffectEvent((lenis: Lenis) => {
     const position = (angleRef.current / (Math.PI * 2)) * FULL_TURN;
-    lenis.scrollTo(position - 2 * BOOK_DISTANCE, { immediate: true });
-    lenis.scrollTo(position);
+    lenis.scrollTo(position, { immediate: true });
+    lenis.scrollTo(position + ROLL_IN * BOOK_DISTANCE);
   });
+
+  const start = useEffectEvent(onStart);
+  useEffect(() => {
+    if (started) return;
+    const timer = setTimeout(start, LONGEST_WAIT);
+    return () => clearTimeout(timer);
+  }, [started]);
 
   useEffect(() => {
     const [section, scroller] = [sectionRef.current, scrollerRef.current];
-    if (!section || !scroller) return;
+    if (!started || !section || !scroller) return;
 
     const lenis = new Lenis({
       wrapper: scroller,
@@ -126,7 +118,14 @@ export default function ClassicsWheel({
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [sectionRef]);
+  }, [sectionRef, started]);
+
+  function handleBookLoaded(index: number) {
+    const waiting = waitingRef.current;
+    if (!waiting.delete(index) || waiting.size > 0) return;
+    // The next frame draws it, and the one after that comes when it is done.
+    requestAnimationFrame(() => requestAnimationFrame(onStart));
+  }
 
   // Lenis handles scrolling and fingers. This adds dragging with a mouse.
   function handlePointerDown(event: PointerEvent) {
@@ -163,8 +162,7 @@ export default function ClassicsWheel({
         className="size-full overflow-hidden"
       >
         <div style={{ height: `calc(100% + ${FULL_TURN}px)` }}>
-          {/* Books fade out quickly below the header and at the bottom.
-              touch-none lets a finger turn the wheel instead of the page. */}
+          {/* touch-none lets a finger turn the wheel instead of the page. */}
           <div
             onPointerDown={handlePointerDown}
             onPointerEnter={() => {
@@ -173,7 +171,7 @@ export default function ClassicsWheel({
             onPointerLeave={() => {
               isOverRef.current = false;
             }}
-            className="sticky top-0 h-svh min-h-120 cursor-grab touch-none mask-[linear-gradient(transparent_4.5rem,black_6.5rem,black_calc(100%-2rem),transparent)] select-none active:cursor-grabbing"
+            className="wheel-fade sticky top-0 h-svh min-h-120 cursor-grab touch-none select-none active:cursor-grabbing"
           >
             <Canvas
               flat // Keep the covers' own colours.
@@ -182,7 +180,7 @@ export default function ClassicsWheel({
               camera={{ position: [0, 0, CAMERA_Z], fov: FIELD_OF_VIEW }}
             >
               <FindBookUnderMouse isOverRef={isOverRef} />
-              {BOOKS.map((book, index) => (
+              {WHEEL_BOOKS.map((book, index) => (
                 // Each book appears as soon as its own cover has loaded.
                 <ErrorBoundary key={book.cover}>
                   <Suspense fallback={null}>
@@ -191,6 +189,9 @@ export default function ClassicsWheel({
                       angleRef={angleRef}
                       background={background}
                       still={still}
+                      // Books that already show as a picture don't grow.
+                      startsFull={!started && FIRST_BOOKS.includes(index)}
+                      onLoaded={handleBookLoaded}
                     />
                   </Suspense>
                 </ErrorBoundary>
@@ -224,17 +225,21 @@ function Book({
   angleRef,
   background,
   still,
+  startsFull,
+  onLoaded,
 }: {
   index: number;
   angleRef: RefObject<number>;
   background: Color;
   still: boolean;
+  startsFull: boolean;
+  onLoaded: (index: number) => void;
 }) {
-  const { cover, side, lane, radius } = BOOKS[index];
+  const { cover, side, lane } = WHEEL_BOOKS[index];
   const meshRef = useRef<Mesh>(null);
   const materialRef = useRef<ShaderMaterial>(null);
   // Both go from 0 to 1. GSAP changes them, and useFrame draws them.
-  const motionRef = useRef({ growth: 0, hover: 0 });
+  const motionRef = useRef({ growth: startsFull ? 1 : 0, hover: 0 });
   const [hovered, setHovered] = useState(false);
   const mouseRef = useRef({ x: 0.5, y: 0.5 }); // where it is on the cover
   const texture = useTexture(cover);
@@ -242,7 +247,11 @@ function Book({
   const ratio = image.width / image.height;
   const [uniforms] = useState(() => createBookUniforms(texture, ratio));
 
-  // Grow from nothing when the cover has loaded.
+  // This part only runs once the cover has loaded.
+  const reportLoaded = useEffectEvent(() => onLoaded(index));
+  useEffect(() => reportLoaded(), []);
+
+  // Grow from nothing.
   useEffect(() => {
     const tween = gsap.to(motionRef.current, {
       growth: 1,
@@ -276,38 +285,27 @@ function Book({
 
     // Only the position goes around. The book itself never turns, so it stays
     // flat and upright, like a cabin on a ferris wheel.
-    const angle = angleRef.current - index * STEP;
-    const nearness = (Math.cos(angle) + 1) / 2; // 0 at the back, 1 in front
-    const y = Math.sin(angle) * radius;
-    const z = Math.cos(angle) * radius;
-
-    // Smaller books on narrow screens, such as tablets.
+    const place = placeOnWheel(index, angleRef.current);
+    const { y, z, beside } = place;
     const height =
-      BOOK_HEIGHT *
-      MathUtils.clamp(aspect / 1.4, 0.55, 1) *
-      MathUtils.lerp(BACK_SIZE, 1, nearness);
+      place.height *
+      MathUtils.clamp(aspect / FULL_SIZE_ASPECT, SMALLEST_SHARE, 1);
     const width = height * ratio;
 
-    // Books in front pass on both sides of the text. On their way to the back
-    // they move in behind it.
+    // If you change this, also change it in first-books.tsx.
     const halfView = halfViewWidth(CAMERA_Z - z, aspect);
     const inner = halfView * TEXT_SPACE + width / 2;
-    const outer = Math.max(inner, halfView - width * 0.6);
+    const outer = Math.max(inner, halfView - width * EDGE_SPACE);
     const front = MathUtils.lerp(inner, outer, lane);
-    const back = halfView * 0.75 * lane;
-    const x = MathUtils.lerp(
-      back,
-      front,
-      MathUtils.smoothstep(nearness, 0.3, 0.7),
-    );
+    const back = halfView * BACK_WIDTH * lane;
+    const x = MathUtils.lerp(back, front, beside);
     mesh.position.set(x * side, y, z);
     mesh.scale.set(width * growth, height * growth, 1);
 
     // Out of focus at the back. A book under the mouse comes into focus.
-    const away =
-      (1 - MathUtils.smoothstep(nearness, 0.2, 0.85)) * (1 - hover * 0.85);
-    shader.blur.value = away * BACK_BLUR;
-    shader.fade.value = away * BACK_FADE;
+    const outOfFocus = 1 - hover * 0.85;
+    shader.blur.value = place.blur * outOfFocus;
+    shader.fade.value = place.fade * outOfFocus;
     shader.hover.value = hover;
     shader.background.value.copy(background);
     // The light follows the mouse with a small delay.

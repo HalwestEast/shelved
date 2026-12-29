@@ -66,6 +66,16 @@ body {
   }
 }
 
+/* The books on the homepage fade out quickly below the header and at the bottom. */
+@utility wheel-fade {
+  mask-image: linear-gradient(
+    transparent 4.5rem,
+    black 6.5rem,
+    black calc(100% - 2rem),
+    transparent
+  );
+}
+
 /* The centred column that every page and the header share. */
 @utility page-width {
   margin-inline: auto;

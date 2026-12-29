@@ -11,7 +11,7 @@ const boska = localFont({
 });
 
 // On the homepage it lies on top of the book wheel, which starts to fade right
-// below it. If you change the height, also change the fade in classics-wheel.tsx
+// below it. If you change the height, also change `wheel-fade` in globals.css
 // and the place of the menu in lists-menu.tsx.
 export function SiteHeader() {
   return (

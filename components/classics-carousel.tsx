@@ -1,11 +1,10 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import { CLASSICS } from "@/lib/classics";
-import { getCoverUrl } from "@/lib/cover-url";
+import { getHomeCoverUrl } from "@/lib/cover-url";
 
-// These are on the screen first. They also load on wide screens, where the row
-// is hidden, but that is a small price for phones showing them sooner.
-const FIRST_COVERS = 3;
+/** The books that are on the screen first: the middle one and its neighbours. */
+export const FIRST_ROW_BOOKS = [0, 1, CLASSICS.length - 1];
 
 // The row holds the same books three times. It always goes back to the middle
 // ones, so there are more books on both sides and it never ends.
@@ -50,12 +49,16 @@ export function ClassicsCarousel({
             className="w-(--cover) shrink-0 snap-center"
           >
             <Image
-              src={getCoverUrl(cover)}
+              src={getHomeCoverUrl(cover)}
               unoptimized // It already is.
               alt={title}
               width={200}
               height={300}
-              loading={shown || index < FIRST_COVERS ? "eager" : "lazy"}
+              // Lazy pictures don't load while the row is hidden. Wide screens
+              // need the first ones too.
+              loading={
+                shown || FIRST_ROW_BOOKS.includes(index) ? "eager" : "lazy"
+              }
               draggable={false}
               className="over-the-arc aspect-2/3 w-full object-cover"
             />
