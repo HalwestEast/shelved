@@ -49,12 +49,23 @@ function googleCover(thumbnail?: string) {
   return url.toString();
 }
 
+// On your computer the keys are in .env.local. Git leaves that file out, so an
+// online copy of the site needs them in the settings of its host.
+function readKey(name: "GOOGLE_BOOKS_API_KEY" | "HARDCOVER_API_TOKEN") {
+  const key = process.env[name];
+  if (!key) {
+    throw new Error(
+      `${name} is missing. Add it to .env.local, or online to the environment variables of your host.`,
+    );
+  }
+  return key;
+}
+
 async function fetchGoogleVolumes(
   query: string,
   limit: number,
 ): Promise<GoogleVolume[]> {
-  const key = process.env.GOOGLE_BOOKS_API_KEY;
-  if (!key) throw new Error("GOOGLE_BOOKS_API_KEY is not set in .env.local");
+  const key = readKey("GOOGLE_BOOKS_API_KEY");
 
   const params = new URLSearchParams({ q: query, maxResults: String(limit) });
   const res = await fetch(
@@ -183,8 +194,7 @@ async function queryHardcover(
   variables: Record<string, string | number | number[]>,
 ): Promise<HardcoverResponse["data"]> {
   // Hardcover's site may show the token with "Bearer " in front; accept both.
-  const token = process.env.HARDCOVER_API_TOKEN?.replace(/^Bearer\s+/i, "");
-  if (!token) throw new Error("HARDCOVER_API_TOKEN is not set in .env.local");
+  const token = readKey("HARDCOVER_API_TOKEN").replace(/^Bearer\s+/i, "");
 
   const res = await fetch("https://api.hardcover.app/v1/graphql", {
     method: "POST",

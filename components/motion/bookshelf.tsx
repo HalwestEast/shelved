@@ -28,6 +28,7 @@ import {
 } from "react";
 import { type BookSounds, createBookSounds } from "@/lib/book-sounds";
 import { EASE_OUT, SPRING_MOUSE } from "@/lib/ease";
+import { useCoverLight } from "@/lib/hooks/use-cover-light";
 import { useHoverCapable } from "@/lib/hooks/use-hover-capable";
 import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated";
 import { useMessages } from "@/lib/i18n";
@@ -571,7 +572,17 @@ function Book({
     tiltY.set(0);
   }, [canTilt, tiltX, tiltY]);
 
+  // The open cover also has the light of the books on the homepage.
+  const { moveLight, hideLight } = useCoverLight();
+  useEffect(() => {
+    if (!open) hideLight();
+  }, [open, hideLight]);
+
   const onPointerMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const front = e.currentTarget
+      .closest("[data-book]")
+      ?.querySelector<HTMLElement>("[data-front]");
+    if (open && front) moveLight(front, e);
     if (!canTilt || e.pointerType !== "mouse") return;
     // The hit button lies flat over the open cover, so its box is the cover's.
     const rect = e.currentTarget.getBoundingClientRect();
@@ -700,6 +711,7 @@ function Book({
           }}
           onPointerLeave={() => {
             onHover(false);
+            hideLight();
             tiltX.set(0);
             tiltY.set(0);
           }}
@@ -751,7 +763,7 @@ function Spine({
       transition={FADE}
     >
       {/* Rounded cloth: a dark rim on each edge and a soft highlight. The thin
-          light line keeps black books visible on a black page. */}
+          light line keeps dark books apart when they stand side by side. */}
       <span className="pointer-events-none absolute inset-0 rounded-[2px] inset-ring inset-ring-white/12 bg-[linear-gradient(90deg,rgba(0,0,0,0.28),rgba(255,255,255,0.14)_28%,rgba(255,255,255,0)_55%,rgba(0,0,0,0.22))]" />
       <span className="pointer-events-none absolute inset-x-0 top-2 h-px bg-current opacity-30" />
       <span className="pointer-events-none absolute inset-x-0 bottom-2 h-px bg-current opacity-30" />

@@ -1,6 +1,7 @@
 /**
- * Larger copies of exactly the same cover, by the book's Hardcover id, for books
- * whose default cover on Hardcover is a small file.
+ * Covers to use instead of the default one on Hardcover, by the book's Hardcover
+ * id. Most are larger copies of exactly the same picture. The ones at the end are
+ * from another edition, because the default didn't work well.
  */
 export const SHARPER_COVERS: Record<string, string> = {
   // A Wizard of Earthsea
@@ -30,4 +31,23 @@ export const SHARPER_COVERS: Record<string, string> = {
   // The Picture of Dorian Gray
   "436692":
     "https://assets.hardcover.app/edition/31911557/6e0e7989-20c2-4aec-bcfd-5639451ce779.jpg",
+
+  // Blood Meridian: the default is a file of 8 MB
+  "1363747":
+    "https://assets.hardcover.app/editions/4436019/9043765011901696-bloodmeridian.jpg",
+  // Childhood, Boyhood, and Youth: the default is only 128px wide
+  "724260":
+    "https://assets.hardcover.app/edition/17691835/7721fd41d1e89a9ff95b2215a7a8ab4ce00d0631.jpeg",
+  // Crime and Punishment: the default is only 169px wide
+  "469783":
+    "https://assets.hardcover.app/external_data/4181127/c5f35698e9e98606e8464f0c0e2d9d55d1f9dcb5.jpeg",
+  // The Idiot: the default is only 128px wide
+  "7490":
+    "https://assets.hardcover.app/external_data/3360141/0ec16c44dd12c446d63c970560b81c1de26c3cdf.jpeg",
+  // The Kreutzer Sonata: the default is a German edition
+  "431715":
+    "https://assets.hardcover.app/external_data/3783931/a2466f646608110a0123ec6ab03cce47a341b5a1.jpeg",
+  // Poor Folk: the default is only 128px wide
+  "447477":
+    "https://assets.hardcover.app/edition/681189/fdec670a76dd34f970dacb41898f8e2e28d42780.jpeg",
 };

@@ -3,1090 +3,569 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width" />
 <meta name="robots" content="noindex" />
-<title>Adding lists…</title>
+<title>Changing lists…</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: light; }
   body { font: 300 1rem system-ui, sans-serif; margin: 3rem; }
 </style>
-<p id="message">Adding lists…</p>
+<p id="message">Changing lists…</p>
 
 <!--
-  Open this page once to add the example lists below to this browser. Your own
-  lists stay as they are, and a list that is already there is not added again.
-  Books that were saved without a page count get one, for the shelf.
+  Open this page once. It removes the old example lists from this browser and
+  adds the lists below. Your own lists stay as they are, and a list that is
+  already there is not added again.
+
+  A copy of the removed lists is kept in this browser. To put them back, open
+  /add-lists.html?undo
   You can delete this file afterwards.
 -->
+<script type="application/json" id="old-lists">
+{
+ "94c1878623a4d519": "Space, sand and strange futures",
+ "6866af1b126bd4f4": "Stories from Iraq and Kurdistan",
+ "aea0566911ae4736": "Humans and machines",
+ "cb090e4dca561a60": "Whodunits, ranked",
+ "b3e04e485fb8845f": "Short enough for one weekend",
+ "42089ad4f740b596": "Comics that count as literature",
+ "1e8553fa64c07abf": "Old myths, new voices",
+ "fb82721db1c6ea4e": "True lives",
+ "5579dd2e909d01e1": "Read under the blanket"
+}
+</script>
 <script type="application/json" id="lists">
 [
  {
-  "id": "94c1878623a4d519",
-  "name": "Space, sand and strange futures",
-  "description": "Science fiction to get lost in, best first.",
-  "ranked": true,
-  "books": [
-   {
-    "source": "Hardcover",
-    "id": "312460",
-    "title": "Dune",
-    "authors": [
-     "Frank Herbert"
-    ],
-    "year": "1965",
-    "cover": "https://assets.hardcover.app/edition/6216483/16b2e7f2-d173-46d4-932c-8c5158ea5eff.jpg",
-    "genres": [
-     "Science Fiction",
-     "Space Opera"
-    ],
-    "pages": 528
-   },
-   {
-    "source": "Hardcover",
-    "id": "377842",
-    "title": "The Left Hand of Darkness",
-    "authors": [
-     "Ursula K. Le Guin"
-    ],
-    "year": "1969",
-    "cover": "https://assets.hardcover.app/edition/30448268/024cf1a8-ec57-4b69-a96d-ecaa124e88f7.jpg",
-    "genres": [
-     "Science Fiction",
-     "Classics",
-     "Fantasy"
-    ],
-    "pages": 304
-   },
-   {
-    "source": "Hardcover",
-    "id": "427460",
-    "title": "Hyperion",
-    "authors": [
-     "Dan Simmons"
-    ],
-    "year": "1989",
-    "cover": "https://assets.hardcover.app/edition/32342395/e159bd734fe9e1b572dd0eae7c8e0d0849cdfd34.jpeg",
-    "genres": [
-     "Science Fiction",
-     "Fantasy",
-     "Science Fiction & Fantasy"
-    ],
-    "pages": 482
-   },
-   {
-    "source": "Hardcover",
-    "id": "427798",
-    "title": "The Hitchhiker's Guide to the Galaxy",
-    "authors": [
-     "Douglas Adams"
-    ],
-    "year": "1979",
-    "cover": "https://assets.hardcover.app/edition/21490281/d9b48333ac7a69ebe0aa5573fe0ff032e6f97508.jpeg",
-    "genres": [
-     "Science Fiction",
-     "Humor",
-     "Adventure"
-    ],
-    "pages": 199
-   },
-   {
-    "source": "Hardcover",
-    "id": "188628",
-    "title": "Foundation",
-    "authors": [
-     "Isaac Asimov"
-    ],
-    "year": "1951",
-    "cover": "https://assets.hardcover.app/edition/15198128/a07b8584-b7cd-4873-a08d-cf28aa56820f.jpg",
-    "genres": [
-     "Science Fiction",
-     "Classics",
-     "Space Opera"
-    ],
-    "pages": 272
-   },
-   {
-    "source": "Hardcover",
-    "id": "208339",
-    "title": "The Three-Body Problem",
-    "authors": [
-     "Cixin Liu",
-     "Ken Liu"
-    ],
-    "year": "2006",
-    "cover": "https://assets.hardcover.app/editions/30400656/4859176399294838.jpg",
-    "genres": [
-     "Science Fiction",
-     "World Literature",
-     "Sci-fi"
-    ],
-    "pages": 400
-   },
-   {
-    "source": "Hardcover",
-    "id": "372267",
-    "title": "Solaris",
-    "authors": [
-     "Stanisław Lem",
-     "Steve Cox",
-     "Joanna Kilmartin"
-    ],
-    "year": "1961",
-    "cover": "https://assets.hardcover.app/edition/15545828/c908afb9139ca70866af560bfdd021c655ad53f3.jpeg",
-    "genres": [
-     "Science Fiction"
-    ],
-    "pages": 222
-   },
-   {
-    "source": "Hardcover",
-    "id": "427578",
-    "title": "Project Hail Mary",
-    "authors": [
-     "Andy Weir"
-    ],
-    "year": "2021",
-    "cover": "https://assets.hardcover.app/editions/3274049/8741341047797682-91mYu67RfUL._SL1500_.jpg",
-    "genres": [
-     "Science Fiction",
-     "Space",
-     "Adventure"
-    ],
-    "pages": 476
-   }
-  ]
- },
- {
-  "id": "6866af1b126bd4f4",
-  "name": "Stories from Iraq and Kurdistan",
-  "description": "Novels and stories by Iraqi and Kurdish writers.",
+  "id": "3a548aa704408d85",
+  "name": "Fyodor Dostoevsky",
+  "description": "Novels and short novels, in the order they came out.",
   "ranked": false,
   "books": [
    {
     "source": "Hardcover",
-    "id": "435867",
-    "title": "Frankenstein in Baghdad",
+    "id": "447477",
+    "title": "Poor Folk",
     "authors": [
-     "Ahmed Saadawi",
-     "Jonathan Wright"
+     "Fyodor Dostoevsky"
     ],
-    "year": "2013",
-    "cover": "https://assets.hardcover.app/edition/17693670/9486045fe72258a34d391e783b580fae3a853813.jpeg",
+    "year": "1846",
+    "cover": "https://assets.hardcover.app/edition/681189/fdec670a76dd34f970dacb41898f8e2e28d42780.jpeg",
     "genres": [
-     "Fantasy",
-     "Science Fiction",
-     "War"
-    ],
-    "pages": 288
-   },
-   {
-    "source": "Hardcover",
-    "id": "936555",
-    "title": "The Last Pomegranate Tree",
-    "authors": [
-     "Bachtyar Ali",
-     "Kareem Abdulrahman"
-    ],
-    "year": "2002",
-    "cover": "https://assets.hardcover.app/external_data/60090875/66e6963e55c12cb50d5fc817ead5d4a68fd5658f.jpeg",
-    "genres": [],
-    "pages": 322
-   },
-   {
-    "source": "Hardcover",
-    "id": "2745989",
-    "title": "I Stared at the Night of the City",
-    "authors": [
-     "Bachtyar Ali",
-     "Kareem Abdulrahman"
-    ],
-    "year": "2016",
-    "cover": "https://assets.hardcover.app/external_data/3203402/1768431fe0acd1a0df8da07fb768f47130eff621.jpeg",
-    "genres": [
-     "Fantasy"
-    ],
-    "pages": 545
-   },
-   {
-    "source": "Hardcover",
-    "id": "911929",
-    "title": "The Corpse Washer",
-    "authors": [
-     "Sinan Antoon"
-    ],
-    "year": "2010",
-    "cover": "https://assets.hardcover.app/edition/32308262/49e18483b1e99c703eee020bc02f5c448cb2f281.jpeg",
-    "genres": [
-     "War",
-     "History"
-    ],
-    "pages": 200
-   },
-   {
-    "source": "Hardcover",
-    "id": "773492",
-    "title": "The Book of Collateral Damage",
-    "authors": [
-     "Sinan Antoon",
-     "Jonathan Wright"
-    ],
-    "year": "2016",
-    "cover": "https://assets.hardcover.app/external_data/59910698/3fd7573901f75310354191eb3e457a99fe3425e3.jpeg",
-    "genres": []
-   },
-   {
-    "source": "Hardcover",
-    "id": "442957",
-    "title": "The Corpse Exhibition and Other Stories of Iraq",
-    "authors": [
-     "Hassan Blasim",
-     "Jonathan Wright"
-    ],
-    "year": "2014",
-    "cover": "https://assets.hardcover.app/edition/4564418/18114111._SX98_.jpg",
-    "genres": [
-     "Fiction"
-    ],
-    "pages": 196
-   },
-   {
-    "source": "Hardcover",
-    "id": "451927",
-    "title": "Daughters of Smoke and Fire",
-    "authors": [
-     "Ava Homa",
-     "Vaneh Assadourian"
-    ],
-    "year": "2020",
-    "cover": "https://assets.hardcover.app/edition/18059184/content.jpeg",
-    "genres": [
-     "Fiction; Literary"
-    ]
-   }
-  ]
- },
- {
-  "id": "aea0566911ae4736",
-  "name": "Humans and machines",
-  "description": "Robots, minds and what makes us human.",
-  "ranked": false,
-  "books": [
-   {
-    "source": "Hardcover",
-    "id": "266607",
-    "title": "Klara and the Sun",
-    "authors": [
-     "Kazuo Ishiguro"
-    ],
-    "year": "2021",
-    "cover": "https://assets.hardcover.app/edition/30399733/66fac4de-272a-40e1-a4e6-32693d78f936.jpg",
-    "genres": [
-     "Science Fiction",
-     "Dystopian",
-     "Literary Fiction"
-    ],
-    "pages": 320
-   },
-   {
-    "source": "Hardcover",
-    "id": "192946",
-    "title": "I, Robot",
-    "authors": [
-     "Isaac Asimov"
-    ],
-    "year": "1950",
-    "cover": "https://assets.hardcover.app/edition/12373277/509ae6a85955acc6ed96febacdcbffb105f0ebea.jpeg",
-    "genres": [
-     "Science Fiction",
-     "Short stories",
+     "Russian Literature",
      "Classics"
     ],
-    "pages": 256
+    "pages": 184
    },
    {
     "source": "Hardcover",
-    "id": "268150",
-    "title": "Do Androids Dream of Electric Sheep?",
+    "id": "605957",
+    "title": "The Double",
     "authors": [
-     "Philip K. Dick"
+     "Fyodor Dostoevsky"
     ],
-    "year": "1968",
-    "cover": "https://assets.hardcover.app/editions/24366858/2403087114756371-912qCxdgTRL._SL1500_.jpg",
+    "year": "1846",
+    "cover": "https://assets.hardcover.app/edition/30576947/606ac4e35401f845b1232f04847d87e9d58863f3.jpeg",
     "genres": [
-     "Science Fiction",
-     "Cyberpunk",
+     "Psychology",
      "Classics"
     ],
-    "pages": 223
+    "pages": 145
    },
    {
     "source": "Hardcover",
-    "id": "28722",
-    "title": "Frankenstein",
+    "id": "460562",
+    "title": "White Nights",
     "authors": [
-     "Mary Shelley"
+     "Fyodor Dostoevsky"
     ],
-    "year": "1818",
-    "cover": "https://assets.hardcover.app/edition/6102664/d50847756fe3edcebf1e8f0069ee35900d7c8fb8.jpeg",
+    "year": "1848",
+    "cover": "https://assets.hardcover.app/external_data/4200304/61369e3c5c978d2ede4e215cfaba582cc7961024.jpeg",
     "genres": [
-     "Science Fiction",
-     "Horror"
-    ],
-    "pages": 303
-   },
-   {
-    "source": "Hardcover",
-    "id": "313448",
-    "title": "Neuromancer",
-    "authors": [
-     "William Gibson",
-     "Giampaolo Cossato",
-     "Sandro Sandrelli",
-     "Franco Forte"
-    ],
-    "year": "1984",
-    "cover": "https://assets.hardcover.app/editions/30401722/203725739738019-PxOL.jpg",
-    "genres": [
-     "Science Fiction",
-     "Cyberpunk",
-     "Classics"
-    ],
-    "pages": 271
-   },
-   {
-    "source": "Hardcover",
-    "id": "104151",
-    "title": "Machines Like Me",
-    "authors": [
-     "Ian McEwan"
-    ],
-    "year": "2019",
-    "cover": "https://assets.hardcover.app/external_data/59535084/20c1e62b76c7e4e6019e1bc103f5bc249cf3632c.jpeg",
-    "genres": [
-     "Science Fiction",
+     "Classics",
      "Romance",
-     "Juvenile Nonfiction"
+     "Novella"
     ],
-    "pages": 352
+    "pages": 160
    },
    {
     "source": "Hardcover",
-    "id": "427971",
-    "title": "All Systems Red",
+    "id": "355329",
+    "title": "The Insulted and Humiliated",
     "authors": [
-     "Martha Wells"
+     "Fyodor Dostoevsky"
     ],
-    "year": "2017",
-    "cover": "https://assets.hardcover.app/editions/31199295/998993849689516.jpg",
+    "year": "1861",
+    "cover": "https://assets.hardcover.app/edition/23887158/211c1a8ed9a13b89754b7e95d0cc4864cf9a492c.jpeg",
     "genres": [
-     "Science Fiction",
-     "Space",
-     "Fantasy"
-    ],
-    "pages": 176
-   }
-  ]
- },
- {
-  "id": "cb090e4dca561a60",
-  "name": "Whodunits, ranked",
-  "description": "Clever detectives and cleverer murderers. No spoilers.",
-  "ranked": true,
-  "books": [
-   {
-    "source": "Hardcover",
-    "id": "2008536",
-    "title": "And Then There Were None",
-    "authors": [
-     "Agatha Christie"
-    ],
-    "year": "1939",
-    "cover": "https://assets.hardcover.app/editions/26939988/4489646938598107-16299.jpg",
-    "genres": [
-     "Mystery"
-    ],
-    "pages": 116
-   },
-   {
-    "source": "Hardcover",
-    "id": "377309",
-    "title": "The Hound of the Baskervilles",
-    "authors": [
-     "Arthur Conan Doyle",
-     "Christopher Fraying"
-    ],
-    "year": "1902",
-    "cover": "https://assets.hardcover.app/edition/2457202/224f72cf-3740-4797-b75c-449cb545aa40.jpg",
-    "genres": [
-     "Mystery",
-     "Classics",
-     "Crime"
-    ],
-    "pages": 256
-   },
-   {
-    "source": "Hardcover",
-    "id": "375534",
-    "title": "Murder on the Orient Express",
-    "authors": [
-     "Agatha Christie"
-    ],
-    "year": "1934",
-    "cover": "https://assets.hardcover.app/editions/30399401/9393001616356172-853510.jpg",
-    "genres": [
-     "Mystery",
-     "Crime",
+     "Russian Literature",
      "Classics"
     ],
-    "pages": 232
+    "pages": 460
    },
    {
     "source": "Hardcover",
-    "id": "365331",
-    "title": "The Name of the Rose",
+    "id": "258976",
+    "title": "The House of the Dead",
     "authors": [
-     "Umberto Eco",
-     "William Weaver"
+     "Fyodor Dostoevsky"
     ],
-    "year": "1980",
-    "cover": "https://assets.hardcover.app/edition/9226998/8c05b270-f9d5-4ce5-8498-d32dbfe2003d.jpg",
+    "year": "1862",
+    "cover": "https://assets.hardcover.app/external_data/24060853/f8fadbc6b8b1ca6a795db88e4f7fd276819d5386.jpeg",
     "genres": [
-     "Mystery",
-     "Classics",
-     "Historical Fiction"
-    ],
-    "pages": 556
-   },
-   {
-    "source": "Hardcover",
-    "id": "380920",
-    "title": "The Murder of Roger Ackroyd",
-    "authors": [
-     "Agatha Christie"
-    ],
-    "year": "1926",
-    "cover": "https://assets.hardcover.app/edition/3731636/099e2510c81b432dedd4040700769c9d4048b84f.jpeg",
-    "genres": [
-     "Mystery",
-     "Crime",
+     "Literary Fiction",
      "Classics"
     ],
-    "pages": 286
+    "pages": 257
    },
    {
     "source": "Hardcover",
-    "id": "290741",
-    "title": "The Big Sleep",
+    "id": "42",
+    "title": "Notes from Underground",
     "authors": [
-     "Raymond Chandler"
+     "Fyodor Dostoevsky"
     ],
-    "year": "1939",
-    "cover": "https://assets.hardcover.app/edition/30933201/4b898da9078fafcade8e82890ba8c157208bf342.jpeg",
-    "genres": [
-     "Mystery",
-     "Noir",
-     "Classics"
-    ],
-    "pages": 251
-   }
-  ]
- },
- {
-  "id": "b3e04e485fb8845f",
-  "name": "Short enough for one weekend",
-  "description": "Small books that stay with you.",
-  "ranked": false,
-  "books": [
-   {
-    "source": "Hardcover",
-    "id": "431713",
-    "title": "The Metamorphosis",
-    "authors": [
-     "Franz Kafka",
-     "Michael Hofmann"
-    ],
-    "year": "1915",
-    "cover": "https://assets.hardcover.app/edition/6343685/704cd849182f0351406e03434d2968ade757fde0.jpeg",
+    "year": "1864",
+    "cover": "https://assets.hardcover.app/edition/30619578/cd5618b5-ef10-4669-b3f0-7367f6ecfc6f.jpg",
     "genres": [
      "Classics",
      "Philosophy"
     ],
-    "pages": 45
+    "pages": 160
    },
    {
     "source": "Hardcover",
-    "id": "356467",
-    "title": "Animal Farm",
+    "id": "469783",
+    "title": "Crime and Punishment",
     "authors": [
-     "George Orwell"
+     "Fyodor Dostoevsky"
     ],
-    "year": "1945",
-    "cover": "https://assets.hardcover.app/edition/22658835/7019472-L.jpg",
+    "year": "1866",
+    "cover": "https://assets.hardcover.app/external_data/4181127/c5f35698e9e98606e8464f0c0e2d9d55d1f9dcb5.jpeg",
     "genres": [
      "Classics",
-     "Satire",
-     "Allegory"
+     "Crime"
     ],
-    "pages": 112
+    "pages": 671
    },
    {
     "source": "Hardcover",
-    "id": "2459793",
-    "title": "The Old Man and the Sea",
+    "id": "177754",
+    "title": "The Gambler",
     "authors": [
-     "Ernest Hemingway"
+     "Fyodor Dostoevsky"
     ],
-    "year": "1952",
-    "cover": "https://assets.hardcover.app/external_data/4515554/808cf20566ea53d4113d3094a4d8e95425ad03a9.jpeg",
+    "year": "1866",
+    "cover": "https://assets.hardcover.app/external_data/40705256/d0d71b8265383a2cfbb9ce5d6a6f506ca637a1be.jpeg",
+    "genres": [
+     "Classics",
+     "Literary Fiction"
+    ],
+    "pages": 160
+   },
+   {
+    "source": "Hardcover",
+    "id": "7490",
+    "title": "The Idiot",
+    "authors": [
+     "Fyodor Dostoevsky"
+    ],
+    "year": "1869",
+    "cover": "https://assets.hardcover.app/external_data/3360141/0ec16c44dd12c446d63c970560b81c1de26c3cdf.jpeg",
+    "genres": [
+     "Classics"
+    ],
+    "pages": 692
+   },
+   {
+    "source": "Hardcover",
+    "id": "385633",
+    "title": "Devils",
+    "authors": [
+     "Fyodor Dostoevsky"
+    ],
+    "year": "1872",
+    "cover": "https://assets.hardcover.app/edition/21005411/789194c8f06f03abd2cfeb1bb35792596c5774f5.jpeg",
     "genres": [
      "Classics",
      "Adventure",
-     "Literature"
+     "Russian Literature"
     ],
-    "pages": 127
+    "pages": 694
    },
    {
     "source": "Hardcover",
-    "id": "266084",
-    "title": "The Stranger",
+    "id": "178858",
+    "title": "The Adolescent",
     "authors": [
-     "Albert Camus",
-     "Matthew Ward"
+     "Fyodor Dostoevsky"
     ],
-    "year": "1942",
-    "cover": "https://assets.hardcover.app/edition/15655608/7cb1eaad-121b-4515-91c2-19bc3fd187e1.jpg",
+    "year": "1875",
+    "cover": "https://assets.hardcover.app/edition/22171037/be9954a04a363a35c80939d54d2368b37e79b998.jpeg",
+    "genres": [
+     "Classics"
+    ],
+    "pages": 580
+   },
+   {
+    "source": "Hardcover",
+    "id": "212258",
+    "title": "The Brothers Karamazov",
+    "authors": [
+     "Fyodor Dostoevsky"
+    ],
+    "year": "1880",
+    "cover": "https://assets.hardcover.app/edition/7304748/719c99853cad843c1883ec4c717b58bda0351e5d.jpeg",
     "genres": [
      "Classics",
-     "Philosophy",
-     "Literary"
+     "Romance",
+     "Psychology"
     ],
-    "pages": 144
-   },
+    "pages": 1013
+   }
+  ]
+ },
+ {
+  "id": "99045b163db46b2e",
+  "name": "Leo Tolstoy",
+  "description": "The great novels, the short ones and A Confession, in the order they came out.",
+  "ranked": false,
+  "books": [
    {
     "source": "Hardcover",
-    "id": "378949",
-    "title": "Of Mice and Men",
+    "id": "724260",
+    "title": "Childhood, Boyhood, and Youth",
     "authors": [
-     "John Steinbeck",
-     "Susan Shillinglaw"
+     "Leo Tolstoy"
     ],
-    "year": "1937",
-    "cover": "https://assets.hardcover.app/edition/27634375/af33235703feb40de3d74a630a4430c8ee1e344d.jpeg",
+    "year": "1857",
+    "cover": "https://assets.hardcover.app/edition/17691835/7721fd41d1e89a9ff95b2215a7a8ab4ce00d0631.jpeg",
     "genres": [
      "Classics",
-     "Literary Fiction",
-     "Historical Fiction"
+     "Short stories",
+     "Biography"
     ],
-    "pages": 144
+    "pages": 431
    },
    {
     "source": "Hardcover",
-    "id": "115005",
-    "title": "The Little Prince",
+    "id": "572318",
+    "title": "The Cossacks",
     "authors": [
-     "Antoine de Saint-Exupéry"
+     "Leo Tolstoy"
     ],
-    "year": "1943",
-    "cover": "https://assets.hardcover.app/editions/30426444/4807756302554780-157993.jpg",
+    "year": "1863",
+    "cover": "https://assets.hardcover.app/external_data/47783729/2734a9ac92574158bf533861fd8a9e9e2634e3b0.jpeg",
     "genres": [
-     "Children's Literature"
-    ],
-    "pages": 136
-   },
-   {
-    "source": "Hardcover",
-    "id": "59245",
-    "title": "Chronicle of a Death Foretold",
-    "authors": [
-     "Gabriel García Márquez",
-     "Gregory Rabassa"
-    ],
-    "year": "1981",
-    "cover": "https://assets.hardcover.app/edition/29835454/6fb7332879bb3a9c00e71eb2b6f1ec45eb3cb571.jpeg",
-    "genres": [
-     "Murder",
-     "Spanish fiction",
-     "Suspense"
-    ],
-    "pages": 130
-   },
-   {
-    "source": "Hardcover",
-    "id": "357003",
-    "title": "Convenience Store Woman",
-    "authors": [
-     "Sayaka Murata",
-     "Ginny Tapley Takemori"
-    ],
-    "year": "2016",
-    "cover": "https://assets.hardcover.app/book_mappings/7332801/79413895c84f95590a866ccb013520358d8fd673.jpeg",
-    "genres": [
-     "Contemporary",
-     "Literary Fiction",
+     "Classics",
+     "Adventure",
      "Romance"
     ],
-    "pages": 163
-   }
-  ]
- },
- {
-  "id": "42089ad4f740b596",
-  "name": "Comics that count as literature",
-  "description": "Graphic novels for people who say they don't read comics.",
-  "ranked": false,
-  "books": [
-   {
-    "source": "Hardcover",
-    "id": "1564189",
-    "title": "The Complete Persepolis",
-    "authors": [
-     "Marjane Satrapi",
-     "Mattias Ripa",
-     "Blake Ferris",
-     "Anjali Singh"
-    ],
-    "year": "2005",
-    "cover": "https://assets.hardcover.app/external_data/4347841/13808c43d18865d44c0f4b2391f0b6f0dd2a69da.jpeg",
-    "genres": [
-     "Biography"
-    ],
-    "pages": 341
+    "pages": 161
    },
    {
     "source": "Hardcover",
-    "id": "427347",
-    "title": "The Complete Maus",
+    "id": "1973931",
+    "title": "War and Peace",
     "authors": [
-     "Art Spiegelman"
+     "Leo Tolstoy"
     ],
-    "year": "1992",
-    "cover": "https://assets.hardcover.app/book_mappings/7333343/d0618b839774716d579221f3344d2fbc1f49dc23.jpeg",
+    "year": "1869",
+    "cover": "https://assets.hardcover.app/external_data/47702565/54136f544a08e4514b6d24b63a4773fe5c04e771.jpeg",
     "genres": [
-     "Biography",
-     "War"
+     "Classics",
+     "Historical Fiction",
+     "Literary Fiction"
     ],
-    "pages": 295
+    "pages": 1273
    },
    {
     "source": "Hardcover",
-    "id": "308",
-    "title": "Watchmen",
+    "id": "376783",
+    "title": "Anna Karenina",
     "authors": [
-     "Alan Moore"
+     "Leo Tolstoy"
     ],
-    "year": "1987",
-    "cover": "https://assets.hardcover.app/edition/30806897/f45cbdf0f15a21a6ff5368cafeef8ff9c039de2a.jpeg",
+    "year": "1878",
+    "cover": "https://assets.hardcover.app/edition/3813596/28ed3bc40c30477f1497369fdd8cccadca401293.jpeg",
     "genres": [
-     "Superheroes"
-    ],
-    "pages": 448
-   },
-   {
-    "source": "Hardcover",
-    "id": "428713",
-    "title": "Fun Home: A Family Tragicomic",
-    "authors": [
-     "Alison Bechdel"
-    ],
-    "year": "2006",
-    "cover": "https://assets.hardcover.app/book_mappings/7333235/dd3f8dadd75d5d084d43490480a41fc55084d92c.jpeg",
-    "genres": [
-     "Graphic Novels",
-     "Comics & Graphic Novels",
-     "Antiques & Collectibles"
-    ],
-    "pages": 244
-   },
-   {
-    "source": "Hardcover",
-    "id": "200444",
-    "title": "The Arrival",
-    "authors": [
-     "Shaun Tan"
-    ],
-    "year": "2006",
-    "cover": "https://assets.hardcover.app/edition/425904/aeeb5771a9511d986164ad9d0ffbd6998f51268e.jpeg",
-    "genres": [
-     "Graphic Novels",
-     "Fantasy",
-     "Adventure"
-    ],
-    "pages": 128
-   },
-   {
-    "source": "Hardcover",
-    "id": "30477",
-    "title": "Blankets",
-    "authors": [
-     "Craig Thompson"
-    ],
-    "year": "2003",
-    "cover": "https://assets.hardcover.app/book_mappings/7333429/b8095a9450b7a12bd5385bd1d2126937dc2694ba.jpeg",
-    "genres": [
-     "Graphic Novels",
-     "Young Adult",
-     "Comics"
-    ],
-    "pages": 592
-   }
-  ]
- },
- {
-  "id": "1e8553fa64c07abf",
-  "name": "Old myths, new voices",
-  "description": "Gods, monsters and heroes, told from another side.",
-  "ranked": true,
-  "books": [
-   {
-    "source": "Hardcover",
-    "id": "383598",
-    "title": "Circe",
-    "authors": [
-     "Madeline Miller"
-    ],
-    "year": "2018",
-    "cover": "https://assets.hardcover.app/editions/187333/9694237244087422-circe.jpg",
-    "genres": [
-     "Fantasy",
-     "Mythology",
+     "Classics",
+     "Literary Fiction",
      "Historical Fiction"
     ],
-    "pages": 400
+    "pages": 898
    },
    {
     "source": "Hardcover",
-    "id": "80378",
-    "title": "The Song of Achilles",
+    "id": "263153",
+    "title": "A Confession",
     "authors": [
-     "Madeline Miller"
+     "Leo Tolstoy"
     ],
-    "year": "2011",
-    "cover": "https://assets.hardcover.app/editions/8933288/8719175186248367.jpg",
+    "year": "1882",
+    "cover": "https://assets.hardcover.app/edition/17358814/2770fac3c12c9f8af31ffdfc0146965bb5e58b7c.jpeg",
     "genres": [
-     "Romance",
-     "Fantasy",
-     "LGBTQ"
-    ],
-    "pages": 384
-   },
-   {
-    "source": "Hardcover",
-    "id": "430937",
-    "title": "The Penelopiad",
-    "authors": [
-     "Margaret Atwood"
-    ],
-    "year": "2005",
-    "cover": "https://assets.hardcover.app/external_data/60913190/217ec2c5cb7a220e1721ebc67f1175ce6c9069f4.jpeg",
-    "genres": [
-     "Fantasy",
-     "Literary Fiction",
+     "Philosophy",
+     "Biography",
      "Classics"
     ],
-    "pages": 199
+    "pages": 98
    },
    {
     "source": "Hardcover",
-    "id": "385427",
-    "title": "Norse Mythology",
+    "id": "338255",
+    "title": "The Death of Ivan Ilyich",
     "authors": [
-     "Neil Gaiman"
+     "Leo Tolstoy"
     ],
-    "year": "2017",
-    "cover": "https://assets.hardcover.app/edition/3982458/473cf3d8-2938-4c5e-8455-3ab4740daf63.jpg",
+    "year": "1886",
+    "cover": "https://assets.hardcover.app/external_data/4264054/6941cf4c83f8ad85aaa9f355efadebd68d0c6e2e.jpeg",
     "genres": [
-     "Fantasy",
      "Classics",
-     "Mythology"
+     "Russian Literature",
+     "Philosophy"
     ],
-    "pages": 301
+    "pages": 70
    },
    {
     "source": "Hardcover",
-    "id": "427734",
-    "title": "Ariadne",
+    "id": "431715",
+    "title": "The Kreutzer Sonata",
     "authors": [
-     "Jennifer Saint"
+     "Leo Tolstoy"
     ],
-    "year": "2021",
-    "cover": "https://assets.hardcover.app/edition/30448805/f3514f01-875b-41a6-ac29-60ee8083a10d.jpg",
+    "year": "1889",
+    "cover": "https://assets.hardcover.app/external_data/3783931/a2466f646608110a0123ec6ab03cce47a341b5a1.jpeg",
     "genres": [
-     "Young Adult",
-     "History",
-     "Classics"
+     "Classics",
+     "Romance",
+     "Literary Fiction"
     ],
-    "pages": 304
+    "pages": 143
    },
    {
     "source": "Hardcover",
-    "id": "445511",
-    "title": "The Silence of the Girls",
+    "id": "431292",
+    "title": "Resurrection",
     "authors": [
-     "Pat Barker"
+     "Leo Tolstoy"
     ],
-    "year": "2018",
-    "cover": "https://assets.hardcover.app/external_data/38084946/2ba9e507ecd1f7c42bdf1ffffbf94414e33235f6.jpeg",
+    "year": "1899",
+    "cover": "https://assets.hardcover.app/edition/412560/725bf013f6d0b7fd451c1ffa361e0e31a9480693.jpeg",
     "genres": [
-     "Mythology",
-     "Fantasy",
+     "Historical Fiction",
+     "Classics",
+     "Literary Fiction"
+    ],
+    "pages": 529
+   },
+   {
+    "source": "Hardcover",
+    "id": "442242",
+    "title": "Hadji Murad",
+    "authors": [
+     "Leo Tolstoy"
+    ],
+    "year": "1912",
+    "cover": "https://assets.hardcover.app/external_data/49418899/02eed1a5ad1c96b272c45105e36bef87f33c67d2.jpeg",
+    "genres": [
+     "Classics",
+     "Adventure",
      "War"
     ],
-    "pages": 336
+    "pages": 153
    }
   ]
  },
  {
-  "id": "fb82721db1c6ea4e",
-  "name": "True lives",
-  "description": "Memoirs and diaries.",
+  "id": "1a45df5350f60f0b",
+  "name": "Cormac McCarthy",
+  "description": "All twelve novels, in the order they came out.",
   "ranked": false,
   "books": [
    {
     "source": "Hardcover",
-    "id": "469437",
-    "title": "The Diary of a Young Girl",
+    "id": "336992",
+    "title": "The Orchard Keeper",
     "authors": [
-     "Anne Frank",
-     "Otto H. Frank",
-     "Mirjam Pressler",
-     "Susan Massotty"
+     "Cormac McCarthy"
     ],
-    "year": "1947",
-    "cover": "https://assets.hardcover.app/edition/27851218/8581374-L.jpg",
-    "genres": [
-     "Memoir",
-     "Classics",
-     "History"
-    ],
-    "pages": 333
-   },
-   {
-    "source": "Hardcover",
-    "id": "185905",
-    "title": "I Know Why the Caged Bird Sings",
-    "authors": [
-     "Maya Angelou"
-    ],
-    "year": "1969",
-    "cover": "https://assets.hardcover.app/edition/10515867/caf09a0a61497157784ac03008e2df9277ca8353.jpeg",
-    "genres": [
-     "Biography",
-     "Women",
-     "African Americans"
-    ],
-    "pages": 309
-   },
-   {
-    "source": "Hardcover",
-    "id": "435588",
-    "title": "Long Walk to Freedom: The Autobiography of Nelson Mandela",
-    "authors": [
-     "Nelson Mandela"
-    ],
-    "year": "1994",
-    "cover": "https://assets.hardcover.app/edition/25939764/49eda22b54fae08bce141b45e7bb1f0a25ba1ff6.jpeg",
-    "genres": [
-     "Classics",
-     "Young Adult",
-     "Biography"
-    ],
-    "pages": 630
-   },
-   {
-    "source": "Hardcover",
-    "id": "44186",
-    "title": "Educated: A Memoir",
-    "authors": [
-     "Tara Westover",
-     "Julia Whelan"
-    ],
-    "year": "2018",
-    "cover": "https://assets.hardcover.app/book_mappings/7332324/e6fe1a74bff78e323bef5a82bc505aed21ca4724.jpeg",
-    "genres": [
-     "Memoir",
-     "Women",
-     "religious"
-    ],
-    "pages": 352
-   },
-   {
-    "source": "Hardcover",
-    "id": "375699",
-    "title": "Born A Crime: Stories from a South African Childhood",
-    "authors": [
-     "Trevor Noah"
-    ],
-    "year": "2016",
-    "cover": "https://assets.hardcover.app/external_data/61507331/87baf08424bfe3f1f50c84b32628924a463630cf.jpeg",
-    "genres": [
-     "Biography",
-     "Memoir",
-     "Performing Arts"
-    ],
-    "pages": 288
-   },
-   {
-    "source": "Hardcover",
-    "id": "381825",
-    "title": "When Breath Becomes Air",
-    "authors": [
-     "Paul Kalanithi",
-     "Abraham Verghese"
-    ],
-    "year": "2016",
-    "cover": "https://assets.hardcover.app/editions/5627427/1472171673776330-breath.jpg",
-    "genres": [
-     "Memoir",
-     "non-fiction",
-     "Biography"
-    ],
-    "pages": 256
-   },
-   {
-    "source": "Hardcover",
-    "id": "263320",
-    "title": "I Am Malala",
-    "authors": [
-     "Malala Yousafzai",
-     "Christina Lamb"
-    ],
-    "year": "2013",
-    "cover": "https://assets.hardcover.app/edition/30598924/e3d6cd7cefd348560906323e4b70a97a1e81e2d7.jpeg",
-    "genres": [
-     "War",
-     "Memoir",
-     "Biography"
-    ],
-    "pages": 336
-   }
-  ]
- },
- {
-  "id": "5579dd2e909d01e1",
-  "name": "Read under the blanket",
-  "description": "Childhood favourites that still work for grown-ups.",
-  "ranked": false,
-  "books": [
-   {
-    "source": "Hardcover",
-    "id": "2459845",
-    "title": "The Hobbit, or There and Back Again",
-    "authors": [
-     "J.R.R. Tolkien"
-    ],
-    "year": "1937",
-    "cover": "https://assets.hardcover.app/edition/17456445/d34448a9-bf3f-441d-93f2-1cd32dd3867c.jpg",
-    "genres": [
-     "Fantasy",
-     "Classics",
-     "Adventure"
-    ],
-    "pages": 320
-   },
-   {
-    "source": "Hardcover",
-    "id": "329662",
-    "title": "Matilda",
-    "authors": [
-     "Roald Dahl",
-     "Quentin Blake"
-    ],
-    "year": "1988",
-    "cover": "https://assets.hardcover.app/editions/28240557/8351921249610126-39988.jpg",
-    "genres": [
-     "Children's Literature"
-    ],
-    "pages": 240
-   },
-   {
-    "source": "Hardcover",
-    "id": "429356",
-    "title": "The Lion, the Witch and the Wardrobe",
-    "authors": [
-     "C. S. Lewis",
-     "Pauline Baynes"
-    ],
-    "year": "1950",
-    "cover": "https://assets.hardcover.app/editions/30400082/2444907221007209.jpg",
-    "genres": [
-     "Fantasy",
-     "Classics",
-     "Young Adult"
-    ],
-    "pages": 131
-   },
-   {
-    "source": "Hardcover",
-    "id": "379472",
-    "title": "Charlotte's Web",
-    "authors": [
-     "E.B. White"
-    ],
-    "year": "1952",
-    "cover": "https://assets.hardcover.app/book_mappings/7332584/eb90639b8db1d26ef1de81c8233d4fecdd7dd800.jpeg",
-    "genres": [
-     "Children's Literature"
-    ],
-    "pages": 196
-   },
-   {
-    "source": "Hardcover",
-    "id": "194560",
-    "title": "Coraline",
-    "authors": [
-     "Neil Gaiman",
-     "Chris Riddell"
-    ],
-    "year": "2002",
-    "cover": "https://assets.hardcover.app/editions/30432385/1521826581986394-lf.jpeg",
-    "genres": [
-     "Horror",
-     "Young Adult"
-    ],
-    "pages": 176
-   },
-   {
-    "source": "Hardcover",
-    "id": "562076",
-    "title": "Anne of Green Gables",
-    "authors": [
-     "L. M. Montgomery"
-    ],
-    "year": "1908",
-    "cover": "https://assets.hardcover.app/edition/3725901/2578ff5f-6f80-4665-a48d-dfcba2e3f36f.jpg",
+    "year": "1965",
+    "cover": "https://assets.hardcover.app/editions/4205912/8807553123721150-theorchardkeeper.jpg",
     "genres": [
      "Classics"
+    ],
+    "pages": 246
+   },
+   {
+    "source": "Hardcover",
+    "id": "351689",
+    "title": "Outer Dark",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "1968",
+    "cover": "https://assets.hardcover.app/editions/14699029/4874510052160494-outerdark.jpg",
+    "genres": [
+     "Classics",
+     "Adventure",
+     "Literary Fiction"
+    ],
+    "pages": 257
+   },
+   {
+    "source": "Hardcover",
+    "id": "482217",
+    "title": "Child of God",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "1973",
+    "cover": "https://assets.hardcover.app/editions/10553162/744659052181780.jpg",
+    "genres": [
+     "Literary Fiction",
+     "Classics",
+     "Thriller"
+    ],
+    "pages": 208
+   },
+   {
+    "source": "Hardcover",
+    "id": "192893",
+    "title": "Suttree",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "1979",
+    "cover": "https://assets.hardcover.app/editions/30713111/8472060507572081-suttree.jpg",
+    "genres": [
+     "Literary Fiction",
+     "Adventure",
+     "Western"
+    ],
+    "pages": 471
+   },
+   {
+    "source": "Hardcover",
+    "id": "1363747",
+    "title": "Blood Meridian",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "1985",
+    "cover": "https://assets.hardcover.app/editions/4436019/9043765011901696-bloodmeridian.jpg",
+    "genres": [
+     "Literary Fiction",
+     "Historical Fiction",
+     "Classics"
+    ],
+    "pages": 365
+   },
+   {
+    "source": "Hardcover",
+    "id": "137927",
+    "title": "All the Pretty Horses",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "1992",
+    "cover": "https://assets.hardcover.app/editions/30535750/2867966487917462-alltheprettyhorses.jpg",
+    "genres": [
+     "Western",
+     "Historical Fiction",
+     "Classics"
+    ],
+    "pages": 322
+   },
+   {
+    "source": "Hardcover",
+    "id": "369140",
+    "title": "The Crossing",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "1994",
+    "cover": "https://assets.hardcover.app/editions/30713122/3198653995346794-thecrossing.jpg",
+    "genres": [
+     "Literary Fiction",
+     "Western",
+     "Classics"
+    ],
+    "pages": 432
+   },
+   {
+    "source": "Hardcover",
+    "id": "470416",
+    "title": "Cities of the Plain",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "1998",
+    "cover": "https://assets.hardcover.app/editions/30391243/1467899979027021-citiesoftheplain.jpg",
+    "genres": [
+     "Western",
+     "Literary Fiction",
+     "Historical Fiction"
     ],
     "pages": 308
    },
    {
     "source": "Hardcover",
-    "id": "427401",
-    "title": "A Wizard of Earthsea",
+    "id": "201711",
+    "title": "No Country for Old Men",
     "authors": [
-     "Ursula K. Le Guin"
+     "Cormac McCarthy"
     ],
-    "year": "1968",
-    "cover": "https://assets.hardcover.app/editions/30581234/4706609147774756.jpg",
+    "year": "2005",
+    "cover": "https://assets.hardcover.app/edition/24544559/f00ab31f-7fa7-4b43-b9d9-11b2fe9f65d4.jpg",
     "genres": [
-     "Fantasy",
-     "Young Adult"
+     "Literary Fiction",
+     "Mystery",
+     "Thriller"
     ],
-    "pages": 251
+    "pages": 320
    },
    {
     "source": "Hardcover",
-    "id": "377730",
-    "title": "The Secret Garden",
+    "id": "36087",
+    "title": "The Road",
     "authors": [
-     "Frances Hodgson Burnett"
+     "Cormac McCarthy"
     ],
-    "year": "1911",
-    "cover": "https://assets.hardcover.app/edition/581870/fce2564056db963253bfec6d585abcd5e79e3a71.jpeg",
+    "year": "2006",
+    "cover": "https://assets.hardcover.app/editions/642392/7620614454245640-cormacmcarthytheroad.jpg",
     "genres": [
-     "Classics",
-     "Juvenile Fiction",
-     "Children"
+     "Science Fiction",
+     "Literary Fiction",
+     "Horror"
     ],
-    "pages": 331
+    "pages": 287
+   },
+   {
+    "source": "Hardcover",
+    "id": "545296",
+    "title": "The Passenger",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "2022",
+    "cover": "https://assets.hardcover.app/editions/30502271/8855658506218438-thepassenger.jpg",
+    "genres": [
+     "Literary Fiction"
+    ],
+    "pages": 385
+   },
+   {
+    "source": "Hardcover",
+    "id": "578421",
+    "title": "Stella Maris",
+    "authors": [
+     "Cormac McCarthy"
+    ],
+    "year": "2022",
+    "cover": "https://assets.hardcover.app/editions/30628377/506653403621504-stellamaris.jpg",
+    "genres": [
+     "Literary Fiction"
+    ],
+    "pages": 208
    }
   ]
  }
@@ -1094,25 +573,38 @@
 </script>
 <script>
   try {
-    // The same place as in lib/lists.ts.
-    const KEY = "shelved:lists";
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    if (!Array.isArray(saved)) throw new Error("the saved lists can't be read");
+    const KEY = "shelved:lists"; // the same place as in lib/lists.ts
+    const REMOVED_KEY = "shelved:removed-lists";
+    const read = (key) => {
+      const lists = JSON.parse(localStorage.getItem(key) ?? "[]");
+      if (!Array.isArray(lists)) throw new Error("the saved lists can't be read");
+      return lists;
+    };
+    // Every list in `more` that isn't in `lists` yet.
+    const missing = (more, lists) =>
+      more.filter((list) => !lists.some(({ id }) => id === list.id));
 
-    const examples = JSON.parse(document.getElementById("lists").textContent);
-    const examplePages = new Map(
-      examples.flatMap(({ books }) => books.map(({ id, pages }) => [id, pages])),
-    );
-    for (const book of saved.flatMap(({ books }) => books ?? [])) {
-      if (book.source === "Hardcover") book.pages ??= examplePages.get(book.id);
+    const saved = read(KEY);
+    const removed = read(REMOVED_KEY);
+
+    if (new URLSearchParams(location.search).has("undo")) {
+      localStorage.setItem(KEY, JSON.stringify([...saved, ...missing(removed, saved)]));
+    } else {
+      const oldLists = JSON.parse(document.getElementById("old-lists").textContent);
+      const examples = JSON.parse(document.getElementById("lists").textContent);
+      const own = saved.filter(({ id }) => !(id in oldLists));
+      const old = saved.filter(({ id }) => id in oldLists);
+      const now = new Date().toISOString();
+      const added = missing(examples, own).map((list) => ({
+        ...list,
+        createdAt: now,
+        updatedAt: now,
+      }));
+
+      // Keep the copy first, so nothing is lost if something goes wrong here.
+      localStorage.setItem(REMOVED_KEY, JSON.stringify([...old, ...missing(removed, old)]));
+      localStorage.setItem(KEY, JSON.stringify([...added, ...own]));
     }
-
-    const now = new Date().toISOString();
-    const added = examples
-      .filter((list) => !saved.some(({ id }) => id === list.id))
-      .map((list) => ({ ...list, createdAt: now, updatedAt: now }));
-
-    localStorage.setItem(KEY, JSON.stringify([...added, ...saved]));
     location.replace("/lists");
   } catch (error) {
     document.getElementById("message").textContent =

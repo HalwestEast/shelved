@@ -88,9 +88,6 @@ export default function ClassicsWheel({
   const angleRef = useRef(0); // how far the wheel is turned, in radians
   const isOverRef = useRef(false); // is the mouse over the wheel?
   const still = useMediaQuery("(prefers-reduced-motion: reduce)");
-  // Read again when dark mode changes, so books at the back always fade into
-  // the page's own background colour.
-  useMediaQuery("(prefers-color-scheme: dark)");
   const background = getBackground();
 
   const handleScroll = useEffectEvent(({ scroll, limit }: Lenis) => {

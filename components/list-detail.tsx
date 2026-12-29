@@ -182,7 +182,7 @@ function Books({ list }: { list: BookList }) {
                   type="button"
                   aria-haspopup="dialog"
                   onClick={() => setDetails(book)}
-                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 text-start transition-opacity hover:opacity-80"
+                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 text-start decoration-1 underline-offset-4 hover:[&_bdi]:underline"
                 >
                   <Poster
                     src={book.cover}
