@@ -67,7 +67,7 @@ async function BookGrid({ query }: { query: string }) {
       {books.length === 0 && <p className="mt-4">No results.</p>}
       <ul className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-4">
         {books.map((book) => (
-          <BookItem key={book.id} book={book} />
+          <BookItem key={book.id} book={book} source={source} />
         ))}
       </ul>
     </section>

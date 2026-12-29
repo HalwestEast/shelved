@@ -3,10 +3,16 @@
 import { useState } from "react";
 import { BookModal } from "@/components/book-modal";
 import { Poster } from "@/components/poster";
-import type { Book } from "@/lib/books";
+import type { Book, SearchResult } from "@/lib/books";
 import { formatYear } from "@/lib/format-year";
 
-export function BookItem({ book }: { book: Book }) {
+export function BookItem({
+  book,
+  source,
+}: {
+  book: Book;
+  source: SearchResult["source"];
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const authors = book.authors.join(", ") || "Unknown author";
 
@@ -26,7 +32,13 @@ export function BookItem({ book }: { book: Book }) {
         <p className="text-sm text-muted">{formatYear(book.year)}</p>
       )}
 
-      {isOpen && <BookModal book={book} onClose={() => setIsOpen(false)} />}
+      {isOpen && (
+        <BookModal
+          book={book}
+          source={source}
+          onClose={() => setIsOpen(false)}
+        />
+      )}
     </li>
   );
 }

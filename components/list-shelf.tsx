@@ -11,6 +11,7 @@ import {
 import { getCoverUrl } from "@/lib/cover-url";
 import { formatYear } from "@/lib/format-year";
 import { bookKey, type ListBook } from "@/lib/lists";
+import { useBookDetails } from "@/lib/use-book-details";
 
 // All sizes are in pixels.
 const BOOK_HEIGHT = 300;
@@ -129,6 +130,7 @@ export function ListShelf({
 }
 
 function Caption({ book, position }: { book: ListBook; position?: number }) {
+  const { year, pages } = useBookDetails(book, book.source);
   return (
     <>
       <p className="wrap-break-word">
@@ -137,12 +139,12 @@ function Caption({ book, position }: { book: ListBook; position?: number }) {
         )}
         <bdi className="font-normal">{book.title}</bdi>{" "}
         <span className="text-sm text-muted tabular-nums">
-          {formatYear(book.year)}
+          {formatYear(year)}
         </span>
       </p>
       <p className="mt-0.5 text-sm text-muted">
         <bdi>{book.authors.join(", ") || "Unknown author"}</bdi>
-        {book.pages ? ` · ${book.pages} pages` : ""}
+        {pages ? ` · ${pages} pages` : ""}
       </p>
     </>
   );

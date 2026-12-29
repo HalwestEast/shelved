@@ -352,6 +352,18 @@ export function BookGridSkeleton() {
   );
 }
 
+/** A number or a word, for next to something else that says it is loading. */
+export function WordSkeleton() {
+  return (
+    <span
+      aria-hidden="true"
+      className="animate-pulse motion-reduce:animate-none"
+    >
+      <Bar className="w-8" />
+    </span>
+  );
+}
+
 /** A paragraph. It takes its size from the text around it. */
 export function ParagraphSkeleton() {
   return (

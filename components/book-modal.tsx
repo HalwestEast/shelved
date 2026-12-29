@@ -3,10 +3,10 @@
 import { Fragment, useId } from "react";
 import { Cover } from "@/components/cover";
 import { Modal } from "@/components/modal";
-import { ParagraphSkeleton } from "@/components/skeletons";
+import { ParagraphSkeleton, WordSkeleton } from "@/components/skeletons";
 import type { Book, SearchResult } from "@/lib/books";
-import { useDescription } from "@/lib/descriptions";
 import { formatYear } from "@/lib/format-year";
+import { useBookDetails } from "@/lib/use-book-details";
 
 /** A search result, or a book from a list, which was saved with fewer details. */
 type DetailedBook = Pick<
@@ -19,24 +19,27 @@ type DetailedBook = Pick<
   | "pages"
   | "description"
   | "isbn"
-> & { genres?: string[]; source?: SearchResult["source"] };
+> & { genres?: string[] };
 
 /** Everything we know about a book. Opens when it is rendered. */
 export function BookModal({
   book,
+  source,
   onClose,
 }: {
   book: DetailedBook;
+  source: SearchResult["source"];
   onClose: () => void;
 }) {
   const titleId = useId();
-  const found = useDescription(book);
-  const paragraphs = found?.description.trim().split(/\n\s*\n/) ?? [];
+  const { year, pages, description, isLoading, otherSources, ...details } =
+    useBookDetails(book, source);
+  const paragraphs = description?.trim().split(/\n\s*\n/) ?? [];
   const facts = [
-    { label: "Published", value: formatYear(book.year) },
-    { label: "Pages", value: book.pages },
-  ].filter((fact) => fact.value);
-  const genres = [...new Set(book.genres)];
+    { label: "Published", value: formatYear(year) },
+    { label: "Pages", value: pages },
+  ].filter((fact) => fact.value || isLoading);
+  const genres = [...new Set(details.genres)];
 
   return (
     <Modal labelledBy={titleId} onClose={onClose}>
@@ -65,7 +68,9 @@ export function BookModal({
               {facts.map(({ label, value }) => (
                 <div key={label} className="px-6 first:ps-0 last:pe-0">
                   <dt className="text-xs text-muted">{label}</dt>
-                  <dd className="mt-1 font-normal tabular-nums">{value}</dd>
+                  <dd className="mt-1 font-normal tabular-nums">
+                    {value ?? <WordSkeleton />}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -88,14 +93,13 @@ export function BookModal({
               {paragraph}
             </p>
           ))}
-          {found === null && <p className="text-muted">No description.</p>}
-          {found === undefined && <ParagraphSkeleton />}
+          {!description &&
+            (isLoading ? (
+              <ParagraphSkeleton />
+            ) : (
+              <p className="text-muted">No description.</p>
+            ))}
         </div>
-        {!book.description && found?.source === "Google Books" && (
-          <p className="mt-4 text-xs text-muted">
-            Description from Google Books
-          </p>
-        )}
       </section>
 
       {genres.length > 0 && (
@@ -112,6 +116,12 @@ export function BookModal({
             </li>
           ))}
         </ul>
+      )}
+
+      {otherSources.length > 0 && (
+        <p className="mt-6 text-xs text-muted">
+          Some details from {otherSources.join(" and ")}
+        </p>
       )}
     </Modal>
   );

@@ -74,22 +74,22 @@ The Explore page has hand-picked lists from The New York Times, Goodreads, Lit H
 
 ## Tech stack
 
-| Tool                                                                                       | How Shelved uses it                                                                                                                               |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Next.js 16](https://nextjs.org) (App Router)                                              | Cache Components keep public pages ready to send. Server Actions save every change. Route handlers answer searches and draw the preview pictures. |
-| [React 19](https://react.dev)                                                              | Server Components load the data, so the browser only gets the code it needs for what moves.                                                       |
-| [TypeScript](https://www.typescriptlang.org)                                               | Everywhere. The database, the server and the browser share the same types for books and lists.                                                    |
-| [Tailwind CSS 4](https://tailwindcss.com)                                                  | All styling, with a small set of design tokens in [`app/globals.css`](app/globals.css).                                                           |
-| [Neon Postgres](https://neon.com)                                                          | Stores profiles and lists. The serverless driver sends each query over HTTP, which suits short-lived functions.                                   |
-| [Neon Auth](https://neon.com/docs/auth)                                                    | Accounts and sessions, in the same database as the lists.                                                                                         |
-| [Three.js](https://threejs.org) + [React Three Fiber](https://r3f.docs.pmnd.rs)            | The wheel of 3D books on the homepage, with a custom shader for light and blur. Phones get a lighter row of covers and never download it.         |
-| [GSAP](https://gsap.com)                                                                   | Moves the books between the shelf, the grid and the list, and fades the light on covers.                                                          |
-| [Motion](https://motion.dev)                                                               | The bookshelf: pulling out, turning and making room.                                                                                              |
-| [Lenis](https://lenis.dev)                                                                 | Smooth scrolling, also for turning the wheel.                                                                                                     |
-| WebGL and Web Audio                                                                        | The light that follows the mouse over a cover, and the sounds of the shelf.                                                                       |
-| [sharp](https://sharp.pixelplumbing.com) + `next/og`                                       | Draw the preview picture of each list and profile.                                                                                                |
-| [Hardcover](https://hardcover.app) and [Google Books](https://developers.google.com/books) | Search, covers and descriptions. Google Books steps in when Hardcover has no answer.                                                              |
-| [Vercel](https://vercel.com)                                                               | Hosting, image optimization and the CDN.                                                                                                          |
+| Tool                                                                                                                                               | How Shelved uses it                                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Next.js 16](https://nextjs.org) (App Router)                                                                                                      | Cache Components keep public pages ready to send. Server Actions save every change. Route handlers answer searches and draw the preview pictures.         |
+| [React 19](https://react.dev)                                                                                                                      | Server Components load the data, so the browser only gets the code it needs for what moves.                                                               |
+| [TypeScript](https://www.typescriptlang.org)                                                                                                       | Everywhere. The database, the server and the browser share the same types for books and lists.                                                            |
+| [Tailwind CSS 4](https://tailwindcss.com)                                                                                                          | All styling, with a small set of design tokens in [`app/globals.css`](app/globals.css).                                                                   |
+| [Neon Postgres](https://neon.com)                                                                                                                  | Stores profiles and lists. The serverless driver sends each query over HTTP, which suits short-lived functions.                                           |
+| [Neon Auth](https://neon.com/docs/auth)                                                                                                            | Accounts and sessions, in the same database as the lists.                                                                                                 |
+| [Three.js](https://threejs.org) + [React Three Fiber](https://r3f.docs.pmnd.rs)                                                                    | The wheel of 3D books on the homepage, with a custom shader for light and blur. Phones get a lighter row of covers and never download it.                 |
+| [GSAP](https://gsap.com)                                                                                                                           | Moves the books between the shelf, the grid and the list, and fades the light on covers.                                                                  |
+| [Motion](https://motion.dev)                                                                                                                       | The bookshelf: pulling out, turning and making room.                                                                                                      |
+| [Lenis](https://lenis.dev)                                                                                                                         | Smooth scrolling, also for turning the wheel.                                                                                                             |
+| WebGL and Web Audio                                                                                                                                | The light that follows the mouse over a cover, and the sounds of the shelf.                                                                               |
+| [sharp](https://sharp.pixelplumbing.com) + `next/og`                                                                                               | Draw the preview picture of each list and profile.                                                                                                        |
+| [Hardcover](https://hardcover.app), [Google Books](https://developers.google.com/books) and [Open Library](https://openlibrary.org/developers/api) | Search, covers and details. When Hardcover misses something, such as a description or the number of pages, Google Books and then Open Library fill it in. |
+| [Vercel](https://vercel.com)                                                                                                                       | Hosting, image optimization and the CDN.                                                                                                                  |
 
 ### How it fits together
 
@@ -99,7 +99,7 @@ flowchart LR
   CDN -- "not there yet" --> App[Next.js on Vercel]
   App --> Cache[(Shared cache)]
   Cache -- "not there yet" --> DB[(Neon Postgres)]
-  Cache -- "not there yet" --> Books[Hardcover<br/>Google Books]
+  Cache -- "not there yet" --> Books[Hardcover<br/>Google Books<br/>Open Library]
   App -- "log in" --> Auth[Neon Auth]
   App -. "a change clears its tags" .-> Cache
 ```
@@ -112,7 +112,7 @@ Most visits never reach the database. There are four layers, and each one only a
 | ---------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | Browser                            | Book facts and searches, pages already visited, code and fonts                                | From 5 minutes to a year                                       |
 | CDN                                | The homepage, the Explore page, every list and every public profile, pictures and API answers | Pages until something changes, the rest for up to a year       |
-| Shared cache (`use cache: remote`) | Answers from the database, Hardcover and Google Books                                         | Until something changes, checked again after an hour to a week |
+| Shared cache (`use cache: remote`) | Answers from the database and the book services                                               | Until something changes, checked again after an hour to a week |
 | Database                           | Everything                                                                                    |                                                                |
 
 - **Changes show straight away.** Every answer has tags such as `list:<id>`. Saving a list clears its tags, and with them each page that showed it. The tags are in [`lib/cache-tags.ts`](lib/cache-tags.ts), the durations in [`lib/cache-headers.ts`](lib/cache-headers.ts).
@@ -206,7 +206,7 @@ They have to log in again afterwards.
 
 ## Credits
 
-- Book data and covers come from [Hardcover](https://hardcover.app) and [Google Books](https://books.google.com). Covers belong to their publishers.
+- Book data and covers come from [Hardcover](https://hardcover.app) and [Google Books](https://books.google.com), and some details from [Open Library](https://openlibrary.org). Covers belong to their publishers.
 - The bookshelf is based on a component from [beUI](https://beui.dev/components/motion/bookshelf).
 - The logo uses Boska and the headline Sentient, both from [Fontshare](https://www.fontshare.com). Their licence doesn't allow passing on the font files. The rest is set in [Geist](https://vercel.com/font).
 - The lists on the Explore page belong to the publications they come from, and each one links to its source.

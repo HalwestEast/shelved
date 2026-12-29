@@ -11,7 +11,6 @@ import { Poster } from "@/components/poster";
 import { ShareButton } from "@/components/share-button";
 import { LateViewSkeleton, PickView } from "@/components/skeletons";
 import { ViewToggle, type View } from "@/components/view-toggle";
-import { preloadDescriptions } from "@/lib/descriptions";
 import { useCoverFlip } from "@/lib/hooks/use-cover-flip";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { useKnownUser } from "@/lib/known-user";
@@ -24,6 +23,7 @@ import {
 import { restoreCovers } from "@/lib/restore-covers";
 import { bookKey, countBooks, type BookList, type ListBook } from "@/lib/lists";
 import { timeAgo } from "@/lib/time-ago";
+import { preloadDetails } from "@/lib/use-book-details";
 
 const LINK =
   "text-foreground underline decoration-1 underline-offset-4 cursor-pointer";
@@ -182,7 +182,7 @@ function Books({
   );
 
   useEffect(() => {
-    preloadDescriptions(list.books);
+    preloadDetails(list.books);
     // If this fails, the books keep the covers they have.
     restoreCovers(list.books, (found) =>
       setBetterCovers((current) => new Map([...current, ...found])),
@@ -290,7 +290,13 @@ function Books({
       </div>
 
       {isWaiting && <PickView id="books" />}
-      {details && <BookModal book={details} onClose={() => setDetails(null)} />}
+      {details && (
+        <BookModal
+          book={details}
+          source={details.source}
+          onClose={() => setDetails(null)}
+        />
+      )}
     </div>
   );
 }
